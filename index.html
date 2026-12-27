@@ -90,6 +90,8 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 <div id="toast" popover="manual" role="status"></div>
 <script>
 {
+// Ten sam numer musi być w sw.js (V).
+const VER='2';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -193,7 +195,7 @@ const S={home:'',lt:'',lv:'',q:'',tab:{},edit:false};
 const route=()=>{const h=location.hash.slice(1);return h==='biblioteka'?['lib']:h.startsWith('g-')?['g',h.slice(2)]:h.startsWith('t-')?['t',h.slice(2)]:['home']};
 const go=h=>{location.hash=h};
 const top_=(o)=>`<header class="top ${o.p==null?'low':''}"><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:''}<h1>${esc(o.h)}</h1>${o.s||''}${o.p==null?'':art(o.p)}</div></header>`;
-const note=()=>mode==='off'?`<section><div class="empty"><h2>Nie widzę Twoich danych</h2><p>Nie udało się odczytać pamięci telefonu. Zamknij aplikację całkowicie i otwórz ją jeszcze raz.</p></div></section>`:slow?`<section><p class="box">Odczyt danych trwa dłużej niż zwykle. Zamknij aplikację i otwórz ją ponownie, jeśli to nie minie.</p></section>`:'';
+const note=()=>(newVer?`<section><div class="box" style="white-space:normal;display:flex;align-items:center;justify-content:space-between;gap:12px"><p><b>Jest nowa wersja</b></p><button class="pri" data-a="refresh">Odśwież</button></div></section>`:'')+(mode==='off'?`<section><div class="empty"><h2>Nie widzę Twoich danych</h2><p>Nie udało się odczytać pamięci telefonu. Zamknij aplikację całkowicie i otwórz ją jeszcze raz.</p></div></section>`:slow?`<section><p class="box">Odczyt danych trwa dłużej niż zwykle. Zamknij aplikację i otwórz ją ponownie, jeśli to nie minie.</p></section>`:'');
 const bar=(l)=>{const n=nextOf(l);return l.length?`<div class="bar" aria-hidden="true">${l.map(t=>`<i class="${t.done?'d':t===n?'n':''}"></i>`).join('')}</div>`:''};
 function vHome(){const L=levels(),G=all('groups'),sb=subs(),f=L.some(l=>l.id===S.home)?S.home:'';
  const card=g=>{const p=plan(g.id,g.subId),n=nextOf(p),d=p.filter(t=>t.done).length;return `<article class="grp"><button data-a="go" data-v="g-${esc(g.id)}"><span class="row"><h3>${esc(g.name)}</h3><span class="sm">${p.length?`${d} z ${p.length}`:''}</span></span><span class="mut">${esc([subName(g.subId),g.when].filter(Boolean).join(', '))}</span>${bar(p)}</button>${n?`<button class="nx" data-a="go" data-v="t-${esc(n.id)}"><span>Następny: Trening ${p.indexOf(n)+1}${n.topic?', '+esc(n.topic):''}</span><span aria-hidden="true">›</span></button>`:`<button class="nx" data-a="go" data-v="g-${esc(g.id)}"><span>${p.length?'Wszystkie treningi zrobione':'Rozpisz pierwszy trening'}</span><span aria-hidden="true">›</span></button>`}</article>`};
@@ -205,7 +207,7 @@ function vHome(){const L=levels(),G=all('groups'),sb=subs(),f=L.some(l=>l.id===S
  ${needBackup()?`<section style="padding-top:16px"><div class="box" style="white-space:normal"><p>${M.backup?"Ostatnia kopia zapasowa ma ponad dwa tygodnie.":"Nie masz jeszcze kopii zapasowej. Dane są tylko w tym telefonie."}</p><button class="lk" data-a="backup">Zrób kopię</button></div></section>`:""}
  ${G.length&&L.length>1?`<div class="chips" style="margin-top:16px"><button data-a="set" data-k="home" data-v="" aria-pressed="${!f}">Wszystkie</button>${L.map(l=>`<button data-a="set" data-k="home" data-v="${esc(l.id)}" aria-pressed="${f===l.id}">${esc(l.name)}</button>`).join('')}</div>`:''}
  ${G.length?sec+(lost.length?`<section><div class="sh"><h2>Bez poziomu</h2></div>${lost.map(card).join('')}</section>`:''):`<section><div class="empty"><h2>Nie masz jeszcze żadnej grupy</h2><p>Dodaj grupę i wybierz jej poziom. Potem rozpiszesz Trening 1, 2, 3 i kolejne, a tutaj zobaczysz, który jest następny.</p></div></section>`}
- <section><button class="lk" data-a="backup">Kopia zapasowa</button></section>`:''}</main>`}
+ <section><button class="lk" data-a="backup">Kopia zapasowa</button><p class="mut sm" style="margin-top:8px;padding-left:4px">Wersja ${VER}</p></section>`:''}</main>`}
 const nf=(w)=>top_({h:COL.every(c=>got.has(c))?w:'Wczytuję…',back:['grupy','Moje grupy']})+`<main class="w">${note()}</main>`;
 function vGroup(id){const g=one('groups',id);if(!g)return nf('Nie ma takiej grupy');
  const have=new Set(all('trainings').filter(t=>t.groupId===id).map(t=>t.subId));have.add(g.subId);
@@ -296,6 +298,7 @@ const libDraft=(l={})=>({type:l.type||'figure',name:l.name||'',photos:[...(l.pho
 const setItems=(id,f)=>{const t=one('trainings',id);if(t)patch('trainings',id,{items:f([...(t.items||[])])})};
 const usedSub=id=>all('groups').some(g=>g.subId===id)||all('trainings').some(t=>t.subId===id);
 const A={
+ async refresh(e,b){b.disabled=true;await Promise.all([...pend.values()].map(e=>e.run));location.reload()},
  go:e=>{S.edit=false;go(e.v)},set:e=>{S[e.k]=e.v;const l=$('#list');if(l&&e.k!=='home'){$('#q').blur()}render()},tab:e=>{S.tab[e.g]=e.v;render()},
  toggleEdit(){S.edit=!S.edit;render()},
  newGroup(){if(can())open('group',{},{name:'',subId:subs()[0]?.id||'',when:'',note:''})},
@@ -362,7 +365,9 @@ async function start(){render();
  try{await openDb();for(const k of['changed','backup'])M[k]=await tx(['meta'],false,s=>s.get(k))||0}catch{mode='off';render();return}
  db=local;assets=localAssets;navigator.storage?.persist?.().catch(()=>{});
  for(const c of COL)db.collection(c).onSnapshot(q=>{raw[c]=new Map(q.docs.map(x=>[x.id,x.data()]));got.add(c);fresh.add(c);if(COL.every(x=>fresh.has(x)))mode='ok';render()},()=>{mode='off';render()})}
-if('serviceWorker'in navigator){const first=!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(first&&!inTab)toast('Gotowe. Aplikacja działa teraz bez internetu.')}).catch(()=>{})}
+if('serviceWorker'in navigator){const first=!navigator.serviceWorker.controller;
+ if(!first)navigator.serviceWorker.addEventListener('controllerchange',()=>{newVer=true;if(db)render()});
+ navigator.serviceWorker.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).then(()=>navigator.serviceWorker.ready).then(()=>{if(first&&!inTab)toast('Gotowe. Aplikacja działa teraz bez internetu.')}).catch(()=>{})}
 inTab?gate():start();
 }
 </script></body></html>
