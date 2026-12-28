@@ -1060,14 +1060,6 @@
    "First add the app to your phone",
    "Спочатку додай застосунок на телефон"
   ],
-  "Stuknij przycisk udostępniania w Safari (kwadrat ze strzałką w górę).": [
-   "Tap the Share button in Safari (a square with an arrow pointing up).",
-   "Натисни кнопку «Поширити» в Safari (квадрат зі стрілкою вгору)."
-  ],
-  "Wybierz „Do ekranu początkowego” i potwierdź „Dodaj”.": [
-   "Choose “Add to Home Screen” and confirm with “Add”.",
-   "Вибери «На початковий екран» і підтверди «Додати»."
-  ],
   "Otwórz aplikację z nowej ikony, za pierwszym razem z internetem. Potem działa też bez niego.": [
    "Open the app from the new icon, online the first time. After that it also works offline.",
    "Відкрий застосунок із нової іконки, уперше — з інтернетом. Потім він працює і без нього."
@@ -1171,6 +1163,46 @@
   "Przewodnik po aplikacji": [
    "App tour",
    "Знайомство із застосунком"
+  ],
+  "Na dole ekranu, obok adresu strony, stuknij ikonę z kreskami.": [
+   "At the bottom of the screen, next to the page address, tap the icon with lines.",
+   "Унизу екрана, поруч з адресою сторінки, натисни іконку з рисками."
+  ],
+  "Wybierz „Udostępnij”.": [
+   "Choose “Share”.",
+   "Вибери «Поширити»."
+  ],
+  "Stuknij „Do ekranu głównego”. Jeśli tego nie widać, przewiń w dół albo stuknij „Pokaż więcej”.": [
+   "Tap “Add to Home Screen”. If you can’t see it, scroll down or tap “View More”.",
+   "Натисни «На початковий екран». Якщо цього не видно, прокрути вниз або натисни «Більше»."
+  ],
+  "Potwierdź przyciskiem „Dodaj”.": [
+   "Confirm with “Add”.",
+   "Підтверди кнопкою «Додати»."
+  ],
+  "Masz na dole kwadrat ze strzałką w górę? Stuknij go zamiast kroków 1 i 2.": [
+   "Do you see a square with an up arrow at the bottom? Tap it instead of steps 1 and 2.",
+   "Бачиш унизу квадрат зі стрілкою вгору? Натисни його замість кроків 1 і 2."
+  ],
+  "Na górze ekranu, obok adresu strony, stuknij trzy kropki.": [
+   "At the top of the screen, next to the page address, tap the three dots.",
+   "Угорі екрана, поруч з адресою сторінки, натисни три крапки."
+  ],
+  "Wybierz „Zainstaluj i utwórz skrót” albo „Dodaj do ekranu głównego”.": [
+   "Choose the option to install the app or “Add to Home screen”.",
+   "Вибери встановлення застосунку або «Додати на головний екран»."
+  ],
+  "Stuknij „Zainstaluj” i potwierdź.": [
+   "Tap “Install” and confirm.",
+   "Натисни «Установити» і підтверди."
+  ],
+  "Zainstaluj aplikację": [
+   "Install the app",
+   "Установити застосунок"
+  ],
+  "Masz już ikonę aplikacji? Otwieraj planer z niej. Dane w Chrome i w aplikacji są te same.": [
+   "Already have the app icon? Open the planner from it. The data in Chrome and in the app is the same.",
+   "Уже маєш іконку застосунку? Відкривай планер із неї. Дані в Chrome і в застосунку ті самі."
   ]
  },
  "bez_zmian": [
