@@ -102,7 +102,13 @@ def main():
     d = json.load(open(os.path.join(SRC, 'lang.json'), encoding='utf-8'))
     missing = [t for t in dict.fromkeys(src[a:b] for a, b in spots) if looks_like_text(t) and t not in d['teksty'] and t not in d['bez_zmian']]
     if missing: sys.exit('Brak tłumaczeń:\n' + '\n'.join(missing))
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(src)
+    # Pozycje startowe trafiają do każdego pliku we wszystkich językach.
+    lib = json.dumps(json.load(open(os.path.join(SRC, 'biblioteka-startowa.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
+    # Kopia zapasowa przyjmuje w identyfikatorach tylko litery, cyfry i _.
+    if re.search(r'"id":"(?!\w+")', lib): sys.exit('Zły identyfikator w bibliotece startowej')
+    mark = '/*BIBLIOTEKA*/[]'
+    if src.count(mark) != 1: sys.exit('Brak miejsca na bibliotekę startową')
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(src.replace(mark, lib))
     for n, lang in enumerate(('en', 'uk')):
         s, used = src, set()
         for a, b in reversed(spots):
@@ -116,7 +122,7 @@ def main():
             s = s.replace(a, b)
         unused = set(d['teksty']) - used
         if unused: print('Nieużywane:', unused)
-        open(os.path.join(OUT, lang + '.html'), 'w', encoding='utf-8').write(s)
+        open(os.path.join(OUT, lang + '.html'), 'w', encoding='utf-8').write(s.replace(mark, lib))
     print('Gotowe: index.html, en.html, uk.html;', len(d['teksty']), 'tekstów')
 
 

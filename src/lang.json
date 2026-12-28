@@ -248,18 +248,6 @@
    "Add training",
    "Додати тренування"
   ],
-  "Cały plan zrobiony": [
-   "Whole plan done",
-   "Увесь план виконано"
-  ],
-  "Dodaj kolejny trening, gdy będziesz gotowa.": [
-   "Add another training when you’re ready.",
-   "Додай наступне тренування, коли будеш готова."
-  ],
-  "Dodaj kolejny trening albo przenieś grupę na następny poziom. Ten plan zostanie w historii.": [
-   "Add another training or move the group to the next level. This plan will stay in the history.",
-   "Додай наступне тренування або переведи групу на наступний рівень. Цей план залишиться в історії."
-  ],
   "Zmień poziom": [
    "Change level",
    "Змінити рівень"
@@ -1203,6 +1191,18 @@
   "Masz już ikonę aplikacji? Otwieraj planer z niej. Dane w Chrome i w aplikacji są te same.": [
    "Already have the app icon? Open the planner from it. The data in Chrome and in the app is the same.",
    "Уже маєш іконку застосунку? Відкривай планер із неї. Дані в Chrome і в застосунку ті самі."
+  ],
+  "Dodaj przykładowe pozycje": [
+   "Add sample items",
+   "Додати приклади"
+  ],
+  "Nie udało się dodać pozycji.": [
+   "Couldn’t add the items.",
+   "Не вдалося додати позиції."
+  ],
+  "Cały plan zrobiony.": [
+   "Whole plan done.",
+   "Увесь план виконано."
   ]
  },
  "bez_zmian": [
