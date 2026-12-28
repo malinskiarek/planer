@@ -29,10 +29,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top.low .w{min-height:0;padding-right:18px}
 .top h1,.top p,.top nav,.top .acts{position:relative;z-index:1}.top nav{margin-bottom:auto;margin-left:-4px}
 .top .w:has(.art) h1{font-size:clamp(29px,8vw,42px)}
-.top img.art{position:absolute;right:0;bottom:0;height:calc(100% + env(safe-area-inset-top,0px));width:auto;max-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 38%);mask:linear-gradient(90deg,#0000,#000 38%)}
-.top.pho .w{position:static;padding-right:18px}.top img.gp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.top.pho::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2b1022d9,#2b1022a6 55%,#2b102266)}
-.grp .gt{float:right;width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--line);margin-left:14px}.grp .bar{clear:both}
+.top img.art{position:absolute;right:0;bottom:0;height:calc(100% + env(safe-area-inset-top,0px));width:auto;max-width:none;transform:translateX(32.45%);-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%);mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%)}
+.top img.gp{position:absolute;right:0;bottom:0;width:min(58%,360px);height:calc(100% + env(safe-area-inset-top,0px));object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 40%);mask:linear-gradient(90deg,#0000,#000 40%)}
+@media(min-width:760px){.top img.gp{-webkit-mask:linear-gradient(90deg,#0000,#000 30%,#000 75%,#0000);mask:linear-gradient(90deg,#0000,#000 30%,#000 75%,#0000)}}
+.grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grp{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;padding:12px!important;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;background:var(--hero);color:#fff;font-weight:500;font-size:14px;line-height:1.3}
+.grp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.grp img.dn{object-position:24% 0}
+.grp::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(#2b102200,#2b1022b8 42%,#2b1022e6)}
+.grp>span,.grp h3{position:relative;z-index:1}.grp h3{font-size:19px;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grp>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grp .ct{position:absolute;right:10px;top:10px;background:#2b1022cc;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
+.slot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}.slot button{display:grid;place-items:center;padding:0}
 .top .bar{position:relative;z-index:1;max-width:190px;margin-top:2px}.top .bar i{background:#ffffff4d}.top .bar i.d{background:#fff}.top .bar i.n{background:var(--acc)}
 .ver{display:inline-block;margin-left:4px;padding:3px 11px;border-radius:20px;background:#0000003d;font-size:13px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -44,11 +50,7 @@ main section{padding-top:28px}.sh{display:flex;align-items:center;justify-conten
 .lk{color:var(--link)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 18px;margin-inline:-18px;scrollbar-width:none}
 .chips button{flex:none;padding:0 16px;border-radius:22px;background:var(--soft)}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grp{background:var(--soft);border-radius:20px;margin-bottom:12px;overflow:hidden}
-.grp>button{display:block;width:100%;text-align:left;padding:16px 18px 14px;font-weight:500}
-.grp .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .bar{display:flex;gap:3px;height:10px;margin-top:12px}.bar i{flex:1;background:light-dark(#fff,#5a2a3b);border-radius:3px}.bar i.d{background:light-dark(#b80f4a,#ff6f9b)}.bar i.n{background:var(--acc)}
-.grp .nx{background:var(--acc);color:var(--dark);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px;font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .tile{text-align:left;border-radius:18px;background:var(--soft);padding:14px!important;min-height:132px!important;display:flex;flex-direction:column;gap:4px;font-weight:500}
 .tile h3{font-size:21px}.tile .st{margin-top:auto;font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
@@ -96,7 +98,7 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='7';let newVer=false;
+const VER='8';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -187,6 +189,10 @@ const plan=(g,sub)=>all('trainings').filter(t=>t.groupId===g&&t.subId===sub).sor
 const ME={id:'me',name:'Moje treningi',subId:'me'},grp=id=>id==='me'?ME:one('groups',id),gh=id=>id==='me'?'moje':'g-'+id;
 const nextOf=l=>l.find(t=>!t.done);
 const kinds=()=>[...Object.entries(TY),...all('kinds').sort(byName).map(k=>[k.id,k.name])],kindName=t=>TY[t]||one('kinds',t)?.name||TY.figure;
+const DAYS=['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'],DSH=['pon.','wt.','śr.','czw.','pt.','sob.','niedz.'];
+const term=(g,sh)=>g.slots?.length?g.slots.map(x=>[(sh?DSH:DAYS)[x.d],x.h].filter(Boolean).join(' ')).join(', '):g.when||'';
+// dawny termin wpisany tekstem, np. "wtorek 18:00", zamieniamy na dzień i godzinę
+const oldTerm=w=>{const m=/^\s*(\S+?)\.?,?\s*(?:godz\.?\s*)?(?:(\d{1,2})[:.](\d{2}))?\s*$/i.exec(w||'');if(!m)return null;const n=m[1].toLocaleLowerCase('pl'),d=DAYS.findIndex((x,i)=>x===n||DSH[i].replace('.','')===n);return d<0||+m[2]>23||+m[3]>59?null:{d,h:m[2]?m[2].padStart(2,'0')+':'+m[3]:''}};
 const byName=(a,b)=>String(a.name).localeCompare(String(b.name),'pl');
 const no=t=>plan(t.groupId,t.subId).findIndex(x=>x.id===t.id)+1;
 const item=(it)=>one('library',it.ref)||{name:it.name,type:it.type,photos:[],links:[],missing:true};
@@ -200,26 +206,26 @@ const art=()=>'<picture><source media="(prefers-reduced-motion:reduce)" srcset="
 const S={home:'',lt:'',lv:'',q:'',tab:{},edit:false};
 const route=()=>{const h=location.hash.slice(1);return h==='biblioteka'?['lib']:h==='moje'?['g','me']:h.startsWith('g-')?['g',h.slice(2)]:h.startsWith('t-')?['t',h.slice(2)]:['home']};
 const go=h=>{location.hash=h};
-const top_=(o)=>`<header class="top ${o.p==null?'low':''} ${o.photo?'pho':''}"><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:o.p==null?'':`<nav><span class="ver">Wersja ${VER}</span></nav>`}<h1>${esc(o.h)}</h1>${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
+const top_=(o)=>`<header class="top ${o.p==null?'low':''} "><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:o.p==null?'':`<nav><span class="ver">Wersja ${VER}</span></nav>`}<h1>${esc(o.h)}</h1>${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
 const note=()=>(newVer?`<section><div class="box" style="white-space:normal;display:flex;align-items:center;justify-content:space-between;gap:12px"><p><b>Jest nowa wersja</b></p><button class="pri" data-a="refresh">Odśwież</button></div></section>`:'')+(mode==='off'?`<section><div class="empty"><h2>Nie widzę Twoich danych</h2><p>Nie udało się odczytać pamięci telefonu. Zamknij aplikację całkowicie i otwórz ją jeszcze raz.</p></div></section>`:slow?`<section><p class="box">Odczyt danych trwa dłużej niż zwykle. Zamknij aplikację i otwórz ją ponownie, jeśli to nie minie.</p></section>`:'');
 const bar=(l)=>{const n=nextOf(l);return l.length?`<div class="bar" aria-hidden="true">${l.map(t=>`<i class="${t.done?'d':t===n?'n':''}"></i>`).join('')}</div>`:''};
 function vHome(){const L=levels(),G=all('groups'),sb=subs(),f=L.some(l=>l.id===S.home)?S.home:'';
- const card=g=>{const p=plan(g.id,g.subId),n=nextOf(p),d=p.filter(t=>t.done).length;return `<article class="grp"><button data-a="go" data-v="g-${esc(g.id)}">${g.photos?.[0]?`<img class="gt" alt="" ${pic(g.photos[0],"t")}>`:""}<span class="row"><h3>${esc(g.name)}</h3><span class="sm">${p.length?`${d} z ${p.length}`:''}</span></span><span class="mut">${esc([subName(g.subId),g.when].filter(Boolean).join(', '))}</span>${bar(p)}</button>${n?`<button class="nx" data-a="go" data-v="t-${esc(n.id)}"><span>Następny: Trening ${p.indexOf(n)+1}${n.topic?', '+esc(n.topic):''}</span><span aria-hidden="true">›</span></button>`:`<button class="nx" data-a="go" data-v="g-${esc(g.id)}"><span>${p.length?'Wszystkie treningi zrobione':'Rozpisz pierwszy trening'}</span><span aria-hidden="true">›</span></button>`}</article>`};
- const sec=L.filter(l=>!f||l.id===f).map(l=>{const g=G.filter(g=>(l.subs||[]).some(s=>s.id===g.subId)).sort((a,b)=>l.subs.findIndex(s=>s.id===a.subId)-l.subs.findIndex(s=>s.id===b.subId)||byName(a,b));return g.length?`<section><div class="sh"><h2>${esc(l.name)}</h2></div>${g.map(card).join('')}</section>`:f?`<section><p class="box">Nie masz jeszcze grupy na poziomie ${esc(l.name)}.</p></section>`:''}).join('');
+ const card=g=>{const p=plan(g.id,g.subId),t=term(g,true);return `<button class="grp" data-a="go" data-v="g-${esc(g.id)}">${g.photos?.[0]?`<img class="gt" alt="" ${pic(g.photos[0],'f')}>`:'<img class="dn" alt="" src="hero-still.webp">'}${p.length?`<span class="ct" aria-label="Zrobione treningi">${p.filter(t=>t.done).length} z ${p.length}</span>`:''}<h3>${esc(g.name)}</h3><span>${esc(subName(g.subId))}</span>${t?`<span>${esc(t)}</span>`:''}${g.place?`<span>${esc(g.place)}</span>`:''}</button>`};
+ const sec=L.filter(l=>!f||l.id===f).map(l=>{const g=G.filter(g=>(l.subs||[]).some(s=>s.id===g.subId)).sort((a,b)=>l.subs.findIndex(s=>s.id===a.subId)-l.subs.findIndex(s=>s.id===b.subId)||byName(a,b));return g.length?`<section><div class="sh"><h2>${esc(l.name)}</h2></div><div class="grps">${g.map(card).join('')}</div></section>`:f?`<section><p class="box">Nie masz jeszcze grupy na poziomie ${esc(l.name)}.</p></section>`:''}).join('');
  const lost=f?[]:G.filter(g=>!sb.some(s=>s.id===g.subId));
  const ready=COL.every(c=>got.has(c));
  return top_({h:'Moje grupy',p:.5,s:`<p>${ready?(G.length?plural(G.length,'grupa','grupy','grup'):'Zacznij od pierwszej grupy'):mode==='off'?'Brak połączenia z danymi':'Wczytuję Twoje treningi…'}</p>`})+`<main class="w">${note()}${ready?`
  <section><div class="sh" style="margin:0"><button class="pri" data-a="newGroup">Dodaj grupę</button><button class="lk" data-a="levels">Edytuj poziomy</button></div></section>
  ${needBackup()?`<section style="padding-top:16px"><div class="box" style="white-space:normal"><p>${M.backup?"Ostatnia kopia zapasowa ma ponad dwa tygodnie.":"Nie masz jeszcze kopii zapasowej. Dane są tylko w tym telefonie."}</p><button class="lk" data-a="backup">Zrób kopię</button></div></section>`:""}
  ${G.length&&L.length>1?`<div class="chips" style="margin-top:16px"><button data-a="set" data-k="home" data-v="" aria-pressed="${!f}">Wszystkie</button>${L.map(l=>`<button data-a="set" data-k="home" data-v="${esc(l.id)}" aria-pressed="${f===l.id}">${esc(l.name)}</button>`).join('')}</div>`:''}
- ${G.length?sec+(lost.length?`<section><div class="sh"><h2>Bez poziomu</h2></div>${lost.map(card).join('')}</section>`:''):`<section><div class="empty"><h2>Nie masz jeszcze żadnej grupy</h2><p>Dodaj grupę i wybierz jej poziom. Potem rozpiszesz Trening 1, 2, 3 i kolejne, a tutaj zobaczysz, który jest następny.</p></div></section>`}
+ ${G.length?sec+(lost.length?`<section><div class="sh"><h2>Bez poziomu</h2></div><div class="grps">${lost.map(card).join('')}</div></section>`:''):`<section><div class="empty"><h2>Nie masz jeszcze żadnej grupy</h2><p>Dodaj grupę i wybierz jej poziom. Potem wejdź w nią i rozpisz Trening 1, 2, 3 i kolejne.</p></div></section>`}
  <section><button class="lk" data-a="backup">Kopia zapasowa</button></section>`:''}</main>`}
 const nf=(w)=>top_({h:COL.every(c=>got.has(c))?w:'Wczytuję…',back:['grupy','Moje grupy']})+`<main class="w">${note()}</main>`;
 function vGroup(id){const g=grp(id),me=id==='me';if(!g)return nf('Nie ma takiej grupy');
  const have=new Set(all('trainings').filter(t=>t.groupId===id).map(t=>t.subId));have.add(g.subId);
  const tabs=[...subs().filter(s=>have.has(s.id)).map(s=>s.id)];for(const x of have)if(!tabs.includes(x))tabs.push(x);
  const tab=tabs.includes(S.tab[id])?S.tab[id]:g.subId,cur=tab===g.subId,p=plan(id,tab),n=cur?nextOf(p):null,d=p.filter(t=>t.done).length;
- return top_({h:g.name,photo:g.photos?.[0],back:me?null:['grupy','Moje grupy'],p:p.length?d/p.length:0,s:`<p>${me?'Twój własny plan, poza grupami':esc([subName(g.subId),g.when].filter(Boolean).join(', '))}</p><p>${p.length?`Zrobione: ${d} z ${p.length}`:'Plan jest jeszcze pusty'}</p>${bar(p)}<div class="acts">${me?'':`<button data-a="editGroup" data-v="${esc(id)}">Edytuj grupę</button>`}${p.length?`<button data-a="copyPlan" data-v="${esc(id)}" data-k="${esc(tab)}">Kopiuj wszystkie treningi</button>`:''}</div>`})+`<main class="w">${note()}
+ return top_({h:g.name,photo:g.photos?.[0],back:me?null:['grupy','Moje grupy'],p:p.length?d/p.length:0,s:`<p>${me?'Twój własny plan, poza grupami':esc([subName(g.subId),term(g)].filter(Boolean).join(', '))}</p>${g.place?`<p>${esc(g.place)}</p>`:''}<p>${p.length?`Zrobione: ${d} z ${p.length}`:'Plan jest jeszcze pusty'}</p>${bar(p)}<div class="acts">${me?'':`<button data-a="editGroup" data-v="${esc(id)}">Edytuj grupę</button>`}${p.length?`<button data-a="copyPlan" data-v="${esc(id)}" data-k="${esc(tab)}">Kopiuj wszystkie treningi</button>`:''}</div>`})+`<main class="w">${note()}
  ${g.note?`<section><div class="box">${esc(g.note)}</div></section>`:''}
  ${tabs.length>1?`<div class="chips" style="margin-top:18px">${tabs.map(s=>`<button data-a="tab" data-g="${esc(id)}" data-v="${esc(s)}" aria-pressed="${s===tab}">${esc(subName(s))}${s===g.subId?' (teraz)':''}</button>`).join('')}</div>`:''}
  <section><div class="sh"><h2>${cur?'Treningi':'Historia: '+esc(subName(tab))}</h2></div>
@@ -263,9 +269,9 @@ const pickList=s=>{const A=all('library').filter(l=>(s.kind2==='exercise')===(l.
  return (A.length?A.map(l=>`<div class="it"><button class="op tick" style="width:auto;height:auto;margin:0;display:flex" role="checkbox" data-a="sel" data-v="${esc(l.id)}" aria-checked="${s.d.sel.includes(l.id)}">${thumb(l)}<span>${esc(l.name)}<small>${esc(kindName(l.type))}</small></span><i style="flex:none">${ic(I.ok,18)}</i></button></div>`).join(''):`<p class="mut">${s.d.q?'Nie ma takiej pozycji w bibliotece.':'W bibliotece nie ma tu jeszcze żadnej pozycji.'}</p>`)};
 const dropAdded=({d})=>{for(const p of d.added)assets?.delete(p).catch(()=>{})},dropUnused=(old,d)=>{for(const p of new Set([...old,...d.added]))if(!d.photos.includes(p))assets?.delete(p).catch(()=>{})};
 const SH={
- group:{t:s=>s.ctx.id?'Edytuj grupę':'Nowa grupa',ok:'Zapisz',h:({d,ctx,busy})=>fld('name','Nazwa grupy',inp('name',d,'placeholder="np. Wtorek Basic"'))+fld('subId','Poziom',`<select id="f-subId" data-f="subId">${levelOpts(d.subId)}</select>${ctx.id?'<p class="sm mut" style="margin-top:6px">Po zmianie poziomu zaczniesz nowy plan od Treningu 1. Dotychczasowe treningi zostaną w historii grupy.</p>':''}`)+photoField('Zdjęcie grupy',d,busy,1)+fld('when','Termin zajęć',inp('when',d,'placeholder="Opcjonalnie, np. wtorek 18:00"'))+fld('note','Notatka',area('note',d,'placeholder="Opcjonalnie"'))+(ctx.id?'<button class="lk" data-a="askDelGroup">Usuń grupę</button>':''),
+ group:{t:s=>s.ctx.id?'Edytuj grupę':'Nowa grupa',ok:'Zapisz',h:({d,ctx,busy})=>fld('name','Nazwa grupy',inp('name',d,'placeholder="np. Wtorek Basic"'))+fld('subId','Poziom',`<select id="f-subId" data-f="subId">${levelOpts(d.subId)}</select>${ctx.id?'<p class="sm mut" style="margin-top:6px">Po zmianie poziomu zaczniesz nowy plan od Treningu 1. Dotychczasowe treningi zostaną w historii grupy.</p>':''}`)+`<div class="f"><span class="lab">Dzień i godzina zajęć</span>${d.slots.map((x,i)=>`<div class="slot"><select id="f-day${i}" data-f="slot" data-i="${i}" data-j="d" aria-label="Dzień ${i+1}"><option value="">Dzień</option>${DAYS.map((n,j)=>`<option value="${j}" ${x.d===j?'selected':''}>${n}</option>`).join('')}</select><input id="f-hour${i}" type="time" data-f="slot" data-i="${i}" data-j="h" aria-label="Godzina ${i+1}" value="${esc(x.h)}"><button data-a="rmSlot" data-i="${i}" aria-label="Usuń termin ${i+1}">${ic(I.x)}</button></div>`).join('')}<button class="lk" data-a="addSlot">Dodaj kolejny termin</button></div>`+(d.when?fld('when','Termin wpisany wcześniej',inp('when',d)):'')+fld('place','Miejsce zajęć',inp('place',d,'placeholder="Opcjonalnie, np. studio, sala 2"'))+photoField('Zdjęcie grupy',d,busy,1)+fld('note','Notatka',area('note',d,'placeholder="Opcjonalnie"'))+(ctx.id?'<button class="lk" data-a="askDelGroup">Usuń grupę</button>':''),
   cancel:dropAdded,
-  async save({d,ctx,busy}){if(busy)return 'Poczekaj, aż zdjęcie się doda.';const o={name:d.name.trim(),subId:d.subId,when:d.when.trim(),note:d.note.trim(),photos:d.photos},old=ctx.id?(one('groups',ctx.id)?.photos||[]):[];if(!o.name)return 'Wpisz nazwę grupy.';if(!o.subId)return 'Najpierw dodaj poziom w „Edytuj poziomy”.';
+  async save({d,ctx,busy}){if(busy)return 'Poczekaj, aż zdjęcie się doda.';const o={name:d.name.trim(),subId:d.subId,when:d.when.trim(),slots:d.slots.filter(x=>x.d!=='').sort((a,b)=>a.d-b.d||(a.h<b.h?-1:1)),place:d.place.trim(),note:d.note.trim(),photos:d.photos},old=ctx.id?(one('groups',ctx.id)?.photos||[]):[];if(!o.name)return 'Wpisz nazwę grupy.';if(d.slots.some(x=>x.h&&x.d===''))return 'Wybierz dzień do podanej godziny.';if(!o.subId)return 'Najpierw dodaj poziom w „Edytuj poziomy”.';
    if(ctx.id){delete S.tab[ctx.id];const ok=await patch('groups',ctx.id,o);if(ok)dropUnused(old,d);return ok}const id=uid();if(await create('groups',id,o)){dropUnused(old,d);go('g-'+id);return true}return false}},
  training:{t:()=>'Edytuj trening',ok:'Zapisz',h:({d,ctx})=>{const t=one('trainings',ctx.id),n=t?plan(t.groupId,t.subId).length:1;return fld('topic','Temat',inp('topic',d,'placeholder="Opcjonalnie, np. Obroty i wejścia"'))+fld('date','Planowana data',inp('date',d,'type="date"'))+(t?.done?fld('doneAt','Data wykonania',inp('doneAt',d,`type="date" max="${today()}"`)):'')+fld('pos','Miejsce w planie',`<select id="f-pos" data-f="pos">${Array.from({length:n},(_,i)=>`<option ${+d.pos===i+1?'selected':''} value="${i+1}">Trening ${i+1}</option>`).join('')}</select>`)+fld('warmup','Rozgrzewka',area('warmup',d,'placeholder="Opcjonalnie"'))+fld('note','Notatki',area('note',d,'placeholder="Opcjonalnie, np. co powtórzyć następnym razem"'))+'<button class="lk" data-a="askDelTraining">Usuń trening</button>'},
   async save({d,ctx}){const t=one('trainings',ctx.id);if(!t)return 'Tego treningu już nie ma.';if(t.done&&!d.doneAt)return 'Wybierz datę wykonania.';if(t.done&&d.doneAt>today())return 'Data wykonania nie może być w przyszłości.';const l=plan(t.groupId,t.subId).filter(x=>x.id!==t.id);l.splice(+d.pos-1,0,t);
@@ -322,8 +328,8 @@ const A={
  async refresh(e,b){b.disabled=true;await Promise.all([...pend.values()].map(e=>e.run));location.reload()},
  go:e=>{S.edit=false;go(e.v)},set:e=>{S[e.k]=e.v;const l=$('#list');if(l&&e.k!=='home'){$('#q').blur()}render()},tab:e=>{S.tab[e.g]=e.v;render()},
  toggleEdit(){S.edit=!S.edit;render()},
- newGroup(){if(can())open('group',{},{name:'',subId:subs()[0]?.id||'',when:'',note:'',photos:[],added:[]})},
- editGroup(e){const g=one('groups',e.v);if(can()&&g)open('group',{id:g.id},{name:g.name,subId:subs().some(s=>s.id===g.subId)?g.subId:subs()[0]?.id||'',when:g.when||'',note:g.note||'',photos:[...(g.photos||[])],added:[]})},
+ newGroup(){if(can())open('group',{},{name:'',subId:subs()[0]?.id||'',when:'',slots:[{d:'',h:''}],place:'',note:'',photos:[],added:[]})},
+ editGroup(e){const g=one('groups',e.v),old=g&&!g.slots?.length?oldTerm(g.when):null;if(can()&&g)open('group',{id:g.id},{name:g.name,subId:subs().some(s=>s.id===g.subId)?g.subId:subs()[0]?.id||'',when:old?'':g.when||'',slots:g.slots?.length?g.slots.map(x=>({...x})):[old||{d:'',h:''}],place:g.place||'',note:g.note||'',photos:[...(g.photos||[])],added:[]})},
  levels(){if(can())open('levels',{},{l:levels().map(l=>({id:l.id,name:l.name,subs:(l.subs||[]).map(s=>({...s}))}))})},
  addTraining(e){const g=grp(e.v);if(!can()||!g)return;const p=plan(g.id,g.subId),id=uid();create('trainings',id,{groupId:g.id,subId:g.subId,order:(p.at(-1)?.order??-1)+1,topic:'',date:'',warmup:'',note:'',done:false,doneAt:'',items:[]});go('t-'+id)},
  editTraining(e){const t=one('trainings',e.v);if(can()&&t)open('training',{id:t.id},{topic:t.topic||'',date:t.date||'',warmup:t.warmup||'',note:t.note||'',pos:no(t),doneAt:t.doneAt||''});if(t&&e.k==='doneAt')topS()?.el.querySelector('#f-doneAt')?.scrollIntoView({block:'center'})},
@@ -344,6 +350,7 @@ const A={
  async rmKind(){const s=topS(),id=s.ctx.id,par=stack[stack.length-2],n=all('library').filter(l=>l.type===id&&l.id!==par?.ctx.id).length,self=par?.ctx.id&&one('library',par.ctx.id)?.type===id;
   if(n||self)return fail(s,'Ten rodzaj jest używany w bibliotece, więc nie można go usunąć. Najpierw zmień rodzaj tych pozycji i zapisz je.');if(await del('kinds',id)){if(topS()===s)pop();if(par?.kind==='lib'&&!par.closed){par.d.type='figure';draw(par)}}},
  type(e){const s=topS();s.d.type=e.v;draw(s)},addLink(){const s=topS();s.d.links.push('');draw(s);s.el.querySelector('#f-link'+(s.d.links.length-1)).focus()},
+ addSlot(){const s=topS();s.d.slots.push({d:'',h:''});draw(s)},rmSlot(e){const s=topS();s.d.slots.splice(+e.i,1);if(!s.d.slots.length)s.d.slots.push({d:'',h:''});draw(s)},
  rmPhoto(e){const s=topS();s.d.photos.splice(+e.v,1);draw(s)},
  addLv(){const s=topS();s.d.l.push({id:uid(),name:'',subs:[{id:uid(),name:''}]});draw(s);s.el.querySelector('#l'+(s.d.l.length-1)).focus()},
  addSub(e){const s=topS(),l=s.d.l[e.i];l.subs.push({id:uid(),name:l.name?l.name+' '+(l.subs.length+1):''});draw(s)},
@@ -370,7 +377,7 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset,b)});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;$('#list').innerHTML=libList();last='';return}
  const s=topS(),f=t.dataset.f;if(!s||!f)return;const{i,j}=t.dataset;
- if(f==='links')s.d.links[i]=t.value;else if(f==='lv')s.d.l[i].name=t.value;else if(f==='sub')s.d.l[i].subs[j].name=t.value;else s.d[f]=t.value;if(s.kind==='copyPlan'&&f==='g')draw(s);
+ if(f==='links')s.d.links[i]=t.value;else if(f==='lv')s.d.l[i].name=t.value;else if(f==='slot')s.d.slots[i][j]=j==='d'?(t.value===''?'':+t.value):t.value;else if(f==='sub')s.d.l[i].subs[j].name=t.value;else s.d[f]=t.value;if(s.kind==='copyPlan'&&f==='g')draw(s);
  if(s.kind==='pick')s.el.querySelector('#plist').innerHTML=pickList(s)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('dialog input:not([type=search])')){e.preventDefault();topS().el.querySelector('[data-a=save]')?.click()}});
 async function shrink(f,max=1600){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return await new Promise((r,n)=>c.toBlob(b=>b?r(b):n(new Error('blob')),'image/jpeg',.84))}finally{URL.revokeObjectURL(u)}}
