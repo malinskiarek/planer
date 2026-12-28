@@ -128,7 +128,7 @@ dialog.menu{max-height:none;overflow-y:auto}
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='19';let newVer=false;
+const VER='20';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -315,8 +315,9 @@ const SUG='https://europe-west1-planer-sugestie.cloudfunctions.net/sugestia',SQ=
 const sugQ=()=>{try{const q=JSON.parse(localStorage.getItem(SQ));return Array.isArray(q)?q:[]}catch{return[]}},sugSet=q=>{try{localStorage.setItem(SQ,JSON.stringify(q));return true}catch{return false}};
 const phone=()=>{const u=navigator.userAgent,m=/(iPhone|iPad).*? OS (\d+)[_.](\d+)/.exec(u);if(m)return m[1]+' '+m[2]+'.'+m[3];const a=/Android (\d+)/.exec(u);return a?'Android '+a[1]:'komputer'};
 let sugRun=null,sugAt=0;
-async function sugLoop(){for(const x of sugQ()){let c=0;try{c=(await fetch(SUG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x),signal:AbortSignal.timeout?.(15000)})).status}catch{}
- if(c!==200&&c!==201&&c!==400)return;sugSet(sugQ().filter(y=>y.id!==x.id))}}
+async function sugLoop(){for(const{n,...x}of sugQ()){let c=0;try{if(n)x.zrzuty=await tx(['meta'],false,s=>s.get('sug-'+x.id))||[];c=(await fetch(SUG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x),signal:AbortSignal.timeout?.(60000)})).status}catch{}
+ if(![200,201,400,413].includes(c))return;sugSet(sugQ().filter(y=>y.id!==x.id));if(n)await tx(['meta'],true,s=>s.delete('sug-'+x.id)).catch(()=>{})}}
+async function shot(f){for(const m of[1600,1200,800]){const b=await shrink(f,m);if(b.size<1e6)return{b:await b64(b),url:URL.createObjectURL(b)}}throw 0}
 async function sugSend(now){if(sugRun){await sugRun;if(!now)return}if(!sugQ().length||!now&&Date.now()-sugAt<6e4)return;sugAt=Date.now();sugRun=sugLoop();try{await sugRun}finally{sugRun=null}}
 addEventListener('online',()=>sugSend());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sugSend()});
 
@@ -387,8 +388,11 @@ const SH={
  <div class="opt"><span class="lab">Język</span><div class="seg">${LANGS.map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('')}</div></div>
  <div class="opt"><span class="lab">Kolor aplikacji</span><div class="sw">${COLORS.map(([k,n,c])=>`<button data-a="ui" data-k="color" data-v="${k}" aria-pressed="${(UI.color||'malina')===k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
  <div class="opt"><span class="lab">Tło</span><div class="seg">${[['','Jak w telefonie'],['light','Jasne'],['dark','Ciemne']].map(([k,n])=>`<button data-a="ui" data-k="mode" data-v="${k}" aria-pressed="${(UI.mode||'')===k}">${n}</button>`).join('')}</div></div><p class="ver mut" style="font-size:13px;margin-top:12px;opacity:.8">Wersja ${VER}</p>`},
- sug:{t:()=>'Zgłoś sugestię',ok:'Wyślij',h:({d})=>`<div class="f"><span class="lab">Czego dotyczy</span><div class="seg">${[['pomysl','Pomysł'],['blad','Coś nie działa']].map(([k,n])=>`<button data-a="sugKind" data-v="${k}" aria-pressed="${d.kind===k}">${n}</button>`).join('')}</div></div>`+fld('text','Wiadomość',area('text',d,'maxlength="2000" rows="7" placeholder="Napisz, co zmienić albo co się dzieje"'))+`<p class="sm mut">Autor aplikacji dostanie tę wiadomość, wersję aplikacji, język i rodzaj telefonu. Dane o grupach i treningach zostają u Ciebie.</p>`+(sugQ().length?`<p class="sm mut" style="margin-top:10px">Starsze wiadomości czekają na wysłanie: ${sugQ().length}</p>`:''),
-  async save({d}){const text=d.text.trim();if(!text)return 'Napisz wiadomość.';const id=uid();if(!sugSet([...sugQ(),{id,rodzaj:d.kind,tekst:text,wersja:VER,jezyk:LANG,telefon:phone(),kiedy:Date.now()}]))return 'Nie udało się zapisać wiadomości.';await sugSend(true);toast(sugQ().some(x=>x.id===id)?'Zapisane. Wyśle się samo, gdy będzie połączenie.':'Wysłane. Dziękuję!');return true}},
+ sug:{t:()=>'Zgłoś sugestię',ok:'Wyślij',h:({d,busy})=>`<div class="f"><span class="lab">Czego dotyczy</span><div class="seg">${[['pomysl','Pomysł'],['blad','Coś nie działa']].map(([k,n])=>`<button data-a="sugKind" data-v="${k}" aria-pressed="${d.kind===k}">${n}</button>`).join('')}</div></div>`+fld('sig','Podpis',inp('sig',d,'maxlength="60" placeholder="Np. imię, pseudonim albo anonim"'))+fld('text','Wiadomość',area('text',d,'maxlength="2000" rows="6" placeholder="Napisz, co zmienić albo co się dzieje"')+'<p class="sm mut" style="margin-top:6px">Do 2000 znaków.</p>')+`<div class="f"><span class="lab">Zrzuty ekranu</span><div class="phs">${d.shots.map((x,i)=>`<div><img alt="Zrzut ${i+1}" src="${x.url}"><button data-a="rmShot" data-v="${i}" aria-label="Usuń zrzut ${i+1}">${ic(I.x,20)}</button></div>`).join('')}${d.shots.length<3?`<label for="f-shot">${busy?'Dodaję…':'Dodaj zrzut'}<input id="f-shot" type="file" accept="image/*" multiple ${busy?'disabled':''}></label>`:''}</div><p class="sm mut" style="margin-top:6px">Najwyżej 3. Sprawdź, czy nie widać na nich czegoś prywatnego.</p></div><p class="sm mut">Autor aplikacji dostanie podpis, wiadomość, zrzuty, wersję aplikacji, język i rodzaj telefonu. Inne dane zostają u Ciebie.</p>`+(sugQ().length?`<p class="sm mut" style="margin-top:10px">Starsze wiadomości czekają na wysłanie: ${sugQ().length}</p>`:''),
+  async save({d,busy}){if(busy)return 'Poczekaj, aż zdjęcie się doda.';const sig=d.sig.trim(),text=d.text.trim();if(!sig)return 'Podpisz się. Może to być cokolwiek.';if(!text)return 'Napisz wiadomość.';
+   const id=uid();try{if(d.shots.length)await tx(['meta'],true,m=>m.put(d.shots.map(x=>x.b),'sug-'+id))}catch{return 'Nie udało się zapisać wiadomości.'}
+   if(!sugSet([...sugQ(),{id,rodzaj:d.kind,podpis:sig.slice(0,60),tekst:text.slice(0,2000),n:d.shots.length,wersja:VER,jezyk:LANG,telefon:phone(),kiedy:Date.now()}]))return 'Nie udało się zapisać wiadomości.';UI.sig=sig;saveUI();
+   await Promise.race([sugSend(true),new Promise(r=>setTimeout(r,12000))]);toast(sugQ().some(x=>x.id===id)?'Zapisane. Wyśle się samo w tle.':'Wysłane. Dziękuję!');return true}},
  ask:{h:({ctx})=>`<h2 style="margin-bottom:10px">${esc(ctx.h)}</h2><p>${esc(ctx.p)}</p><div class="stackb"><button class="pri" data-a="yes">${esc(ctx.b)}</button><button class="sec" data-a="close">Anuluj</button></div>`}
 };
 function draw(s){const k=SH[s.kind],sc=s.el.querySelector('.sb')?.scrollTop||0,ms=s.el.scrollTop;
@@ -435,7 +439,7 @@ const A={
  async defAdd(){if(!can())return;try{const m=defMiss();if(!m.length)return;await local.many(m);toast('Przykładowe pozycje są w bibliotece.')}catch{toast('Nie udało się dodać pozycji.')}},
  async rmKind(){const s=topS(),id=s.ctx.id,par=stack[stack.length-2],n=all('library').filter(l=>l.type===id&&l.id!==par?.ctx.id).length,self=par?.ctx.id&&one('library',par.ctx.id)?.type===id;
   if(n||self)return fail(s,'Ten rodzaj jest używany w bibliotece, więc nie można go usunąć. Najpierw zmień rodzaj tych pozycji i zapisz je.');if(await del('kinds',id)){if(topS()===s)pop();if(par?.kind==='lib'&&!par.closed){par.d.type='figure';draw(par)}}},
- sug(){open('sug',{},{kind:'pomysl',text:''})},sugKind(e){const s=topS();s.d.kind=e.v;draw(s)},
+ sug(){open('sug',{},{kind:'pomysl',sig:UI.sig||'',text:'',shots:[]})},rmShot(e){const s=topS();URL.revokeObjectURL(s.d.shots.splice(+e.v,1)[0].url);draw(s)},sugKind(e){const s=topS();s.d.kind=e.v;draw(s)},
  type(e){const s=topS();s.d.type=e.v;draw(s)},libLevel(e){const s=topS();s.d.levelId=e.v;draw(s)},addLink(){const s=topS();s.d.links.push('');draw(s);s.el.querySelector('#f-link'+(s.d.links.length-1)).focus()},
  addSlot(){const s=topS();s.d.slots.push({d:'',h:''});draw(s)},rmSlot(e){const s=topS();s.d.slots.splice(+e.i,1);if(!s.d.slots.length)s.d.slots.push({d:'',h:''});draw(s)},
  rmVideo(e){const s=topS();s.d.videos.splice(+e.v,1);draw(s)},
@@ -488,6 +492,7 @@ document.addEventListener('change',async e=>{if(e.target.id==='f-vid'){const f=e
  if(e.target.id==='f-restore'){const s=topS(),file=e.target.files[0];if(!file)return;s.d.reading=true;draw(s);let b;try{b=await readBackup(file)}catch{}s.d.reading=false;if(s.closed)return;draw(s);
  if(!b)return fail(s,'To nie jest pełny plik kopii z tej aplikacji.');s.d.res={file,b};const n=p=>b.docs.filter(([k])=>k.startsWith(p)).length,dt=new Date(b.date);
  open('ask',{do:'restore',h:'Wczytać tę kopię?',p:`Kopia${isNaN(dt)?'':' z '+dt.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'})}: ${plural(n('groups/'),'grupa','grupy','grup')}, ${plural(n('trainings/'),'trening','treningi','treningów')}, ${plural(n('library/'),'pozycja','pozycje','pozycji')} w bibliotece. Zastąpi wszystko, co jest teraz w aplikacji.`,b:'Wczytaj kopię'});return}
+ if(e.target.id==='f-shot'){const s=topS(),fs=[...e.target.files];if(!fs.length)return;s.busy=true;draw(s);let bad='';for(const f of fs){if(s.d.shots.length>=3){bad='Można dodać najwyżej 3 zrzuty.';break}try{s.d.shots.push(await shot(f))}catch{bad='Nie udało się dodać tego zdjęcia.'}}s.busy=false;if(!s.closed){draw(s);if(bad)fail(s,bad)}return}
  if(e.target.id!=='f-file')return;const s=topS(),fs=[...e.target.files];if(!fs.length)return;s.busy=true;draw(s);let bad='';
  for(const f of fs){let b;try{b=await shrink(f)}catch{bad='Nie mogę odczytać tego pliku. Wybierz screen lub zdjęcie JPG albo PNG.';continue}
   try{const r=await assets.upload(b,await shrink(f,360));if(s.closed)assets.delete(r.id).catch(()=>{});else{s.d.photos.push(r.id);s.d.added.push(r.id)}}catch(x){bad='Zdjęcie się nie dodało. Spróbuj ponownie albo zwolnij miejsce w telefonie.'}}

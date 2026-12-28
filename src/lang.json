@@ -1236,10 +1236,6 @@
    "Write what to change or what is happening",
    "Напиши, що змінити або що відбувається"
   ],
-  "Autor aplikacji dostanie tę wiadomość, wersję aplikacji, język i rodzaj telefonu. Dane o grupach i treningach zostają u Ciebie.": [
-   "The app’s author will get this message, the app version, language and type of phone. Data about groups and trainings stays with you.",
-   "Автор застосунку отримає це повідомлення, версію застосунку, мову й тип телефона. Дані про групи й тренування залишаються в тебе."
-  ],
   "Starsze wiadomości czekają na wysłanie:": [
    "Earlier messages waiting to be sent:",
    "Попередні повідомлення чекають на надсилання:"
@@ -1252,13 +1248,61 @@
    "Couldn’t save the message.",
    "Не вдалося зберегти повідомлення."
   ],
-  "Zapisane. Wyśle się samo, gdy będzie połączenie.": [
-   "Saved. It will be sent when there is a connection.",
-   "Збережено. Надішлеться, коли буде з’єднання."
-  ],
   "Wysłane. Dziękuję!": [
    "Sent. Thank you!",
    "Надіслано. Дякую!"
+  ],
+  "Podpis": [
+   "Signature",
+   "Підпис"
+  ],
+  "Np. imię, pseudonim albo anonim": [
+   "E.g. first name, nickname or anonymous",
+   "Напр. ім’я, псевдонім або анонім"
+  ],
+  "Do 2000 znaków.": [
+   "Up to 2000 characters.",
+   "До 2000 символів."
+  ],
+  "Zrzuty ekranu": [
+   "Screenshots",
+   "Скриншоти"
+  ],
+  "Zrzut": [
+   "Screenshot",
+   "Скриншот"
+  ],
+  "Usuń zrzut": [
+   "Remove screenshot",
+   "Видалити скриншот"
+  ],
+  "Dodaj zrzut": [
+   "Add screenshot",
+   "Додати скриншот"
+  ],
+  "Najwyżej 3. Sprawdź, czy nie widać na nich czegoś prywatnego.": [
+   "Up to 3. Check that nothing private is visible in them.",
+   "Не більше 3. Перевір, чи не видно на них чогось приватного."
+  ],
+  "Autor aplikacji dostanie podpis, wiadomość, zrzuty, wersję aplikacji, język i rodzaj telefonu. Inne dane zostają u Ciebie.": [
+   "The app’s author will get the signature, message, screenshots, app version, language and type of phone. Other data stays with you.",
+   "Автор застосунку отримає підпис, повідомлення, скриншоти, версію застосунку, мову й тип телефона. Інші дані залишаються в тебе."
+  ],
+  "Podpisz się. Może to być cokolwiek.": [
+   "Add a signature. It can be anything.",
+   "Підпишись. Це може бути що завгодно."
+  ],
+  "Zapisane. Wyśle się samo w tle.": [
+   "Saved. It will be sent in the background.",
+   "Збережено. Надішлеться у фоновому режимі."
+  ],
+  "Można dodać najwyżej 3 zrzuty.": [
+   "You can add up to 3 screenshots.",
+   "Можна додати не більше 3 скриншотів."
+  ],
+  "Nie udało się dodać tego zdjęcia.": [
+   "Couldn’t add this photo.",
+   "Не вдалося додати це фото."
   ]
  },
  "bez_zmian": [
