@@ -30,14 +30,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top h1,.top p,.top nav,.top .acts{position:relative;z-index:1}.top nav{margin-bottom:auto;margin-left:-4px}
 .top .w:has(.art) h1{font-size:clamp(29px,8vw,42px)}
 .top img.art{position:absolute;right:0;bottom:0;height:calc(100% + env(safe-area-inset-top,0px));width:auto;max-width:none;transform:translateX(32.45%);-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%);mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%)}
-.top img.gp{position:absolute;right:0;bottom:0;width:min(58%,360px);height:calc(100% + env(safe-area-inset-top,0px));object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 40%);mask:linear-gradient(90deg,#0000,#000 40%)}
-@media(min-width:760px){.top img.gp{-webkit-mask:linear-gradient(90deg,#0000,#000 30%,#000 75%,#0000);mask:linear-gradient(90deg,#0000,#000 30%,#000 75%,#0000)}}
+.top.pho .w{padding-right:calc(min(46%,360px) + 10px)}.top.pho h1{font-size:clamp(26px,7vw,42px);hyphens:auto;-webkit-hyphens:auto}.top.pho .bar{max-width:100%}.top .acts button{text-align:left}
+.top img.gp{position:absolute;right:0;bottom:0;width:min(46%,360px);height:calc(100% + env(safe-area-inset-top,0px));object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 22%);mask:linear-gradient(90deg,#0000,#000 22%)}
+@media(min-width:760px){.top img.gp{-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
 .grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.grp{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;padding:12px!important;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;background:var(--hero);color:#fff;font-weight:500;font-size:14px;line-height:1.3}
-.grp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.grp img.dn{object-position:24% 0}
-.grp::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(#2b102200,#2b1022b8 42%,#2b1022e6)}
-.grp>span,.grp h3{position:relative;z-index:1}.grp h3{font-size:19px;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.grp>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grp .ct{position:absolute;right:10px;top:10px;background:#2b1022cc;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
+.grp{position:relative;border-radius:20px;overflow:hidden;padding:0 0 12px!important;display:flex;flex-direction:column;text-align:left;background:var(--hero);color:#fff;font-weight:500;font-size:14px;line-height:1.35}
+.grp img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}.grp img.dn{object-position:24% 0}
+.grp>span,.grp h3{padding-inline:12px}.grp h3{font-size:19px;margin-bottom:3px}
+.grp .ct{position:absolute;right:8px;top:8px;background:#2b1022;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
 .slot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}.slot button{display:grid;place-items:center;padding:0}
 .top .bar{position:relative;z-index:1;max-width:190px;margin-top:2px}.top .bar i{background:#ffffff4d}.top .bar i.d{background:#fff}.top .bar i.n{background:var(--acc)}
 .ver{display:inline-block;margin-left:4px;padding:3px 11px;border-radius:20px;background:#0000003d;font-size:13px;font-weight:600}
@@ -98,7 +98,7 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='8';let newVer=false;
+const VER='9';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -206,7 +206,7 @@ const art=()=>'<picture><source media="(prefers-reduced-motion:reduce)" srcset="
 const S={home:'',lt:'',lv:'',q:'',tab:{},edit:false};
 const route=()=>{const h=location.hash.slice(1);return h==='biblioteka'?['lib']:h==='moje'?['g','me']:h.startsWith('g-')?['g',h.slice(2)]:h.startsWith('t-')?['t',h.slice(2)]:['home']};
 const go=h=>{location.hash=h};
-const top_=(o)=>`<header class="top ${o.p==null?'low':''} "><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:o.p==null?'':`<nav><span class="ver">Wersja ${VER}</span></nav>`}<h1>${esc(o.h)}</h1>${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
+const top_=(o)=>`<header class="top ${o.p==null?'low':''} ${o.photo?'pho':''}"><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:o.p==null?'':`<nav><span class="ver">Wersja ${VER}</span></nav>`}<h1>${esc(o.h)}</h1>${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
 const note=()=>(newVer?`<section><div class="box" style="white-space:normal;display:flex;align-items:center;justify-content:space-between;gap:12px"><p><b>Jest nowa wersja</b></p><button class="pri" data-a="refresh">Odśwież</button></div></section>`:'')+(mode==='off'?`<section><div class="empty"><h2>Nie widzę Twoich danych</h2><p>Nie udało się odczytać pamięci telefonu. Zamknij aplikację całkowicie i otwórz ją jeszcze raz.</p></div></section>`:slow?`<section><p class="box">Odczyt danych trwa dłużej niż zwykle. Zamknij aplikację i otwórz ją ponownie, jeśli to nie minie.</p></section>`:'');
 const bar=(l)=>{const n=nextOf(l);return l.length?`<div class="bar" aria-hidden="true">${l.map(t=>`<i class="${t.done?'d':t===n?'n':''}"></i>`).join('')}</div>`:''};
 function vHome(){const L=levels(),G=all('groups'),sb=subs(),f=L.some(l=>l.id===S.home)?S.home:'';
