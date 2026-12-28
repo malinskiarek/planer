@@ -41,13 +41,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top h1,.top p,.top nav,.top .acts{position:relative;z-index:1}.top nav{margin-bottom:auto;margin-left:-4px}
 .top .w:has(.art) h1{font-size:clamp(29px,8vw,42px)}
 .top img.art{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(32.45%);-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%),linear-gradient(#0000,#000 min(env(safe-area-inset-top,0px),22px));-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%) intersect,linear-gradient(#0000,#000 min(env(safe-area-inset-top,0px),22px))}
-.top.pho .w{padding-right:calc(min(46%,360px) + 10px)}.top.pho h1{font-size:clamp(26px,7vw,42px);hyphens:auto;-webkit-hyphens:auto}.top.pho .bar{max-width:100%}.top .acts button{text-align:left}
+.top.pho .w{padding-right:calc(min(46%,360px) + 10px)}.top.pho .bar{max-width:100%}.top .acts button{text-align:left}
 .top img.gp{position:absolute;right:0;bottom:0;width:min(46%,360px);height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 22%),linear-gradient(#0000,#000 min(env(safe-area-inset-top,0px),22px));-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%) intersect,linear-gradient(#0000,#000 min(env(safe-area-inset-top,0px),22px))}
 @media(min-width:760px){.top img.gp{-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
 .grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .grp{position:relative;border-radius:20px;overflow:hidden;padding:0 0 12px!important;display:flex;flex-direction:column;text-align:left;background:var(--hero);color:#fff;font-weight:500;font-size:14px;line-height:1.35}
 .grp img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}.grp img.dn{object-position:24% 0}
-.grp>span,.grp h3{padding-inline:12px}.grp h3{font-size:19px;margin-bottom:3px}
+.grp>span{padding-inline:12px}.grp h3{font-size:19px;margin:0 12px 3px}
 .slot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}.slot button{display:grid;place-items:center;padding:0}
 .top.bk img.art{height:min(100%,260px);-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%) intersect,linear-gradient(#0000,#000 9%)}
 .top .bar{position:relative;z-index:1;max-width:190px;margin-top:2px}.top .bar i{background:#ffffff4d}.top .bar i.d{background:#fff}
@@ -60,7 +60,9 @@ main section{padding-top:28px}.sh{display:flex;align-items:center;justify-conten
 .pri,.sec{border-radius:14px;padding:0 18px!important;min-height:50px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;text-align:center}
 .pri,a.b.pri{background:var(--field);color:#fff!important}.sec{background:var(--soft)}.wide{width:100%}
 .lk{color:var(--link)}
-.ttl{position:relative;z-index:1}.ttl h1{display:inline;font-size:clamp(26px,7vw,42px);hyphens:auto;-webkit-hyphens:auto}.ttl button{display:inline-grid;width:44px;height:44px;min-height:44px;place-items:center;padding:0;margin:-10px 0;vertical-align:middle;color:#fff}.foot{border-top:1px solid var(--line);padding-top:10px;margin-top:28px;font-size:15px;display:grid;justify-items:start}.foot p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;color:var(--mut)}
+.pen{position:absolute;z-index:2;right:18px;top:14px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:14px;background:#1c0b13b3;color:#fff}
+.top h1.gn{font-size:clamp(26px,7vw,42px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;line-height:1.16;text-wrap:wrap}.gn,.grp h3{overflow-wrap:normal;word-break:normal;hyphens:none;-webkit-hyphens:none}.top h1.cut,.grp h3.cut{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{border-top:1px solid var(--line);padding-top:10px;margin-top:28px;font-size:15px;display:grid;justify-items:start}.foot p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;color:var(--mut)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 18px;margin-inline:-18px;scrollbar-width:none}
 .chips button{flex:none;padding:0 16px;border-radius:22px;background:var(--soft)}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bar{display:flex;gap:3px;height:10px;margin-top:12px}.bar i{flex:1;background:light-dark(#fff,#5a2a3b);border-radius:3px}.bar i.d{background:light-dark(#b80f4a,#ff6f9b)}
@@ -125,7 +127,7 @@ dialog.menu{max-height:none;overflow-y:auto}
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='17';let newVer=false;
+const VER='18';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -171,6 +173,8 @@ const DEF=[{"id":"start_figure_1","type":"figure","levelId":"basic","pl":["Pole 
 // Po zmianie języka podmienia tylko te teksty, których nikt nie edytował.
 async function defLang(){const w=[];for(const d of DEF){const l=one('library',d.id);if(!l)continue;const p={};['name','note'].forEach((f,i)=>{if(l[f]!==d[LANG][i]&&['pl','en','uk'].some(g=>d[g][i]===l[f]))p[f]=d[LANG][i]});if(Object.keys(p).length)w.push(['library/'+d.id,p])}
  if(!w.length)return;await tx(['docs'],true,s=>{for(const[k,p]of w){const q=s.get(k);q.onsuccess=()=>q.result&&s.put({...q.result,...p},k)}});await local.fire('library')}
+// Przykłady, których brakuje: pomija dodane wcześniej i te, które są już w bibliotece pod tą samą nazwą.
+const defMiss=()=>{const A=all('library'),n=x=>x.trim().toLocaleLowerCase('pl');return defLib().filter(([k,v])=>!A.some(l=>'library/'+l.id===k||n(l.name)===n(v.name)))};
 let idb=null;
 const openDb=()=>new Promise((ok,no)=>{const q=indexedDB.open(DBN,2);q.onupgradeneeded=e=>{for(const s of STORES)if(!q.result.objectStoreNames.contains(s))q.result.createObjectStore(s);if(e.oldVersion)return;const d=q.transaction.objectStore('docs');for(const[k,v]of[...START,...defLib()])d.put(v,k)};
  q.onsuccess=()=>{idb=q.result;idb.onclose=()=>{idb=null};idb.onversionchange=()=>{idb.close();idb=null};ok(idb)};q.onerror=()=>no(q.error);q.onblocked=()=>no(new Error('blocked'))});
@@ -252,7 +256,7 @@ const art=()=>'<picture><source media="(prefers-reduced-motion:reduce)" srcset="
 const S={home:'',lt:'',lv:'',q:'',tab:{},edit:false};
 const route=()=>{const h=location.hash.slice(1);return h==='biblioteka'?['lib']:h==='moje'?['g','me']:h.startsWith('g-')?['g',h.slice(2)]:h.startsWith('t-')?['t',h.slice(2)]:['home']};
 const go=h=>{location.hash=h};
-const top_=(o)=>`<header class="top ${o.p==null?'low':''} ${o.photo?'pho':o.back?'bk':''}"><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:`<nav><button class="ham" data-a="menu" aria-label="Menu${needBackup()?', backup needed':''}">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>',24)}${needBackup()?'<i></i>':''}</button>${o.add||''}</nav>`}${o.edit?`<div class="ttl"><h1>${esc(o.h)}</h1><button data-a="editGroup" data-v="${esc(o.edit)}" aria-label="Edit group">${ic(I.pen,22)}</button></div>`:`<h1>${esc(o.h)}</h1>`}${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
+const top_=(o)=>`<header class="top ${o.p==null?'low':''} ${o.photo?'pho':o.back?'bk':''}"><div class="w">${o.edit?`<button class="pen" data-a="editGroup" data-v="${esc(o.edit)}" aria-label="Edit group">${ic(I.pen,22)}</button>`:''}${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:`<nav><button class="ham" data-a="menu" aria-label="Menu${needBackup()?', backup needed':''}">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>',24)}${needBackup()?'<i></i>':''}</button>${o.add||''}</nav>`}<h1${o.edit?' class="gn"':''}>${esc(o.h)}</h1>${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
 const note=()=>(newVer?`<section><div class="box" style="white-space:normal;display:flex;align-items:center;justify-content:space-between;gap:12px"><p><b>New version available</b></p><button class="pri" data-a="refresh">Refresh</button></div></section>`:'')+(mode==='off'?`<section><div class="empty"><h2>I can’t see your data</h2><p>Couldn’t read your phone’s storage. Close the app completely and open it again.</p></div></section>`:slow?`<section><p class="box">Loading is taking longer than usual. If this doesn’t go away, close the app and open it again.</p></section>`:'');
 const bar=(l)=>{const n=nextOf(l);return l.length?`<div class="bar" aria-hidden="true">${l.map(t=>`<i class="${t.done?'d':t===n?'n':''}"></i>`).join('')}</div>`:''};
 function vHome(){const L=levels(),G=all('groups'),sb=subs(),f=L.some(l=>l.id===S.home)?S.home:'';
@@ -288,8 +292,11 @@ function vTrain(id){const t=one('trainings',id);if(!t)return nf('This training d
  <section><button class="${t.done?'sec':'pri'} wide" data-a="done" data-v="${esc(id)}">${t.done?'Mark as not done':'Mark training as done'}</button>${t.done?`<button class="sec wide" style="margin-top:10px" data-a="editTraining" data-k="doneAt" data-v="${esc(id)}">Change completion date</button>`:''}</section></main>`}
 const chips=(k,v,o)=>`<div class="chips">${o.map(([a,b,c])=>`<button ${c?`class="k ${c}"`:''} data-a="set" data-k="${k}" data-v="${a}" aria-pressed="${v===a}">${b}</button>`).join('')}</div>`;
 function libList(){if(S.lt&&!kinds().some(k=>k[0]===S.lt))S.lt='';const A=all('library'),lv=levels().some(l=>l.id===S.lv)?S.lv:'',r=A.filter(l=>(!S.lt||l.type===S.lt)&&(!lv||l.levelId===lv)&&fits(l,S.q)).sort(byName);
- return chips('lt',S.lt,[['','All'],...kinds().map(([k,n])=>[esc(k),esc(n),kindC(k)])])+chips('lv',lv,[['','Any level'],...levels().map(l=>[esc(l.id),esc(l.name)])])+(r.length?`<div class="lib">${r.map(l=>`<button data-a="lib" data-v="${esc(l.id)}">${thumb(l,'th ph')}${esc(l.name)}<small>${kindTag(l)}${l.links?.length||l.videos?.length?', filmik':''}</small></button>`).join('')}</div>`:`<div class="empty" style="margin-top:18px"><h2>${A.length?'No matches':'The library is empty'}</h2><p>${A.length?'Change the filter or try another name.':'Add a figure, combo or exercise once, then pick it for any training.'}</p>${A.length?'':'<button class="sec" style="margin-top:14px" data-a="defAdd">Add sample items</button>'}</div>`)}
+ return chips('lt',S.lt,[['','All'],...kinds().map(([k,n])=>[esc(k),esc(n),kindC(k)])])+chips('lv',lv,[['','Any level'],...levels().map(l=>[esc(l.id),esc(l.name)])])+(r.length?`<div class="lib">${r.map(l=>`<button data-a="lib" data-v="${esc(l.id)}">${thumb(l,'th ph')}${esc(l.name)}<small>${kindTag(l)}${l.links?.length||l.videos?.length?', filmik':''}</small></button>`).join('')}</div>`:`<div class="empty" style="margin-top:18px"><h2>${A.length?'No matches':'The library is empty'}</h2><p>${A.length?'Change the filter or try another name.':'Add a figure, combo or exercise once, then pick it for any training.'}</p>${A.length?'':'<button class="sec" style="margin-top:14px" data-a="defAdd">Add sample items</button>'}</div>`)+(A.length&&defMiss().length?'<div class="foot"><button class="lk" data-a="defAdd">Add sample items</button></div>':'')}
 function vLib(){return top_({h:'Library',add:`<button class="plus" data-a="newLib" aria-label="Add to library">${ic('<path d="M12 5v14M5 12h14"/>',24)}</button>`,s:'<p>Figures, combos and exercises for all trainings</p>'})+`<main class="w">${note()}<section><input id="q" type="search" aria-label="Search the library" placeholder="Search by name" value="${esc(S.q)}" style="margin:0 0 8px"><div id="list">${libList()}</div></section></main>`}
+// Nazwa grupy: za długie słowo zmniejsza czcionkę zamiast się łamać. Gdy i tak się nie mieści, kończy się wielokropkiem.
+function fitNames(){for(const e of $('#app').querySelectorAll('.gn,.grp h3')){e.style.fontSize='';e.classList.remove('cut');const min=e.matches('.gn')?13:12;let s=parseFloat(getComputedStyle(e).fontSize);
+ for(let k=0;k<6&&e.scrollWidth>e.clientWidth&&s>min;k++){s=Math.max(min,Math.min(s-.5,Math.floor(s*e.clientWidth/e.scrollWidth*10)/10));e.style.fontSize=s+'px'}if(e.scrollWidth>e.clientWidth)e.classList.add('cut')}}
 let last='',lastR='';
 function render(){const[r,id]=route(),key=r+(id||'');
  $('#tabs').innerHTML=[['grupy','My groups','groups',r==='home'||r==='g'&&id!=='me'||r==='t'&&one('trainings',id)?.groupId!=='me'],['moje','My trainings','exercise',r==='g'&&id==='me'||r==='t'&&one('trainings',id)?.groupId==='me'],['biblioteka','Library','lib',r==='lib']].map(([h,n,i,c])=>`<button data-a="go" data-v="${h}" ${c?'aria-current="page"':''}>${ic(I[i],24)}${n}</button>`).join('');
@@ -297,7 +304,7 @@ function render(){const[r,id]=route(),key=r+(id||'');
  const h=r==='lib'?vLib():r==='g'?vGroup(id):r==='t'?vTrain(id):vHome();
  if(h===last)return;const a=document.activeElement,f=a&&$('#app').contains(a)?['a','v','d','k'].filter(x=>a.dataset[x]!=null).map(x=>`[data-${x}="${CSS.escape(a.dataset[x])}"]`).join(''):'';
  const sc=$('#app').querySelectorAll('.chips'),pos=[...sc].map(x=>x.scrollLeft);
- $('#app').innerHTML=h;last=h;
+ $('#app').innerHTML=h;last=h;fitNames();
  if(lastR===key){$('#app').querySelectorAll('.chips').forEach((x,i)=>x.scrollLeft=pos[i]||0);if(f)$('#app').querySelector(f)?.focus({preventScroll:true})}else scrollTo(0,0);
  lastR=key}
 
@@ -411,7 +418,7 @@ const A={
  editLib(e){const l=one('library',e.v);if(l&&can())open('lib',{id:l.id},libDraft(l))},
  newKind(){open('kind',{},{name:''})},
  editKind(e){const k=one('kinds',e.v);if(k)open('kind',{id:k.id},{name:k.name})},
- async defAdd(){if(!can())return;try{await local.many(defLib())}catch{toast('Couldn’t add the items.')}},
+ async defAdd(){if(!can())return;try{const m=defMiss();if(!m.length)return;await local.many(m);toast('Sample items are in the library.')}catch{toast('Couldn’t add the items.')}},
  async rmKind(){const s=topS(),id=s.ctx.id,par=stack[stack.length-2],n=all('library').filter(l=>l.type===id&&l.id!==par?.ctx.id).length,self=par?.ctx.id&&one('library',par.ctx.id)?.type===id;
   if(n||self)return fail(s,'This type is used in the library, so it can’t be deleted. First change the type of those items and save them.');if(await del('kinds',id)){if(topS()===s)pop();if(par?.kind==='lib'&&!par.closed){par.d.type='figure';draw(par)}}},
  type(e){const s=topS();s.d.type=e.v;draw(s)},libLevel(e){const s=topS();s.d.levelId=e.v;draw(s)},addLink(){const s=topS();s.d.links.push('');draw(s);s.el.querySelector('#f-link'+(s.d.links.length-1)).focus()},
@@ -488,7 +495,7 @@ if('serviceWorker'in navigator){const first=!navigator.serviceWorker.controller;
  navigator.serviceWorker.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).then(()=>navigator.serviceWorker.ready).then(()=>{if(first&&!inTab)toast('Ready. The app now works offline.')}).catch(()=>{})}
 // Starsze instalacje: gdy iOS skraca ekran, dolne menu przysuwamy do jego krawędzi.
 const fit=()=>document.documentElement.classList.toggle('short',navigator.standalone===true&&innerHeight>innerWidth&&screen.height-innerHeight>=40&&getComputedStyle(document.body,'::before').height!=='0px');
-addEventListener('resize',fit);fit();
+addEventListener('resize',()=>{fit();fitNames()});fit();document.fonts?.ready.then(fitNames);document.fonts?.addEventListener?.('loadingdone',fitNames);
 paint();inTab?gate():start();
 }
 </script></body></html>
