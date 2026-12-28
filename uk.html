@@ -52,7 +52,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top.bk img.art{height:min(100%,260px);-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%) intersect,linear-gradient(#0000,#000 9%)}
 .top .bar{position:relative;z-index:1;max-width:190px;margin-top:2px}.top .bar i{background:#ffffff4d}.top .bar i.d{background:#fff}
 .ham{position:relative;width:44px;padding:0;display:grid;place-items:center;border-radius:14px;background:#0000003d;margin-left:4px}.ham i{position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--hero)}
-dialog.menu{height:fit-content;margin:calc(env(safe-area-inset-top,0px) + 12px) auto auto 14px;width:min(330px,calc(100% - 28px));border-radius:22px;padding:10px 18px 14px}dialog.menu>button{display:block;width:100%;text-align:left;min-height:52px;border-bottom:1px solid var(--line)}dialog.menu .mt{display:flex;justify-content:space-between;align-items:center}dialog.menu .box{margin:6px 0 8px;white-space:normal}
+dialog.menu{height:calc(100% - env(safe-area-inset-top,0px) - max(env(safe-area-inset-bottom,0px),14px) - 14px);margin:calc(env(safe-area-inset-top,0px) + 14px) auto auto;width:calc(100% - 28px);box-sizing:border-box;border-radius:24px;padding:12px 20px 14px;background:light-dark(var(--bg),var(--soft));border:1px solid light-dark(#0000,var(--line));box-shadow:0 12px 40px #0008}dialog.menu>*{flex:none}dialog.menu>.ver{margin:auto 0 0!important;padding-top:16px}dialog.menu::backdrop{background:#0d0208d9}dialog.menu .box,dialog.menu .seg button:not([aria-pressed=true]){background:light-dark(var(--soft),var(--bg))}dialog.menu>button{display:block;width:100%;text-align:left;min-height:52px;border-bottom:1px solid var(--line)}dialog.menu .mt{display:flex;justify-content:space-between;align-items:center}dialog.menu .box{margin:6px 0 8px;white-space:normal}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .top p{font-weight:500}.top .acts{margin-left:-4px;display:flex;flex-wrap:wrap;gap:4px 18px}.top .acts button{text-decoration:underline;text-underline-offset:4px}
 main section{padding-top:28px}.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
@@ -117,7 +117,7 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 /* Stały kolor każdego rodzaju, niezależny od motywu; c0-c3 to rodzaje własne. */
 .k-figure{--kb:light-dark(#ffe0ea,#4a1629);--kc:light-dark(#a30d45,#ff9dbb)}.k-static{--kb:light-dark(#d8f1fb,#0f3445);--kc:light-dark(#0b5c7d,#86d6f5)}.k-spin{--kb:light-dark(#dfe8ff,#1b2d5c);--kc:light-dark(#2148a8,#a9c2ff)}.k-combo{--kb:light-dark(#eee2ff,#36205a);--kc:light-dark(#6426ad,#d0b0ff)}.k-drop{--kb:light-dark(#ffe6d3,#4a2611);--kc:light-dark(#93400a,#ffb583)}.k-exercise{--kb:light-dark(#dcf4e0,#17391f);--kc:light-dark(#1b6531,#93dfa5)}.k-c0{--kb:light-dark(#fbeeb8,#40340c);--kc:light-dark(#6b5200,#f0d264)}.k-c1{--kb:light-dark(#d5f3ee,#0e3936);--kc:light-dark(#08605a,#7fe0d3)}.k-c2{--kb:light-dark(#fbe0fa,#46184a);--kc:light-dark(#8a1f86,#f5a6ef)}.k-c3{--kb:light-dark(#ece5dc,#3a3026);--kc:light-dark(#614a30,#dcc5a6)}
 .k.k{background:var(--kb);color:var(--kc)}.k.k[aria-pressed=true]{background:var(--kc);color:var(--kb)}img.k.k{box-sizing:border-box;border:3px solid var(--kc)}.kt.kt{color:var(--kc);font-weight:700}
-dialog.menu{max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);overflow-y:auto}
+dialog.menu{max-height:none;overflow-y:auto}
 </style></head><body>
 <div id="app"><header class="top"><div class="w"><h1>Мої групи</h1><p>Завантажую твої тренування…</p></div></header></div>
 <div class="tabs"><div id="tabs"></div></div>
@@ -125,7 +125,7 @@ dialog.menu{max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);overflow
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='15';let newVer=false;
+const VER='16';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -261,7 +261,7 @@ function vHome(){const L=levels(),G=all('groups'),sb=subs(),f=L.some(l=>l.id===S
  const lost=f?[]:G.filter(g=>!sb.some(s=>s.id===g.subId));
  const ready=COL.every(c=>got.has(c));
  return top_({h:'Мої групи',p:.5,s:`<p>${ready?(G.length?plural(G.length,'група','групи','груп'):'Почни з першої групи'):mode==='off'?'Немає доступу до даних':'Завантажую твої тренування…'}</p>`})+`<main class="w">${note()}${ready?`
- <section><div class="sh" style="margin:0"><button class="pri" data-a="newGroup">Додати групу</button><button class="lk" data-a="levels">Редагувати рівні</button></div></section>
+ <section><button class="pri" data-a="newGroup">Додати групу</button></section>
  ${G.length&&L.length>1?`<div class="chips" style="margin-top:16px"><button data-a="set" data-k="home" data-v="" aria-pressed="${!f}">Усі</button>${L.map(l=>`<button data-a="set" data-k="home" data-v="${esc(l.id)}" aria-pressed="${f===l.id}">${esc(l.name)}</button>`).join('')}</div>`:''}
  ${G.length?sec+(lost.length?`<section><div class="sh"><h2>Без рівня</h2></div><div class="grps">${lost.map(card).join('')}</div></section>`:''):`<section><div class="empty"><h2>У тебе ще немає жодної групи</h2><p>Додай групу та вибери її рівень. Потім відкрий її та розпиши Тренування 1, 2, 3 і наступні.</p></div></section>`}`:''}</main>`}
 const nf=(w)=>top_({h:COL.every(c=>got.has(c))?w:'Завантажую…',back:['grupy','Мої групи']})+`<main class="w">${note()}</main>`;
@@ -367,7 +367,7 @@ const SH={
  menu:{h:()=>`<div class="mt"><h2>Меню</h2><button data-a="close" aria-label="Закрити меню" style="width:44px">${ic(I.x)}</button></div>${needBackup()?`<div class="box warn"><i class="dot"></i><p>${M.backup?'Останній резервній копії понад два тижні.':'У тебе ще немає резервної копії. Дані є лише на цьому телефоні.'}</p><button class="lk" data-a="menuGo" data-v="backup">Створити копію</button></div>`:''}<button data-a="menuGo" data-v="backup">Резервна копія</button><button data-a="menuGo" data-v="levels">Редагувати рівні</button><button data-a="menuGo" data-v="tourOpen">Знайомство із застосунком</button>
  <div class="opt"><span class="lab">Мова</span><div class="seg">${LANGS.map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('')}</div></div>
  <div class="opt"><span class="lab">Колір застосунку</span><div class="sw">${COLORS.map(([k,n,c])=>`<button data-a="ui" data-k="color" data-v="${k}" aria-pressed="${(UI.color||'malina')===k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
- <div class="opt"><span class="lab">Тло</span><div class="seg">${[['','Як у телефоні'],['light','Світле'],['dark','Темне']].map(([k,n])=>`<button data-a="ui" data-k="mode" data-v="${k}" aria-pressed="${(UI.mode||'')===k}">${n}</button>`).join('')}</div></div><p class="mut" style="font-size:13px;margin-top:12px;opacity:.8">Версія ${VER}</p>`},
+ <div class="opt"><span class="lab">Тло</span><div class="seg">${[['','Як у телефоні'],['light','Світле'],['dark','Темне']].map(([k,n])=>`<button data-a="ui" data-k="mode" data-v="${k}" aria-pressed="${(UI.mode||'')===k}">${n}</button>`).join('')}</div></div><p class="ver mut" style="font-size:13px;margin-top:12px;opacity:.8">Версія ${VER}</p>`},
  ask:{h:({ctx})=>`<h2 style="margin-bottom:10px">${esc(ctx.h)}</h2><p>${esc(ctx.p)}</p><div class="stackb"><button class="pri" data-a="yes">${esc(ctx.b)}</button><button class="sec" data-a="close">Скасувати</button></div>`}
 };
 function draw(s){const k=SH[s.kind],sc=s.el.querySelector('.sb')?.scrollTop||0,ms=s.el.scrollTop;
