@@ -1083,6 +1083,94 @@
   "Gotowe. Aplikacja działa teraz bez internetu.": [
    "Ready. The app now works offline.",
    "Готово. Застосунок тепер працює без інтернету."
+  ],
+  "Cześć! Oto Twój planer": [
+   "Hi! This is your planner",
+   "Привіт! Це твій планер"
+  ],
+  "Pokażę Ci w minutę, co gdzie jest. Najpierw wybierz język.": [
+   "I’ll show you around in a minute. First choose your language.",
+   "За хвилину покажу, що де є. Спочатку вибери мову."
+  ],
+  "Zacznij od grupy": [
+   "Start with a group",
+   "Почни з групи"
+  ],
+  "Stuknij „Dodaj grupę” i wybierz poziom. Możesz też dodać dzień, godzinę, miejsce zajęć i zdjęcie.": [
+   "Tap “Add group” and choose a level. You can also add the day, time, class location and a photo.",
+   "Натисни «Додати групу» і вибери рівень. Можна також додати день, час, місце занять і фото."
+  ],
+  "Wtorkowa grupa": [
+   "Tuesday group",
+   "Група у вівторок"
+  ],
+  "Rozpisz treningi": [
+   "Plan your trainings",
+   "Розпиши тренування"
+  ],
+  "Wejdź w grupę i dodawaj kolejne treningi. Zrobione mają ptaszek, a następny jest żółty.": [
+   "Open a group and add trainings one by one. Done ones have a tick and the next one is yellow.",
+   "Відкрий групу та додавай тренування. Виконані мають галочку, а наступне — жовте."
+  ],
+  "Odhaczaj na zajęciach": [
+   "Tick things off in class",
+   "Відмічай на занятті"
+  ],
+  "W treningu są ćwiczenia, figury i combosy. Stuknij kółko, gdy coś zrobicie, a na koniec oznacz cały trening jako zrobiony.": [
+   "A training holds exercises, figures and combos. Tap the circle when you’ve done one, then mark the whole training as done.",
+   "У тренуванні є вправи, фігури та комбо. Натисни кружечок, коли щось зроблено, а в кінці познач усе тренування як виконане."
+  ],
+  "Podciąganie": [
+   "Pull-ups",
+   "Підтягування"
+  ],
+  "Zbieraj figury w bibliotece": [
+   "Collect figures in the library",
+   "Збирай фігури в бібліотеці"
+  ],
+  "Dodaj figurę raz, ze zdjęciem, filmikiem, linkiem i wprawką. Potem wybierasz ją do dowolnego treningu.": [
+   "Add a figure once, with a photo, video, link and prep drill. Then pick it for any training.",
+   "Додай фігуру один раз: з фото, відео, посиланням і підготовчою вправою. Потім вибирай її для будь-якого тренування."
+  ],
+  "Planuj też dla siebie": [
+   "Plan for yourself too",
+   "Плануй і для себе"
+  ],
+  "W „Moje treningi” masz własny plan, poza grupami. Każdy plan możesz skopiować w całości do innej grupy, a kopie będą niezrobione.": [
+   "“My trainings” is your own plan, separate from groups. You can copy any whole plan to another group, and the copies start as not done.",
+   "У «Мої тренування» є твій власний план, окремо від груп. Будь-який план можна повністю скопіювати в іншу групу, і копії будуть невиконаними."
+  ],
+  "Rób kopię zapasową": [
+   "Back up your data",
+   "Роби резервну копію"
+  ],
+  "Wszystko jest zapisane tylko w tym telefonie. W menu zrobisz kopię, zmienisz język i kolory. Żółta kropka przypomina o kopii.": [
+   "Everything is saved only on this phone. In the menu you can back up, change the language and colours. A yellow dot reminds you to back up.",
+   "Усе збережено лише на цьому телефоні. У меню можна створити копію, змінити мову та кольори. Жовта крапка нагадує про копію."
+  ],
+  "Krok": [
+   "Step",
+   "Крок"
+  ],
+  "Wstecz": [
+   "Back",
+   "Назад"
+  ],
+  "Pomiń": [
+   "Skip",
+   "Пропустити"
+  ],
+  "Dalej": [
+   "Next",
+   "Далі"
+  ],
+  "Zaczynamy": [
+   "Let’s start",
+   "Почнімо"
+  ],
+  "Przewodnik po aplikacji": [
+   "App tour",
+   "Знайомство із застосунком"
   ]
  },
  "bez_zmian": [
@@ -1102,7 +1190,10 @@
   "ćwiczenie",
   "ćwiczenia",
   "ćwiczeń",
-  "treningów"
+  "treningów",
+  "Fireman spin",
+  "Ayesha",
+  "Basic 1"
  ],
  "kod": {
   "en": [

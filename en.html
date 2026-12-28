@@ -89,7 +89,7 @@ textarea{min-height:104px;resize:vertical}input[type=file]{position:absolute;opa
 input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
 .err{color:light-dark(#b00020,#ffb0a8);font-weight:600;margin:0 0 14px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;height:calc(100% - env(safe-area-inset-top,0px) - 24px);max-height:none;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;overflow:hidden}
-dialog::backdrop{background:#2a0a1899}dialog[open]{display:flex;flex-direction:column}
+dialog:focus-visible{outline:0}dialog::backdrop{background:#2a0a1899}dialog[open]{display:flex;flex-direction:column}
 dialog.ask{height:auto;margin:auto;width:calc(100% - 36px);max-width:420px;border-radius:22px;padding:24px}
 dialog header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
 dialog header h2{font-size:18px;text-align:center}dialog header>:last-child{justify-self:end}dialog header>:first-child{justify-self:start}
@@ -106,6 +106,12 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 .gate ol{margin:0;padding-left:22px;display:grid;gap:12px;font-size:17px}
 :root:lang(uk){--ff:-apple-system,system-ui,sans-serif}:lang(uk) :is(body,h1,h2,h3,button,a.b,input,select,textarea),body:lang(uk){font-family:var(--ff)}
 .opt{margin-top:16px}.opt .seg{flex-wrap:nowrap;gap:6px}.opt .seg button{flex:1 1 auto;padding:0 6px;font-size:14px;overflow-wrap:normal}.sw{display:flex;gap:4px}.sw button{flex:1;min-height:62px;padding:4px 0;font-size:13px;display:grid;justify-items:center;gap:4px;border-radius:12px}.sw i{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink)}
+.tour{height:fit-content;max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);margin:auto;width:calc(100% - 28px);max-width:430px;border-radius:24px;overflow-y:auto}
+.tv{height:236px;background:var(--hero);display:grid;place-items:center;padding:18px;overflow:hidden;flex:none}.tv>*{pointer-events:none}.tv>img.dn{width:calc(100% + 36px);height:236px;object-fit:cover;object-position:0 20%;margin:-18px}
+.tv .grp{width:140px;box-shadow:0 0 0 2px #ffffff40}.tv .grp img{height:104px;aspect-ratio:auto}.tv .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.tv .tile{min-height:118px!important;padding:10px!important;color:var(--ink)}.tv .tile.d{color:#fff}.tv .tile.n{color:var(--dark)}.tv .tile h3{font-size:16px}.tv .tile .sm,.tv .tile .st{font-size:13px}
+.tv .it{width:100%;background:var(--bg);border:0;padding:0 14px;margin-bottom:6px;border-radius:14px}.tv:has(.it){align-content:center}.tv .it .op{min-height:56px;padding:3px 0}.tv .tk{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 8px;color:#fff;font-weight:600;font-size:14px;text-align:center}.tv .tk div{width:98px;display:grid;justify-items:center;gap:5px}.tv .tk .th{width:58px;height:58px;border-radius:16px}
+.tv .ham{width:84px;height:84px;color:#fff;margin:0;border-radius:24px;background:#ffffff26}.tv .ham svg{width:46px;height:46px}.tv .ham i{width:24px;height:24px;right:-7px;top:-7px}
+.tb{padding:22px 20px 20px}.tb h2{font-size:26px;margin-bottom:8px;outline:0}.tb p{min-height:92px}.tb .opt{margin-top:0}.dots{display:flex;justify-content:center;gap:7px;margin:18px 0}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.dots .on{width:24px;background:var(--field)}.tn{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
 dialog.menu{max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);overflow-y:auto}
 </style></head><body>
 <div id="app"><header class="top"><div class="w"><h1>My groups</h1><p>Loading your trainings…</p></div></header></div>
@@ -114,7 +120,7 @@ dialog.menu{max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);overflow
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='11';let newVer=false;
+const VER='12';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -295,6 +301,16 @@ const photoField=(lab,d,busy,max)=>`<div class="f"><span class="lab">${lab}</spa
 const pickList=s=>{const A=all('library').filter(l=>(s.kind2==='exercise')===(l.type==='exercise')&&fits(l,s.d.q)).sort(byName);
  return (A.length?A.map(l=>`<div class="it"><button class="op tick" style="width:auto;height:auto;margin:0;display:flex" role="checkbox" data-a="sel" data-v="${esc(l.id)}" aria-checked="${s.d.sel.includes(l.id)}">${thumb(l)}<span>${esc(l.name)}<small>${esc(kindName(l.type))}</small></span><i style="flex:none">${ic(I.ok,18)}</i></button></div>`).join(''):`<p class="mut">${s.d.q?'There’s no such item in the library.':'There’s nothing here in the library yet.'}</p>`)};
 const dropAdded=({d})=>{for(const p of d.added)assets?.delete(p).catch(()=>{})},dropUnused=(old,d)=>{for(const p of new Set([...old,...d.added]))if(!d.photos.includes(p)&&!d.videos?.includes(p))assets?.delete(p).catch(()=>{})};
+// Przewodnik: [tytuł, opis, podgląd]
+const tRow=(n,t,on)=>`<div class="it"><span class="tick" aria-pressed="${on}"><i>${ic(I.ok,18)}</i></span><span class="op"><span class="th">${ic(I[t],26)}</span><span>${n}</span></span></div>`;
+const TOUR=[
+ ['Hi! This is your planner','I’ll show you around in a minute. First choose your language.',()=>`<img class="dn" src="hero-still.webp" alt="">`],
+ ['Start with a group','Tap “Add group” and choose a level. You can also add the day, time, class location and a photo.',()=>`<div class="grp"><img class="dn" alt="" src="hero-still.webp"><h3>Tuesday group</h3><span>Basic 1</span><span>${DSH[1]} 18:00</span></div>`],
+ ['Plan your trainings','Open a group and add trainings one by one. Done ones have a tick and the next one is yellow.',()=>`<div class="tiles">${[1,2,3].map(n=>`<div class="tile ${n<2?'d':n<3?'n':''}">${n===2?'<span class="sm">Next</span>':''}<h3>Training ${n}</h3>${n<2?`<span class="st">${ic(I.ok,18)}<span>Done</span></span>`:''}</div>`).join('')}</div>`],
+ ['Tick things off in class','A training holds exercises, figures and combos. Tap the circle when you’ve done one, then mark the whole training as done.',()=>tRow('Pull-ups','exercise',true)+tRow('Fireman spin','spin',true)+tRow('Ayesha','figure',false)],
+ ['Collect figures in the library','Add a figure once, with a photo, video, link and prep drill. Then pick it for any training.',()=>`<div class="tk">${['figure','spin','combo','drop','exercise'].map(k=>`<div><span class="th">${ic(I[k],26)}</span>${TY[k]}</div>`).join('')}</div>`],
+ ['Plan for yourself too','“My trainings” is your own plan, separate from groups. You can copy any whole plan to another group, and the copies start as not done.',()=>`<div class="tk">${[['groups','My groups'],['exercise','My trainings'],['lib','Library']].map(([k,n])=>`<div><span class="th">${ic(I[k],26)}</span>${n}</div>`).join('')}</div>`],
+ ['Back up your data','Everything is saved only on this phone. In the menu you can back up, change the language and colours. A yellow dot reminds you to back up.',()=>`<span class="ham">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>',30)}<i></i></span>`]];
 const LANGS=[['pl','Polski'],['en','English'],['uk','Українська']],COLORS=[['malina','Berry','#b80f4a'],['fiolet','Violet','#6a2bb8'],['granat','Navy','#1f4fb0'],['szmaragd','Green','#0b7060'],['grafit','Graphite','#33303a']];
 const saveUI=()=>{try{localStorage.setItem('planer-ui',JSON.stringify(UI));return true}catch{return false}};
 const SH={
@@ -335,16 +351,17 @@ const SH={
    for(const c of cur)if(!d.l.some(l=>l.id===c.id))w.push(del('levels',c.id));return(await Promise.all(w)).every(Boolean)}},
  backup:{t:()=>'Backup',h:({d})=>`<h3>Create backup</h3><p style="margin:8px 0 14px">All groups, trainings (including your own), library, photos and videos in one file. Save it in Files, ideally on iCloud Drive.</p><button class="pri wide" data-a="saveBackup" ${d.file?'':'disabled'}>${d.file?`Save file (${(d.file.size/1048576).toLocaleString('en-GB',{maximumFractionDigits:1,minimumFractionDigits:1})} MB)`:d.bad?'Couldn’t prepare the backup':'Preparing file…'}</button><p class="mut" style="margin-top:10px">${d.vids?`<label for="f-novid" style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:500"><input id="f-novid" type="checkbox" ${d.noVid?'':'checked'} style="appearance:auto;-webkit-appearance:auto;width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--field)">Include videos from your phone</label>`:''}${M.backup?'Last backup: '+new Date(M.backup).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'No backup yet.'}</p>
   <h3 style="margin-top:34px">Restore backup</h3><p style="margin:8px 0 14px">On a new phone or after deleting the app. The backup will replace everything currently in the app.</p><label class="sec wide" for="f-restore" style="position:relative;cursor:pointer">${d.reading?'Loading…':'Choose backup file'}<input id="f-restore" type="file" accept=".json,application/json" ${d.reading?'disabled':''}></label>`},
- menu:{h:()=>`<div class="mt"><h2>Menu</h2><button data-a="close" aria-label="Close menu" style="width:44px">${ic(I.x)}</button></div>${needBackup()?`<div class="box"><p>${M.backup?'Your last backup is over two weeks old.':'You don’t have a backup yet. Your data is only on this phone.'}</p><button class="lk" data-a="menuGo" data-v="backup">Create backup</button></div>`:''}<button data-a="menuGo" data-v="backup">Backup</button><button data-a="menuGo" data-v="levels">Edit levels</button>
+ tour:{cancel(){UI.tour=1;saveUI()},h:({d})=>{const[t,p,v]=TOUR[d.i],end=d.i===TOUR.length-1;return `<div class="tv" ${d.i?'aria-hidden="true"':''}>${v()}</div><div class="tb"><h2 tabindex="-1">${t}</h2><p>${p}</p>${d.i?'':`<div class="opt"><div class="seg">${LANGS.map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('')}</div></div>`}<div class="dots" role="img" aria-label="Step ${d.i+1} / ${TOUR.length}">${TOUR.map((_,i)=>`<i class="${i===d.i?'on':''}"></i>`).join('')}</div><div class="tn">${d.i?'<button class="sec" data-a="tour" data-v="-1">Back</button>':'<button class="sec" data-a="close">Skip</button>'}<button class="pri" data-a="${end?'close':'tour'}" data-v="1">${end?'Let’s start':'Next'}</button></div></div>`}},
+ menu:{h:()=>`<div class="mt"><h2>Menu</h2><button data-a="close" aria-label="Close menu" style="width:44px">${ic(I.x)}</button></div>${needBackup()?`<div class="box"><p>${M.backup?'Your last backup is over two weeks old.':'You don’t have a backup yet. Your data is only on this phone.'}</p><button class="lk" data-a="menuGo" data-v="backup">Create backup</button></div>`:''}<button data-a="menuGo" data-v="backup">Backup</button><button data-a="menuGo" data-v="levels">Edit levels</button><button data-a="menuGo" data-v="tourOpen">App tour</button>
  <div class="opt"><span class="lab">Language</span><div class="seg">${LANGS.map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('')}</div></div>
  <div class="opt"><span class="lab">App colour</span><div class="sw">${COLORS.map(([k,n,c])=>`<button data-a="ui" data-k="color" data-v="${k}" aria-pressed="${(UI.color||'malina')===k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
  <div class="opt"><span class="lab">Background</span><div class="seg">${[['','Same as phone'],['light','Light'],['dark','Dark']].map(([k,n])=>`<button data-a="ui" data-k="mode" data-v="${k}" aria-pressed="${(UI.mode||'')===k}">${n}</button>`).join('')}</div></div><p class="mut" style="font-size:13px;margin-top:12px;opacity:.8">Version ${VER}</p>`},
  ask:{h:({ctx})=>`<h2 style="margin-bottom:10px">${esc(ctx.h)}</h2><p>${esc(ctx.p)}</p><div class="stackb"><button class="pri" data-a="yes">${esc(ctx.b)}</button><button class="sec" data-a="close">Cancel</button></div>`}
 };
 function draw(s){const k=SH[s.kind],sc=s.el.querySelector('.sb')?.scrollTop||0,ms=s.el.scrollTop;
- s.el.innerHTML=s.kind==='ask'||s.kind==='menu'?k.h(s):`<header><button data-a="close">${k.ok?'Cancel':'Close'}</button><h2>${esc(k.t(s))}</h2>${k.ok?`<button class="lk" data-a="save">${typeof k.ok==='function'?k.ok(s):k.ok}</button>`:'<span></span>'}</header><div class="sb"><p class="err" role="alert" hidden></p>${k.h(s)}</div>`;
+ s.el.innerHTML=['ask','menu','tour'].includes(s.kind)?k.h(s):`<header><button data-a="close">${k.ok?'Cancel':'Close'}</button><h2>${esc(k.t(s))}</h2>${k.ok?`<button class="lk" data-a="save">${typeof k.ok==='function'?k.ok(s):k.ok}</button>`:'<span></span>'}</header><div class="sb"><p class="err" role="alert" hidden></p>${k.h(s)}</div>`;
  const b=s.el.querySelector('.sb');if(b)b.scrollTop=sc;else s.el.scrollTop=ms}
-function open(kind,ctx={},d={},kind2){const el=document.createElement('dialog');if(kind==='ask'||kind==='menu')el.className=kind;if(kind==='menu')el.onclick=e=>{if(e.target===el)A.close()};const s={kind,ctx,d,kind2,el};stack.push(s);draw(s);document.body.append(el);
+function open(kind,ctx={},d={},kind2){const el=document.createElement('dialog');if(['ask','menu','tour'].includes(kind))el.className=kind;if(kind==='menu')el.onclick=e=>{if(e.target===el)A.close()};const s={kind,ctx,d,kind2,el};stack.push(s);draw(s);document.body.append(el);
  el.addEventListener('cancel',e=>{e.preventDefault();if(topS()===s)A.close()});el.showModal();el.tabIndex=-1;el.focus();document.documentElement.style.overflow='hidden'}
 const topS=()=>stack[stack.length-1];
 function pop(){const s=stack.pop();s.el.close();s.el.remove();if(stack.length){const t=topS();if(t.kind==='view'||t.kind==='item')draw(t)}else document.documentElement.style.overflow=''}
@@ -396,7 +413,9 @@ const A={
  askDelTraining(){open('ask',{do:'training',id:topS().ctx.id,h:'Delete this training?',p:'Later trainings will move up by one number. Figures and exercises stay in the library.',b:'Delete training'})},
  askDelLib(){open('ask',{do:'lib',id:topS().ctx.id,h:'Delete from the library?',p:'Photos, videos, links and the description will be gone for good. Planned trainings will keep only the name.',b:'Delete'})},
  ui(e){UI[e.k]=e.v;paint();if(!saveUI())toast('Couldn’t save this setting.');draw(topS())},
- async lang(e){if(e.v===LANG)return A.close();UI.lang=e.v;if(!saveUI())return toast('Couldn’t save this setting.');await Promise.all([...pend.values()].map(e=>e.run));location.replace(langUrl(e.v))},
+ tourOpen(){open('tour',{},{i:0})},
+ tour(e){const s=topS();s.d.i=Math.max(0,Math.min(TOUR.length-1,s.d.i+ +e.v));draw(s);s.el.querySelector('h2').focus()},
+ async lang(e){if(e.v===LANG)return topS().kind==='menu'?A.close():0;if(topS().kind==='tour'){delete UI.tour;UI.again=1}UI.lang=e.v;if(!saveUI())return toast('Couldn’t save this setting.');await Promise.all([...pend.values()].map(e=>e.run));location.replace(langUrl(e.v))},
  menu(){open('menu')},menuGo(e){pop();A[e.v]()},
  async backup(){if(!can())return;await Promise.all([...pend.values()].map(e=>e.run));open('backup',{},{vids:all('library').some(l=>l.videos?.length)});prep(topS())},
  async saveBackup(){const s=topS(),{file,at}=s.d;let shared=false;
@@ -444,10 +463,12 @@ addEventListener('hashchange',()=>{while(stack.length&&!topS().saving)pop();S.ed
 // Safari i ikona na ekranie początkowym mają na iPhonie osobną pamięć, dlatego najpierw prosimy o dodanie ikony.
 const inTab=navigator.standalone===false;
 function gate(){$('.tabs').hidden=true;$('#app').innerHTML=top_({h:'Pole dance planner',p:.5,s:'<p>First add the app to your phone</p>'})+`<main class="w gate"><section><ol><li>Tap the Share button in Safari (a square with an arrow pointing up).</li><li>Choose “Add to Home Screen” and confirm with “Add”.</li><li>Open the app from the new icon, online the first time. After that it also works offline.</li></ol><p class="box" style="margin:24px 0;white-space:normal">Always use the icon. Anything you enter here in Safari won’t show up in the app opened from the icon.</p><button class="lk" id="skip">I just want to look in the browser</button></section></main>`;$('#skip').onclick=()=>{$('.tabs').hidden=false;start()}}
+// Przewodnik sam pokazuje się tylko w pustej aplikacji albo po zmianie języka w jego trakcie.
+function firstRun(){if(!all('groups').length&&!all('library').length&&!all('trainings').length||UI.tour===undefined&&UI.lang&&UI.again)A.tourOpen();if(UI.again){delete UI.again;saveUI()}}
 async function start(){render();
  try{await openDb();for(const k of['changed','backup'])M[k]=await tx(['meta'],false,s=>s.get(k))||0}catch{mode='off';render();return}
  db=local;assets=localAssets;navigator.storage?.persist?.().catch(()=>{});
- for(const c of COL)db.collection(c).onSnapshot(q=>{raw[c]=new Map(q.docs.map(x=>[x.id,x.data()]));got.add(c);fresh.add(c);if(COL.every(x=>fresh.has(x)))mode='ok';render()},()=>{mode='off';render()})}
+ for(const c of COL)db.collection(c).onSnapshot(q=>{raw[c]=new Map(q.docs.map(x=>[x.id,x.data()]));got.add(c);fresh.add(c);if(COL.every(x=>fresh.has(x))){const first=mode!=='ok';mode='ok';render();if(first&&!UI.tour&&!stack.length)firstRun()}else render()},()=>{mode='off';render()})}
 if('serviceWorker'in navigator){const first=!navigator.serviceWorker.controller;
  if(!first)navigator.serviceWorker.addEventListener('controllerchange',()=>{newVer=true;if(db)render()});
  navigator.serviceWorker.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).then(()=>navigator.serviceWorker.ready).then(()=>{if(first&&!inTab)toast('Ready. The app now works offline.')}).catch(()=>{})}
