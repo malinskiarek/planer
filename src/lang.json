@@ -1,0 +1,1197 @@
+{
+ "teksty": {
+  "Planer pole dance": [
+   "Pole dance planner",
+   "Планер pole dance"
+  ],
+  "Moje grupy": [
+   "My groups",
+   "Мої групи"
+  ],
+  "Wczytuję Twoje treningi…": [
+   "Loading your trainings…",
+   "Завантажую твої тренування…"
+  ],
+  "Figura": [
+   "Figure",
+   "Фігура"
+  ],
+  "Statyk spin": [
+   "Static spin",
+   "Статик-спін"
+  ],
+  "Spin": [
+   "Spin",
+   "Спін"
+  ],
+  "Combos": [
+   "Combo",
+   "Комбо"
+  ],
+  "Drop": [
+   "Drop",
+   "Дроп"
+  ],
+  "Ćwiczenie": [
+   "Exercise",
+   "Вправа"
+  ],
+  "W telefonie brakuje miejsca. Zwolnij trochę pamięci i spróbuj ponownie.": [
+   "Your phone is out of space. Free up some storage and try again.",
+   "На телефоні бракує місця. Звільни трохи пам’яті та спробуй ще раз."
+  ],
+  "Nie udało się zapisać w telefonie. Zamknij aplikację, otwórz ją i spróbuj ponownie.": [
+   "Couldn’t save on your phone. Close the app, open it and try again.",
+   "Не вдалося зберегти на телефоні. Закрий застосунок, відкрий його та спробуй ще раз."
+  ],
+  "Zapis trwa dłużej niż zwykle. Nie zamykaj jeszcze aplikacji.": [
+   "Saving is taking longer than usual. Don’t close the app yet.",
+   "Збереження триває довше, ніж зазвичай. Поки що не закривай застосунок."
+  ],
+  "Zapis jest teraz niedostępny.": [
+   "Saving isn’t available right now.",
+   "Збереження зараз недоступне."
+  ],
+  "Jeszcze wczytuję dane. Spróbuj za chwilę.": [
+   "Still loading your data. Try again in a moment.",
+   "Дані ще завантажуються. Спробуй за мить."
+  ],
+  "Tego filmiku nie było w kopii zapasowej.": [
+   "This video wasn’t in the backup.",
+   "Цього відео не було в резервній копії."
+  ],
+  "Bez poziomu": [
+   "No level",
+   "Без рівня"
+  ],
+  "Moje treningi": [
+   "My trainings",
+   "Мої тренування"
+  ],
+  "poniedziałek": [
+   "Monday",
+   "понеділок"
+  ],
+  "wtorek": [
+   "Tuesday",
+   "вівторок"
+  ],
+  "środa": [
+   "Wednesday",
+   "середа"
+  ],
+  "czwartek": [
+   "Thursday",
+   "четвер"
+  ],
+  "piątek": [
+   "Friday",
+   "п’ятниця"
+  ],
+  "sobota": [
+   "Saturday",
+   "субота"
+  ],
+  "niedziela": [
+   "Sunday",
+   "неділя"
+  ],
+  "pon.": [
+   "Mon",
+   "пн"
+  ],
+  "wt.": [
+   "Tue",
+   "вт"
+  ],
+  "śr.": [
+   "Wed",
+   "ср"
+  ],
+  "czw.": [
+   "Thu",
+   "чт"
+  ],
+  "pt.": [
+   "Fri",
+   "пт"
+  ],
+  "sob.": [
+   "Sat",
+   "сб"
+  ],
+  "niedz.": [
+   "Sun",
+   "нд"
+  ],
+  "Jeszcze nierozpisany": [
+   "Not planned yet",
+   "Ще не розписано"
+  ],
+  "Menu": [
+   "Menu",
+   "Меню"
+  ],
+  ", brakuje kopii zapasowej": [
+   ", backup needed",
+   ", немає резервної копії"
+  ],
+  "Jest nowa wersja": [
+   "New version available",
+   "Є нова версія"
+  ],
+  "Odśwież": [
+   "Refresh",
+   "Оновити"
+  ],
+  "Nie widzę Twoich danych": [
+   "I can’t see your data",
+   "Не бачу твоїх даних"
+  ],
+  "Nie udało się odczytać pamięci telefonu. Zamknij aplikację całkowicie i otwórz ją jeszcze raz.": [
+   "Couldn’t read your phone’s storage. Close the app completely and open it again.",
+   "Не вдалося прочитати пам’ять телефону. Повністю закрий застосунок і відкрий його ще раз."
+  ],
+  "Odczyt danych trwa dłużej niż zwykle. Zamknij aplikację i otwórz ją ponownie, jeśli to nie minie.": [
+   "Loading is taking longer than usual. If this doesn’t go away, close the app and open it again.",
+   "Завантаження триває довше, ніж зазвичай. Якщо це не минеться, закрий застосунок і відкрий його знову."
+  ],
+  "Nie masz jeszcze grupy na poziomie": [
+   "You don’t have a group yet at level",
+   "У тебе ще немає групи на рівні"
+  ],
+  "Zacznij od pierwszej grupy": [
+   "Start with your first group",
+   "Почни з першої групи"
+  ],
+  "Brak połączenia z danymi": [
+   "Can’t reach your data",
+   "Немає доступу до даних"
+  ],
+  "Dodaj grupę": [
+   "Add group",
+   "Додати групу"
+  ],
+  "Edytuj poziomy": [
+   "Edit levels",
+   "Редагувати рівні"
+  ],
+  "Wszystkie": [
+   "All",
+   "Усі"
+  ],
+  "Nie masz jeszcze żadnej grupy": [
+   "You don’t have any groups yet",
+   "У тебе ще немає жодної групи"
+  ],
+  "Dodaj grupę i wybierz jej poziom. Potem wejdź w nią i rozpisz Trening 1, 2, 3 i kolejne.": [
+   "Add a group and choose its level. Then open it and plan Training 1, 2, 3 and so on.",
+   "Додай групу та вибери її рівень. Потім відкрий її та розпиши Тренування 1, 2, 3 і наступні."
+  ],
+  "Wczytuję…": [
+   "Loading…",
+   "Завантажую…"
+  ],
+  "Nie ma takiej grupy": [
+   "This group doesn’t exist",
+   "Такої групи немає"
+  ],
+  "Twój własny plan, poza grupami": [
+   "Your own plan, separate from groups",
+   "Твій власний план, окремо від груп"
+  ],
+  "Zrobione:": [
+   "Done:",
+   "Виконано:"
+  ],
+  "Plan jest jeszcze pusty": [
+   "The plan is still empty",
+   "План ще порожній"
+  ],
+  "Edytuj grupę": [
+   "Edit group",
+   "Редагувати групу"
+  ],
+  "Kopiuj wszystkie treningi": [
+   "Copy all trainings",
+   "Копіювати всі тренування"
+  ],
+  "(teraz)": [
+   "(current)",
+   "(зараз)"
+  ],
+  "Treningi": [
+   "Trainings",
+   "Тренування"
+  ],
+  "Historia:": [
+   "History:",
+   "Історія:"
+  ],
+  "Następny": [
+   "Next",
+   "Наступне"
+  ],
+  "Trening": [
+   "Training",
+   "Тренування"
+  ],
+  "Zrobiony": [
+   "Done",
+   "Виконано"
+  ],
+  "zrobiony": [
+   "done",
+   "виконано"
+  ],
+  "Dodaj trening": [
+   "Add training",
+   "Додати тренування"
+  ],
+  "Cały plan zrobiony": [
+   "Whole plan done",
+   "Увесь план виконано"
+  ],
+  "Dodaj kolejny trening, gdy będziesz gotowa.": [
+   "Add another training when you’re ready.",
+   "Додай наступне тренування, коли будеш готова."
+  ],
+  "Dodaj kolejny trening albo przenieś grupę na następny poziom. Ten plan zostanie w historii.": [
+   "Add another training or move the group to the next level. This plan will stay in the history.",
+   "Додай наступне тренування або переведи групу на наступний рівень. Цей план залишиться в історії."
+  ],
+  "Zmień poziom": [
+   "Change level",
+   "Змінити рівень"
+  ],
+  "Nie ma takiego treningu": [
+   "This training doesn’t exist",
+   "Такого тренування немає"
+  ],
+  "Wyżej:": [
+   "Move up:",
+   "Вище:"
+  ],
+  "Niżej:": [
+   "Move down:",
+   "Нижче:"
+  ],
+  "Usuń:": [
+   "Remove:",
+   "Видалити:"
+  ],
+  "Dodaj": [
+   "Add",
+   "Додати"
+  ],
+  "Grupa": [
+   "Group",
+   "Група"
+  ],
+  "Edytuj trening": [
+   "Edit training",
+   "Редагувати тренування"
+  ],
+  "Gotowe": [
+   "Done",
+   "Готово"
+  ],
+  "Zmień kolejność": [
+   "Reorder",
+   "Змінити порядок"
+  ],
+  "Kopiuj": [
+   "Copy",
+   "Копіювати"
+  ],
+  "Rozgrzewka": [
+   "Warm-up",
+   "Розминка"
+  ],
+  "Ćwiczenia specjalistyczne": [
+   "Conditioning exercises",
+   "Спеціальні вправи"
+  ],
+  "To, co robicie po rozgrzewce, przed właściwymi zajęciami.": [
+   "What you do after the warm-up, before the main class.",
+   "Те, що ви робите після розминки, перед основною частиною."
+  ],
+  "Figury i combosy": [
+   "Figures and combos",
+   "Фігури та комбо"
+  ],
+  "Dodaj figury i combosy na właściwą część zajęć.": [
+   "Add figures and combos for the main part of the class.",
+   "Додай фігури та комбо для основної частини заняття."
+  ],
+  "Notatki": [
+   "Notes",
+   "Нотатки"
+  ],
+  "Cofnij oznaczenie jako zrobiony": [
+   "Mark as not done",
+   "Позначити як невиконане"
+  ],
+  "Oznacz trening jako zrobiony": [
+   "Mark training as done",
+   "Позначити тренування як виконане"
+  ],
+  "Zmień datę wykonania": [
+   "Change completion date",
+   "Змінити дату виконання"
+  ],
+  "filmik": [
+   "video",
+   "відео"
+  ],
+  "Wszystko": [
+   "All",
+   "Усе"
+  ],
+  "Każdy poziom": [
+   "Any level",
+   "Будь-який рівень"
+  ],
+  "Nic nie pasuje": [
+   "No matches",
+   "Нічого не знайдено"
+  ],
+  "Biblioteka jest pusta": [
+   "The library is empty",
+   "Бібліотека порожня"
+  ],
+  "Zmień filtr albo wpisz inną nazwę.": [
+   "Change the filter or try another name.",
+   "Зміни фільтр або введи іншу назву."
+  ],
+  "Dodaj figurę, combos lub ćwiczenie raz, a potem wybieraj je do każdego treningu.": [
+   "Add a figure, combo or exercise once, then pick it for any training.",
+   "Додай фігуру, комбо або вправу один раз, а потім вибирай їх для кожного тренування."
+  ],
+  "Biblioteka": [
+   "Library",
+   "Бібліотека"
+  ],
+  "Figury, combosy i ćwiczenia do wszystkich treningów": [
+   "Figures, combos and exercises for all trainings",
+   "Фігури, комбо та вправи для всіх тренувань"
+  ],
+  "Dodaj do biblioteki": [
+   "Add to library",
+   "Додати до бібліотеки"
+  ],
+  "Szukaj w bibliotece": [
+   "Search the library",
+   "Пошук у бібліотеці"
+  ],
+  "Szukaj po nazwie": [
+   "Search by name",
+   "Пошук за назвою"
+  ],
+  "Opis": [
+   "Description",
+   "Опис"
+  ],
+  "Wprawka": [
+   "Prep drill",
+   "Підготовча вправа"
+  ],
+  "Filmik:": [
+   "Video:",
+   "Відео:"
+  ],
+  "Obejrzyj filmik:": [
+   "Watch video:",
+   "Дивитися відео:"
+  ],
+  "Zdjęcie": [
+   "Photo",
+   "Фото"
+  ],
+  "Usuń zdjęcie": [
+   "Remove photo",
+   "Видалити фото"
+  ],
+  "Dodaję…": [
+   "Adding…",
+   "Додаю…"
+  ],
+  "Dodaj zdjęcie": [
+   "Add photo",
+   "Додати фото"
+  ],
+  "Dodawanie zdjęć jest teraz niedostępne.": [
+   "Adding photos isn’t available right now.",
+   "Додавання фото зараз недоступне."
+  ],
+  "Nie ma takiej pozycji w bibliotece.": [
+   "There’s no such item in the library.",
+   "Такої позиції немає в бібліотеці."
+  ],
+  "W bibliotece nie ma tu jeszcze żadnej pozycji.": [
+   "There’s nothing here in the library yet.",
+   "У бібліотеці тут ще нічого немає."
+  ],
+  "Malina": [
+   "Berry",
+   "Малина"
+  ],
+  "Fiolet": [
+   "Violet",
+   "Фіолет"
+  ],
+  "Granat": [
+   "Navy",
+   "Синій"
+  ],
+  "Zieleń": [
+   "Green",
+   "Зелень"
+  ],
+  "Grafit": [
+   "Graphite",
+   "Графіт"
+  ],
+  "Nowa grupa": [
+   "New group",
+   "Нова група"
+  ],
+  "Zapisz": [
+   "Save",
+   "Зберегти"
+  ],
+  "Nazwa grupy": [
+   "Group name",
+   "Назва групи"
+  ],
+  "np. Wtorek Basic": [
+   "e.g. Tuesday Basic",
+   "напр. Вівторок Basic"
+  ],
+  "np. Czwartek Basic": [
+   "e.g. Thursday Basic",
+   "напр. Четвер Basic"
+  ],
+  "Poziom": [
+   "Level",
+   "Рівень"
+  ],
+  "Po zmianie poziomu zaczniesz nowy plan od Treningu 1. Dotychczasowe treningi zostaną w historii grupy.": [
+   "After changing the level you’ll start a new plan from Training 1. Past trainings will stay in the group’s history.",
+   "Після зміни рівня ти почнеш новий план із Тренування 1. Попередні тренування залишаться в історії групи."
+  ],
+  "Dzień i godzina zajęć": [
+   "Class day and time",
+   "День і час занять"
+  ],
+  "Dzień": [
+   "Day",
+   "День"
+  ],
+  "Godzina": [
+   "Time",
+   "Час"
+  ],
+  "Usuń termin": [
+   "Remove time slot",
+   "Видалити час"
+  ],
+  "Dodaj kolejny termin": [
+   "Add another time",
+   "Додати ще один час"
+  ],
+  "Termin wpisany wcześniej": [
+   "Time entered earlier",
+   "Час, введений раніше"
+  ],
+  "Miejsce zajęć": [
+   "Class location",
+   "Місце занять"
+  ],
+  "Opcjonalnie, np. studio, sala 2": [
+   "Optional, e.g. studio, room 2",
+   "Необов’язково, напр. студія, зал 2"
+  ],
+  "Zdjęcie grupy": [
+   "Group photo",
+   "Фото групи"
+  ],
+  "Notatka": [
+   "Note",
+   "Нотатка"
+  ],
+  "Opcjonalnie": [
+   "Optional",
+   "Необов’язково"
+  ],
+  "Usuń grupę": [
+   "Delete group",
+   "Видалити групу"
+  ],
+  "Poczekaj, aż zdjęcie się doda.": [
+   "Wait until the photo is added.",
+   "Зачекай, поки додасться фото."
+  ],
+  "Wpisz nazwę grupy.": [
+   "Enter a group name.",
+   "Введи назву групи."
+  ],
+  "Wybierz dzień do podanej godziny.": [
+   "Choose a day for the time you entered.",
+   "Вибери день для вказаного часу."
+  ],
+  "Najpierw dodaj poziom w „Edytuj poziomy”.": [
+   "First add a level in “Edit levels”.",
+   "Спочатку додай рівень у «Редагувати рівні»."
+  ],
+  "Temat": [
+   "Topic",
+   "Тема"
+  ],
+  "Opcjonalnie, np. Obroty i wejścia": [
+   "Optional, e.g. Spins and mounts",
+   "Необов’язково, напр. Оберти та заходи"
+  ],
+  "Planowana data": [
+   "Planned date",
+   "Запланована дата"
+  ],
+  "Data wykonania": [
+   "Completion date",
+   "Дата виконання"
+  ],
+  "Miejsce w planie": [
+   "Place in the plan",
+   "Місце в плані"
+  ],
+  "Opcjonalnie, np. co powtórzyć następnym razem": [
+   "Optional, e.g. what to repeat next time",
+   "Необов’язково, напр. що повторити наступного разу"
+  ],
+  "Usuń trening": [
+   "Delete training",
+   "Видалити тренування"
+  ],
+  "Tego treningu już nie ma.": [
+   "This training no longer exists.",
+   "Цього тренування вже немає."
+  ],
+  "Wybierz datę wykonania.": [
+   "Choose the completion date.",
+   "Вибери дату виконання."
+  ],
+  "Data wykonania nie może być w przyszłości.": [
+   "The completion date can’t be in the future.",
+   "Дата виконання не може бути в майбутньому."
+  ],
+  "Edytuj pozycję": [
+   "Edit item",
+   "Редагувати позицію"
+  ],
+  "Nowa pozycja": [
+   "New item",
+   "Нова позиція"
+  ],
+  "Rodzaj": [
+   "Type",
+   "Тип"
+  ],
+  "+ Nowy rodzaj": [
+   "+ New type",
+   "+ Новий тип"
+  ],
+  "Zmień lub usuń „": [
+   "Rename or delete “",
+   "Змінити або видалити “"
+  ],
+  "Nazwa": [
+   "Name",
+   "Назва"
+  ],
+  "Screeny i zdjęcia": [
+   "Screenshots and photos",
+   "Скриншоти та фото"
+  ],
+  "Filmiki z telefonu": [
+   "Videos from your phone",
+   "Відео з телефону"
+  ],
+  "Filmik": [
+   "Video",
+   "Відео"
+  ],
+  "Usuń filmik": [
+   "Remove video",
+   "Видалити відео"
+  ],
+  "Dodaj filmik": [
+   "Add video",
+   "Додати відео"
+  ],
+  "Do": [
+   "Up to",
+   "До"
+  ],
+  "MB. Filmiki zajmują miejsce w telefonie, więc dłuższe lepiej dodać jako link.": [
+   "MB. Videos take up space on your phone, so add longer ones as a link.",
+   "МБ. Відео займають місце на телефоні, тому довші краще додавати як посилання."
+  ],
+  "Linki do filmików": [
+   "Video links",
+   "Посилання на відео"
+  ],
+  "Link": [
+   "Link",
+   "Посилання"
+  ],
+  "Wklej link, np. z Instagrama": [
+   "Paste a link, e.g. from Instagram",
+   "Встав посилання, напр. з Instagram"
+  ],
+  "Dodaj kolejny link": [
+   "Add another link",
+   "Додати ще одне посилання"
+  ],
+  "Opcjonalnie, np. chwyt, wejście, na co uważać": [
+   "Optional, e.g. grip, entry, what to watch out for",
+   "Необов’язково, напр. хват, захід, на що звернути увагу"
+  ],
+  "Opcjonalnie, np. co przećwiczyć przed figurą": [
+   "Optional, e.g. what to practise before the figure",
+   "Необов’язково, напр. що відпрацювати перед фігурою"
+  ],
+  "Usuń z biblioteki": [
+   "Delete from library",
+   "Видалити з бібліотеки"
+  ],
+  "Poczekaj, aż plik się doda.": [
+   "Wait until the file is added.",
+   "Зачекай, поки додасться файл."
+  ],
+  "Wpisz nazwę.": [
+   "Enter a name.",
+   "Введи назву."
+  ],
+  "Ten link wygląda na niepełny:": [
+   "This link looks incomplete:",
+   "Це посилання схоже на неповне:"
+  ],
+  "Edytuj rodzaj": [
+   "Edit type",
+   "Редагувати тип"
+  ],
+  "Nowy rodzaj": [
+   "New type",
+   "Новий тип"
+  ],
+  "Nazwa rodzaju": [
+   "Type name",
+   "Назва типу"
+  ],
+  "np. Przejście": [
+   "e.g. Transition",
+   "напр. Перехід"
+  ],
+  "Usuń rodzaj": [
+   "Delete type",
+   "Видалити тип"
+  ],
+  "Wpisz nazwę rodzaju.": [
+   "Enter a type name.",
+   "Введи назву типу."
+  ],
+  "Taki rodzaj już jest na liście.": [
+   "This type is already on the list.",
+   "Такий тип уже є у списку."
+  ],
+  "W planach:": [
+   "In plans:",
+   "У планах:"
+  ],
+  "Jeszcze w żadnym treningu": [
+   "Not in any training yet",
+   "Ще в жодному тренуванні"
+  ],
+  "Edytuj": [
+   "Edit",
+   "Редагувати"
+  ],
+  "Tej pozycji nie ma już w bibliotece. Została sama nazwa.": [
+   "This item is no longer in the library. Only its name is left.",
+   "Цієї позиції вже немає в бібліотеці. Залишилася лише назва."
+  ],
+  "Notatka tylko do tego treningu": [
+   "Note for this training only",
+   "Нотатка лише для цього тренування"
+  ],
+  "Opcjonalnie, np. 3 serie po 8 na stronę": [
+   "Optional, e.g. 3 sets of 8 per side",
+   "Необов’язково, напр. 3 підходи по 8 на кожен бік"
+  ],
+  "Edytuj w bibliotece": [
+   "Edit in library",
+   "Редагувати в бібліотеці"
+  ],
+  "Usuń z tego treningu": [
+   "Remove from this training",
+   "Видалити з цього тренування"
+  ],
+  "Ćwiczenia": [
+   "Exercises",
+   "Вправи"
+  ],
+  "Dodaj (": [
+   "Add (",
+   "Додати ("
+  ],
+  "Szukaj": [
+   "Search",
+   "Пошук"
+  ],
+  "Utwórz nową pozycję": [
+   "Create a new item",
+   "Створити нову позицію"
+  ],
+  "Zaznacz co najmniej jedną pozycję.": [
+   "Select at least one item.",
+   "Вибери принаймні одну позицію."
+  ],
+  "Kopiuj trening": [
+   "Copy training",
+   "Копіювати тренування"
+  ],
+  "Dokąd?": [
+   "Where to?",
+   "Куди?"
+  ],
+  "Kopia trafi na koniec wybranego planu jako niezrobiona. Późniejsze zmiany w jednym planie nie wpłyną na drugi.": [
+   "The copy goes to the end of the chosen plan, marked as not done. Later changes in one plan won’t affect the other.",
+   "Копія потрапить у кінець вибраного плану як невиконана. Подальші зміни в одному плані не вплинуть на інший."
+  ],
+  "Wybierz, dokąd skopiować trening.": [
+   "Choose where to copy the training.",
+   "Вибери, куди скопіювати тренування."
+  ],
+  "Skopiowano:": [
+   "Copied to:",
+   "Скопійовано:"
+  ],
+  "+ Nowa grupa": [
+   "+ New group",
+   "+ Нова група"
+  ],
+  "Nazwa nowej grupy": [
+   "New group name",
+   "Назва нової групи"
+  ],
+  "Skopiuje się": [
+   "This will copy",
+   "Буде скопійовано"
+  ],
+  "Skopiują się": [
+   "This will copy",
+   "Буде скопійовано"
+  ],
+  ", wszystkie jako niezrobione i bez dat.": [
+   ", marked as not done and without dates.",
+   ", усе як невиконане та без дат."
+  ],
+  "Jeśli w wybranym planie są już treningi, kopie trafią na koniec.": [
+   "If the chosen plan already has trainings, the copies go at the end.",
+   "Якщо у вибраному плані вже є тренування, копії потраплять у кінець."
+  ],
+  "Oryginał się nie zmieni.": [
+   "The original won’t change.",
+   "Оригінал не зміниться."
+  ],
+  "Wybierz poziom.": [
+   "Choose a level.",
+   "Вибери рівень."
+  ],
+  "Wybierz, dokąd skopiować treningi.": [
+   "Choose where to copy the trainings.",
+   "Вибери, куди скопіювати тренування."
+  ],
+  "Skopiowano": [
+   "Copied",
+   "Скопійовано"
+  ],
+  "Poziomy": [
+   "Levels",
+   "Рівні"
+  ],
+  "Nazwa poziomu": [
+   "Level name",
+   "Назва рівня"
+  ],
+  "Usuń poziom": [
+   "Delete level",
+   "Видалити рівень"
+  ],
+  "Nazwa podpoziomu": [
+   "Sublevel name",
+   "Назва підрівня"
+  ],
+  "Usuń": [
+   "Delete",
+   "Видалити"
+  ],
+  "Dodaj podpoziom": [
+   "Add sublevel",
+   "Додати підрівень"
+  ],
+  "Dodaj poziom": [
+   "Add level",
+   "Додати рівень"
+  ],
+  "Uzupełnij puste nazwy albo je usuń.": [
+   "Fill in the empty names or delete them.",
+   "Заповни порожні назви або видали їх."
+  ],
+  "Dodaj co najmniej jeden podpoziom w": [
+   "Add at least one sublevel in",
+   "Додай принаймні один підрівень у"
+  ],
+  "Kopia zapasowa": [
+   "Backup",
+   "Резервна копія"
+  ],
+  "Zrób kopię": [
+   "Create backup",
+   "Створити копію"
+  ],
+  "Wszystkie grupy, treningi (także własne), biblioteka, zdjęcia i filmiki w jednym pliku. Zapisz go w Plikach, najlepiej na iCloud Drive.": [
+   "All groups, trainings (including your own), library, photos and videos in one file. Save it in Files, ideally on iCloud Drive.",
+   "Усі групи, тренування (також власні), бібліотека, фото та відео в одному файлі. Збережи його у «Файлах», найкраще в iCloud Drive."
+  ],
+  "Zapisz plik (": [
+   "Save file (",
+   "Зберегти файл ("
+  ],
+  "Nie udało się przygotować kopii": [
+   "Couldn’t prepare the backup",
+   "Не вдалося підготувати копію"
+  ],
+  "Przygotowuję plik…": [
+   "Preparing file…",
+   "Готую файл…"
+  ],
+  "Dołącz filmiki z telefonu": [
+   "Include videos from your phone",
+   "Додати відео з телефону"
+  ],
+  "Ostatnia kopia:": [
+   "Last backup:",
+   "Остання копія:"
+  ],
+  "Nie ma jeszcze żadnej kopii.": [
+   "No backup yet.",
+   "Ще немає жодної копії."
+  ],
+  "Wczytaj kopię": [
+   "Restore backup",
+   "Відновити копію"
+  ],
+  "Na nowym telefonie albo po usunięciu aplikacji. Kopia zastąpi wszystko, co jest teraz w aplikacji.": [
+   "On a new phone or after deleting the app. The backup will replace everything currently in the app.",
+   "На новому телефоні або після видалення застосунку. Копія замінить усе, що зараз є в застосунку."
+  ],
+  "Wybierz plik kopii": [
+   "Choose backup file",
+   "Вибрати файл копії"
+  ],
+  "Zamknij menu": [
+   "Close menu",
+   "Закрити меню"
+  ],
+  "Ostatnia kopia zapasowa ma ponad dwa tygodnie.": [
+   "Your last backup is over two weeks old.",
+   "Останній резервній копії понад два тижні."
+  ],
+  "Nie masz jeszcze kopii zapasowej. Dane są tylko w tym telefonie.": [
+   "You don’t have a backup yet. Your data is only on this phone.",
+   "У тебе ще немає резервної копії. Дані є лише на цьому телефоні."
+  ],
+  "Język": [
+   "Language",
+   "Мова"
+  ],
+  "Kolor aplikacji": [
+   "App colour",
+   "Колір застосунку"
+  ],
+  "Tło": [
+   "Background",
+   "Тло"
+  ],
+  "Jak w telefonie": [
+   "Same as phone",
+   "Як у телефоні"
+  ],
+  "Jasne": [
+   "Light",
+   "Світле"
+  ],
+  "Ciemne": [
+   "Dark",
+   "Темне"
+  ],
+  "Wersja": [
+   "Version",
+   "Версія"
+  ],
+  "Anuluj": [
+   "Cancel",
+   "Скасувати"
+  ],
+  "Zamknij": [
+   "Close",
+   "Закрити"
+  ],
+  "Trening zrobiony.": [
+   "Training done.",
+   "Тренування виконано."
+  ],
+  "Usunięto z treningu. Pozycja została w bibliotece.": [
+   "Removed from the training. The item is still in the library.",
+   "Видалено з тренування. Позиція залишилася в бібліотеці."
+  ],
+  "Ten rodzaj jest używany w bibliotece, więc nie można go usunąć. Najpierw zmień rodzaj tych pozycji i zapisz je.": [
+   "This type is used in the library, so it can’t be deleted. First change the type of those items and save them.",
+   "Цей тип використовується в бібліотеці, тому його не можна видалити. Спочатку зміни тип цих позицій і збережи їх."
+  ],
+  "ma grupy lub zapisane treningi, więc nie można go usunąć. Możesz zmienić nazwę.": [
+   "has groups or saved trainings, so it can’t be deleted. You can rename it.",
+   "має групи або збережені тренування, тому його не можна видалити. Можна змінити назву."
+  ],
+  "Usunąć grupę?": [
+   "Delete this group?",
+   "Видалити групу?"
+  ],
+  "Razem z nią usuniesz": [
+   "This will also delete",
+   "Разом із нею буде видалено"
+  ],
+  ", także z historii. Tego nie da się cofnąć.": [
+   ", including history. This can’t be undone.",
+   ", також з історії. Це не можна скасувати."
+  ],
+  "Tego nie da się cofnąć.": [
+   "This can’t be undone.",
+   "Це не можна скасувати."
+  ],
+  "Usunąć trening?": [
+   "Delete this training?",
+   "Видалити тренування?"
+  ],
+  "Kolejne treningi przesuną się o jeden numer. Figury i ćwiczenia zostaną w bibliotece.": [
+   "Later trainings will move up by one number. Figures and exercises stay in the library.",
+   "Наступні тренування зсунуться на один номер. Фігури та вправи залишаться в бібліотеці."
+  ],
+  "Usunąć z biblioteki?": [
+   "Delete from the library?",
+   "Видалити з бібліотеки?"
+  ],
+  "Zdjęcia, filmiki, linki i opis znikną na stałe. W rozpisanych treningach zostanie sama nazwa.": [
+   "Photos, videos, links and the description will be gone for good. Planned trainings will keep only the name.",
+   "Фото, відео, посилання та опис зникнуть назавжди. У розписаних тренуваннях залишиться лише назва."
+  ],
+  "Nie udało się zapamiętać ustawienia.": [
+   "Couldn’t save this setting.",
+   "Не вдалося зберегти налаштування."
+  ],
+  "Kopia przekazana do zapisu. Sprawdź, czy plik jest w Plikach.": [
+   "Backup handed over for saving. Check that the file is in Files.",
+   "Копію передано для збереження. Перевір, чи є файл у «Файлах»."
+  ],
+  "Kopia wczytana.": [
+   "Backup restored.",
+   "Копію відновлено."
+  ],
+  "Nie udało się wczytać kopii. Spróbuj ponownie albo zwolnij miejsce w telefonie.": [
+   "Couldn’t restore the backup. Try again or free up space on your phone.",
+   "Не вдалося відновити копію. Спробуй ще раз або звільни місце на телефоні."
+  ],
+  "Ten filmik ma": [
+   "This video is",
+   "Це відео має"
+  ],
+  "MB, a limit to": [
+   "MB and the limit is",
+   "МБ, а обмеження —"
+  ],
+  "MB. Skróć go w aplikacji Zdjęcia albo dodaj link.": [
+   "MB. Trim it in the Photos app or add a link.",
+   "МБ. Скороти його в застосунку «Фото» або додай посилання."
+  ],
+  "Telefon nie może odtworzyć tego pliku. Wybierz inny filmik.": [
+   "Your phone can’t play this file. Choose another video.",
+   "Телефон не може відтворити цей файл. Вибери інше відео."
+  ],
+  "Filmik się nie zapisał. Prawdopodobnie brakuje miejsca w telefonie.": [
+   "The video wasn’t saved. Your phone is probably out of space.",
+   "Відео не збереглося. Імовірно, на телефоні бракує місця."
+  ],
+  "To nie jest pełny plik kopii z tej aplikacji.": [
+   "This isn’t a complete backup file from this app.",
+   "Це не повний файл копії з цього застосунку."
+  ],
+  "Wczytać tę kopię?": [
+   "Restore this backup?",
+   "Відновити цю копію?"
+  ],
+  "Kopia": [
+   "Backup",
+   "Копія"
+  ],
+  "w bibliotece. Zastąpi wszystko, co jest teraz w aplikacji.": [
+   "in the library. It will replace everything currently in the app.",
+   "у бібліотеці. Вона замінить усе, що зараз є в застосунку."
+  ],
+  "Nie mogę odczytać tego pliku. Wybierz screen lub zdjęcie JPG albo PNG.": [
+   "Can’t read this file. Choose a JPG or PNG screenshot or photo.",
+   "Не можу прочитати цей файл. Вибери скриншот або фото JPG чи PNG."
+  ],
+  "Zdjęcie się nie dodało. Spróbuj ponownie albo zwolnij miejsce w telefonie.": [
+   "The photo wasn’t added. Try again or free up space on your phone.",
+   "Фото не додалося. Спробуй ще раз або звільни місце на телефоні."
+  ],
+  "Najpierw dodaj aplikację do telefonu": [
+   "First add the app to your phone",
+   "Спочатку додай застосунок на телефон"
+  ],
+  "Stuknij przycisk udostępniania w Safari (kwadrat ze strzałką w górę).": [
+   "Tap the Share button in Safari (a square with an arrow pointing up).",
+   "Натисни кнопку «Поширити» в Safari (квадрат зі стрілкою вгору)."
+  ],
+  "Wybierz „Do ekranu początkowego” i potwierdź „Dodaj”.": [
+   "Choose “Add to Home Screen” and confirm with “Add”.",
+   "Вибери «На початковий екран» і підтверди «Додати»."
+  ],
+  "Otwórz aplikację z nowej ikony, za pierwszym razem z internetem. Potem działa też bez niego.": [
+   "Open the app from the new icon, online the first time. After that it also works offline.",
+   "Відкрий застосунок із нової іконки, уперше — з інтернетом. Потім він працює і без нього."
+  ],
+  "Zawsze korzystaj z ikony. To, co wpiszesz tutaj w Safari, nie pojawi się w aplikacji z ikony.": [
+   "Always use the icon. Anything you enter here in Safari won’t show up in the app opened from the icon.",
+   "Завжди користуйся іконкою. Те, що ти введеш тут у Safari, не з’явиться в застосунку з іконки."
+  ],
+  "Chcę tylko zobaczyć w przeglądarce": [
+   "I just want to look in the browser",
+   "Хочу лише подивитися в браузері"
+  ],
+  "Gotowe. Aplikacja działa teraz bez internetu.": [
+   "Ready. The app now works offline.",
+   "Готово. Застосунок тепер працює без інтернету."
+  ]
+ },
+ "bez_zmian": [
+  "Instagram",
+  "TikTok",
+  "YouTube",
+  "Facebook",
+  "Basic",
+  "Intermediate",
+  "Advanced",
+  "QuotaExceededError",
+  "AbortError",
+  "Enter",
+  "th ph",
+  "Polski",
+  "English",
+  "ćwiczenie",
+  "ćwiczenia",
+  "ćwiczeń",
+  "treningów"
+ ],
+ "kod": {
+  "en": [
+   [
+    "'grupa','grupy','grup'",
+    "'group','groups','groups'"
+   ],
+   [
+    "'ćwiczenie','ćwiczenia','ćwiczeń'",
+    "'exercise','exercises','exercises'"
+   ],
+   [
+    "'figura','figury','figur'",
+    "'figure','figures','figures'"
+   ],
+   [
+    "'trening','treningi','treningów'",
+    "'training','trainings','trainings'"
+   ],
+   [
+    "'pozycja','pozycje','pozycji'",
+    "'item','items','items'"
+   ],
+   [
+    "<html lang=\"pl\">",
+    "<html lang=\"en\">"
+   ],
+   [
+    "const LANG='pl'",
+    "const LANG='en'"
+   ],
+   [
+    "'pl-PL'",
+    "'en-GB'"
+   ],
+   [
+    "${d} z ${p.length}",
+    "${d} of ${p.length}"
+   ],
+   [
+    "' z '+dt",
+    "' from '+dt"
+   ]
+  ],
+  "uk": [
+   [
+    "'grupa','grupy','grup'",
+    "'група','групи','груп'"
+   ],
+   [
+    "'ćwiczenie','ćwiczenia','ćwiczeń'",
+    "'вправа','вправи','вправ'"
+   ],
+   [
+    "'figura','figury','figur'",
+    "'фігура','фігури','фігур'"
+   ],
+   [
+    "'trening','treningi','treningów'",
+    "'тренування','тренування','тренувань'"
+   ],
+   [
+    "'pozycja','pozycje','pozycji'",
+    "'позиція','позиції','позицій'"
+   ],
+   [
+    "<html lang=\"pl\">",
+    "<html lang=\"uk\">"
+   ],
+   [
+    "const LANG='pl'",
+    "const LANG='uk'"
+   ],
+   [
+    "'pl-PL'",
+    "'uk-UA'"
+   ],
+   [
+    "${d} z ${p.length}",
+    "${d} з ${p.length}"
+   ],
+   [
+    "' z '+dt",
+    "' від '+dt"
+   ],
+   [
+    "(n===1?a:",
+    "(n%10===1&&n%100!==11?a:"
+   ]
+  ]
+ }
+}

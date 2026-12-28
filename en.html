@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pole dance planner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4b243a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pole planer">
+<script>
+// Język i motyw ustawiamy przed pierwszym rysowaniem strony.
+const LANG='en',UI=(()=>{try{return JSON.parse(localStorage.getItem('planer-ui'))||{}}catch{return{}}})();
+const langUrl=l=>(l==='pl'?'index':l)+'.html'+location.hash;
+if(['pl','en','uk'].includes(UI.lang)&&UI.lang!==LANG)location.replace(langUrl(UI.lang));
+const paint=()=>{const d=document.documentElement;d.dataset.color=UI.color||'malina';if(UI.mode)d.dataset.theme=UI.mode;else delete d.dataset.theme;document.querySelector('meta[name=theme-color]').content=getComputedStyle(d).getPropertyValue('--hero').trim()||'#4b243a'};
+</script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b13);--ink:light-dark(#2a0a18,#ffeaf0);--mut:light-dark(#76505f,#d3a9b8);--field:light-dark(#b80f4a,#7f0c36);--soft:light-dark(#ffe6ed,#371521);--line:light-dark(#efc6d3,#5a2a3b);--link:light-dark(#a80c42,#ff9dbb);--hero:#4b243a;--acc:#ffc53d;--dark:#2a0a18}
+:root[data-color=fiolet]{--field:light-dark(#6a2bb8,#53208f);--soft:light-dark(#f0e6ff,#2d1c47);--line:light-dark(#d6c1f2,#4c3470);--link:light-dark(#5f22ab,#cfaeff);--hero:#38225c;--mut:light-dark(#67557f,#c3b1dc);--bg:light-dark(#fff,#150c22)}
+:root[data-color=granat]{--field:light-dark(#1f4fb0,#1b418f);--soft:light-dark(#e4edff,#18284a);--line:light-dark(#bccff2,#2f4675);--link:light-dark(#1b479f,#a5c4ff);--hero:#1f2c52;--mut:light-dark(#52617f,#afbfdd);--bg:light-dark(#fff,#0b1222)}
+:root[data-color=szmaragd]{--field:light-dark(#0b7060,#0b594d);--soft:light-dark(#dcf5ee,#12342e);--line:light-dark(#addfd2,#265a50);--link:light-dark(#09614f,#7fe0c8);--hero:#143f3b;--mut:light-dark(#4b6d66,#a6cbc3);--bg:light-dark(#fff,#081a17)}
+:root[data-color=grafit]{--field:light-dark(#33303a,#4a4653);--soft:light-dark(#ededf0,#2a282f);--line:light-dark(#cfced6,#47444f);--link:light-dark(#33303a,#dcd9e6);--hero:#2b2930;--mut:light-dark(#5f5c68,#bab7c4);--bg:light-dark(#fff,#131216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(32px,9vw,44px)}h2{font-size:23px}h3{font-size:19px}
+p{margin:0}img{max-width:100%;display:block}
+button,a.b{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 4px;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.5}
+.w{max-width:760px;margin:auto;padding-inline:18px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:4}
+.top{padding-top:env(safe-area-inset-top,0px);background:var(--hero);color:#fff;overflow:hidden;position:relative}
+.top .w{position:relative;min-height:232px;padding-block:14px 24px;padding-right:min(47%,220px);display:flex;flex-direction:column;justify-content:flex-end;gap:7px}
+.top.low .w{min-height:0;padding-right:18px}
+.top h1,.top p,.top nav,.top .acts{position:relative;z-index:1}.top nav{margin-bottom:auto;margin-left:-4px}
+.top .w:has(.art) h1{font-size:clamp(29px,8vw,42px)}
+.top img.art{position:absolute;right:0;bottom:0;height:calc(100% + env(safe-area-inset-top,0px));width:auto;max-width:none;transform:translateX(32.45%);-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%);mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%)}
+.top.pho .w{padding-right:calc(min(46%,360px) + 10px)}.top.pho h1{font-size:clamp(26px,7vw,42px);hyphens:auto;-webkit-hyphens:auto}.top.pho .bar{max-width:100%}.top .acts button{text-align:left}
+.top img.gp{position:absolute;right:0;bottom:0;width:min(46%,360px);height:calc(100% + env(safe-area-inset-top,0px));object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 22%);mask:linear-gradient(90deg,#0000,#000 22%)}
+@media(min-width:760px){.top img.gp{-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
+.grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.grp{position:relative;border-radius:20px;overflow:hidden;padding:0 0 12px!important;display:flex;flex-direction:column;text-align:left;background:var(--hero);color:#fff;font-weight:500;font-size:14px;line-height:1.35}
+.grp img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}.grp img.dn{object-position:24% 0}
+.grp>span,.grp h3{padding-inline:12px}.grp h3{font-size:19px;margin-bottom:3px}
+.slot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}.slot button{display:grid;place-items:center;padding:0}
+.top.bk img.art{height:min(100% + env(safe-area-inset-top,0px),260px);-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%) intersect,linear-gradient(#0000,#000 9%)}
+.top .bar{position:relative;z-index:1;max-width:190px;margin-top:2px}.top .bar i{background:#ffffff4d}.top .bar i.d{background:#fff}.top .bar i.n{background:var(--acc)}
+.ham{position:relative;width:44px;padding:0;display:grid;place-items:center;border-radius:14px;background:#0000003d;margin-left:4px}.ham i{position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--hero)}
+dialog.menu{height:fit-content;margin:calc(env(safe-area-inset-top,0px) + 12px) auto auto 14px;width:min(330px,calc(100% - 28px));border-radius:22px;padding:10px 18px 14px}dialog.menu>button{display:block;width:100%;text-align:left;min-height:52px;border-bottom:1px solid var(--line)}dialog.menu .mt{display:flex;justify-content:space-between;align-items:center}dialog.menu .box{margin:6px 0 8px;white-space:normal}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.top p{font-weight:500}.top .acts{margin-left:-4px;display:flex;flex-wrap:wrap;gap:4px 18px}.top .acts button{text-decoration:underline;text-underline-offset:4px}
+main section{padding-top:28px}.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.pri,.sec{border-radius:14px;padding:0 18px!important;min-height:50px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;text-align:center}
+.pri,a.b.pri{background:var(--field);color:#fff!important}.sec{background:var(--soft)}.wide{width:100%}
+.lk{color:var(--link)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 18px;margin-inline:-18px;scrollbar-width:none}
+.chips button{flex:none;padding:0 16px;border-radius:22px;background:var(--soft)}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;gap:3px;height:10px;margin-top:12px}.bar i{flex:1;background:light-dark(#fff,#5a2a3b);border-radius:3px}.bar i.d{background:light-dark(#b80f4a,#ff6f9b)}.bar i.n{background:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{text-align:left;border-radius:18px;background:var(--soft);padding:14px!important;min-height:132px!important;display:flex;flex-direction:column;gap:4px;font-weight:500}
+.tile h3{font-size:21px}.tile .st{margin-top:auto;font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
+.tile.d{background:var(--field);color:#fff}.tile.n{background:var(--acc);color:var(--dark);}
+.tile.add{background:none;border:2px dashed var(--line);align-items:center;justify-content:center;color:var(--link);font-weight:600;text-align:center}
+.it{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.it .tick{width:44px;flex:none;height:60px;display:grid;place-items:center;padding:0;margin-left:-8px}
+.tick i{width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center}.tick i svg{display:none}
+.tick[aria-pressed=true] i,.tick[aria-checked=true] i{background:var(--field);border-color:var(--field);color:#fff}.tick[aria-pressed=true] svg,.tick[aria-checked=true] svg{display:block}
+.it .op{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:9px 0;min-height:66px;font-weight:600}.it .op small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.it .op>span:last-child{flex:1}
+.th{width:50px;height:50px;border-radius:12px;background:var(--soft);flex:none;object-fit:cover;display:grid;place-items:center;color:var(--link)}
+.it .mv{width:44px;flex:none;padding:0;display:grid;place-items:center}
+.box{background:var(--soft);border-radius:16px;padding:14px 16px;white-space:pre-wrap}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 12px;margin-top:18px}
+.lib button{text-align:left;padding:0;display:block}.lib .ph{aspect-ratio:1;width:100%;height:auto;border-radius:18px;margin-bottom:8px}.lib .ph svg{width:46px;height:46px}.lib small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.empty{background:var(--soft);border-radius:20px;padding:24px 20px;display:grid;gap:10px;justify-items:start}
+.tabs{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabs div{display:flex;max-width:760px;margin:auto}.tabs button{flex:1;min-height:60px;font-size:14px;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--mut)}.tabs [aria-current=page]{color:var(--link)}
+label,.lab{display:block;font-weight:600;margin-bottom:6px}.f{margin-bottom:20px}
+input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--mut);border-radius:13px;width:100%;min-height:48px;padding:10px 14px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:right 20px center,right 14px center;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+textarea{min-height:104px;resize:vertical}input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
+.err{color:light-dark(#b00020,#ffb0a8);font-weight:600;margin:0 0 14px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;height:calc(100% - env(safe-area-inset-top,0px) - 24px);max-height:none;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;overflow:hidden}
+dialog::backdrop{background:#2a0a1899}dialog[open]{display:flex;flex-direction:column}
+dialog.ask{height:auto;margin:auto;width:calc(100% - 36px);max-width:420px;border-radius:22px;padding:24px}
+dialog header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
+dialog header h2{font-size:18px;text-align:center}dialog header>:last-child{justify-self:end}dialog header>:first-child{justify-self:start}
+dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48px + env(safe-area-inset-bottom,0px));flex:1}
+.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.phs>*{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}.phs img{width:100%;height:100%;object-fit:cover}
+.phs .pl,.vt{position:relative}.phs .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;pointer-events:none}.phs .pl svg{background:#2b1022b3;border-radius:50%;padding:8px;box-sizing:content-box}video.big{background:#000;max-height:62vh}
+.phs button{position:absolute;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;padding:0;background:var(--dark);color:#fff;border-radius:50%}
+.phs label{border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--link);margin:0;cursor:pointer;padding:8px;font-size:14px}.phs label:focus-within{outline:3px solid var(--acc)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{background:var(--soft);border-radius:12px;padding:0 14px;font-size:15px}.seg .new{background:none;border:2px dashed var(--line);color:var(--link)}.box h3{margin-bottom:4px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{border-radius:16px;width:100%;max-height:56vh;object-fit:contain;margin-bottom:12px;background:var(--soft)}
+.lv{background:var(--soft);border-radius:18px;padding:14px;margin-bottom:14px}.lv div{display:flex;gap:6px;margin-bottom:8px}.lv .sub{padding-left:22px}.lv button.x{width:44px;flex:none;display:grid;place-items:center;padding:0}
+.stackb{display:grid;gap:10px;margin-top:22px}
+#toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:480px;width:auto;height:auto;background:var(--ink);color:var(--bg);border:0;padding:13px 18px;border-radius:14px;font-weight:600;z-index:9}
+.gate ol{margin:0;padding-left:22px;display:grid;gap:12px;font-size:17px}
+:root:lang(uk){--ff:-apple-system,system-ui,sans-serif}:lang(uk) :is(body,h1,h2,h3,button,a.b,input,select,textarea),body:lang(uk){font-family:var(--ff)}
+.opt{margin-top:16px}.opt .seg{flex-wrap:nowrap;gap:6px}.opt .seg button{flex:1 1 auto;padding:0 6px;font-size:14px;overflow-wrap:normal}.sw{display:flex;gap:4px}.sw button{flex:1;min-height:62px;padding:4px 0;font-size:13px;display:grid;justify-items:center;gap:4px;border-radius:12px}.sw i{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink)}
+dialog.menu{max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);overflow-y:auto}
+</style></head><body>
+<div id="app"><header class="top"><div class="w"><h1>My groups</h1><p>Loading your trainings…</p></div></header></div>
+<div class="tabs"><div id="tabs"></div></div>
+<div id="toast" popover="manual" role="status"></div>
+<script>
+{
+// Ten sam numer musi być w sw.js (V).
+const VER='10';let newVer=false;
+const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const ic=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M6 14l6-6 6 6"/>',dn:'<path d="M6 10l6 6 6-6"/>',
+ figure:'<path d="M16 2v20"/><circle cx="8" cy="6" r="2"/><path d="M16 5l-6 5-1 6 7 0M9 16l-6 3"/>',combo:'<path d="M16 2v20"/><path d="M4 7c6-4 14 0 14 3s-10 3-10 6 6 3 10 2"/>',static:'<path d="M12 2v20"/><circle cx="12" cy="12" r="6"/>',spin:'<path d="M12 2v20M19 9c2 5-3 8-8 7.500M5 15c-2-5 3-8 8-7.500"/><path d="M13.500 13.500L11 16.500l3 2"/>',drop:'<path d="M17 2v20M8 4v14M3.500 13.500L8 18l4.500-4.500"/>',exercise:'<path d="M7 12h10M7 7v10M17 7v10M3.5 9.5v5M20.5 9.5v5"/>',
+ groups:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/>',lib:'<rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500"/>'};
+const TY={figure:'Figure',static:'Static spin',spin:'Spin',combo:'Combo',drop:'Drop',exercise:'Exercise'};
+const plural=(n,a,b,c)=>n+' '+(n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14))?b:c);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const day=s=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-GB',{day:'numeric',month:'long'}):''};
+const host=u=>{try{const h=new URL(u).hostname.replace(/^(www|m|vm)\./,'');return /instagram/.test(h)?'Instagram':/tiktok/.test(h)?'TikTok':/youtu/.test(h)?'YouTube':/facebook|fb\./.test(h)?'Facebook':h}catch{return 'link'}};
+const normUrl=s=>{s=s.trim();const m=/https?:\/\/\S+/i.exec(s);s=m?m[0].replace(/^http:/i,'https:'):'https://'+s;try{const u=new URL(s);return u.protocol==='https:'&&u.hostname.includes('.')&&!/\s/.test(s)?u.href:null}catch{return null}};
+
+/* ---------- dane ---------- */
+let db=null,assets=null,mode='load',slow=false;
+const raw=Object.fromEntries(COL.map(c=>[c,new Map()])),got=new Set(),fresh=new Set(),pend=new Map(),gone=new Set();
+const all=c=>{const m=new Map(raw[c]);for(const[k,e]of pend){const[pc,id]=k.split('/');if(pc===c&&(m.has(id)||e.create))m.set(id,{...(m.get(id)||{}),...e.create,...e.out,...e.p})}
+ for(const k of gone){const[pc,id]=k.split('/');if(pc===c)m.delete(id)}return[...m].map(([id,d])=>({...d,id}))};
+const one=(c,id)=>all(c).find(x=>x.id===id);
+const errMsg=e=>e?.code==='quota_exceeded'?'Your phone is out of space. Free up some storage and try again.':'Couldn’t save on your phone. Close the app, open it and try again.';
+async function tryTwice(f){try{return await f()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,500+Math.random()*600));return f()}}
+function write(c,id,p,create){const k=c+'/'+id;let e=pend.get(k);
+ if(!e){e={p:{},out:null,create:null};pend.set(k,e)}
+ if(create)e.create=p;else Object.assign(e.p,p);
+ if(!e.run)e.run=(async()=>{await null;const late=setTimeout(()=>toast('Saving is taking longer than usual. Don’t close the app yet.'),8000);
+  try{const ref=db.doc(k);
+   if(e.create){const d={...e.create,...e.p};e.create=d;e.p={};await tryTwice(()=>ref.set(d));raw[c].set(id,d);e.create=null}
+   while(Object.keys(e.p).length){e.out=e.p;e.p={};const o=e.out;await tryTwice(()=>ref.update(o));if(raw[c].has(id))raw[c].set(id,{...raw[c].get(id),...o});e.out=null}
+   return true}catch(x){toast(errMsg(x));return false}finally{clearTimeout(late);pend.delete(k);render()}})();
+ render();return e.run}
+const patch=(c,id,p)=>write(c,id,p),create=(c,id,d)=>write(c,id,d,true);
+async function del(c,id){const k=c+'/'+id;gone.add(k);render();try{await pend.get(k)?.run;await tryTwice(()=>db.doc(k).delete());raw[c].delete(id);return true}catch(e){toast(errMsg(e));return false}finally{gone.delete(k);render()}}
+const can=()=>{if(COL.every(c=>fresh.has(c)))return true;toast(mode==='off'?'Saving isn’t available right now.':'Still loading your data. Try again in a moment.');return false};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;try{t.hidePopover()}catch{}try{t.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch{}},4500)}
+
+/* ---------- pamięć telefonu (IndexedDB) ---------- */
+// Zdjęcia: "full" = duże, "thumb" = miniatura; zapisane jako ArrayBuffer.
+const DBN='planer-pole-dance',STORES=['docs','full','thumb','meta','video'];
+const START=[['basic','Basic'],['inter','Intermediate'],['adv','Advanced']].map(([id,name],order)=>['levels/'+id,{name,order,subs:[1,2,3].map(n=>({id:id+n,name:name+' '+n}))}]);
+let idb=null;
+const openDb=()=>new Promise((ok,no)=>{const q=indexedDB.open(DBN,2);q.onupgradeneeded=e=>{for(const s of STORES)if(!q.result.objectStoreNames.contains(s))q.result.createObjectStore(s);if(e.oldVersion)return;const d=q.transaction.objectStore('docs');for(const[k,v]of START)d.put(v,k)};
+ q.onsuccess=()=>{idb=q.result;idb.onclose=()=>{idb=null};idb.onversionchange=()=>{idb.close();idb=null};ok(idb)};q.onerror=()=>no(q.error);q.onblocked=()=>no(new Error('blocked'))});
+async function tx(stores,rw,f){const go=async()=>{const c=idb||await openDb();return new Promise((ok,no)=>{const t=c.transaction(stores,rw?'readwrite':'readonly');let r;t.oncomplete=()=>ok(r?.result);t.onabort=t.onerror=()=>no(t.error||new Error('abort'));r=f(...stores.map(s=>t.objectStore(s)))})};
+ try{return await go()}catch(e){if(e?.name==='QuotaExceededError')throw{code:'quota_exceeded'};try{idb?.close()}catch{}idb=null;return go()}}
+const subsc={};
+const local={
+ doc:k=>({set:d=>local.w(k,s=>s.put(d,k)),delete:()=>local.w(k,s=>s.delete(k)),
+  update:async p=>{const old=await tx(['docs'],false,s=>s.get(k));if(!old)throw new Error('brak');return local.w(k,s=>s.put({...old,...p},k))}}),
+ w:async(k,f)=>{await tx(['docs','meta'],true,(s,m)=>{m.put(Date.now(),'changed');return f(s)});M.changed=Date.now();await local.fire(k.split('/')[0])},
+ many:async a=>{await tx(['docs','meta'],true,(s,m)=>{for(const[k,v]of a)s.put(v,k);m.put(Date.now(),'changed')});M.changed=Date.now();for(const c of new Set(a.map(x=>x[0].split('/')[0])))await local.fire(c)},
+ fire:async c=>{const R=IDBKeyRange.bound(c+'/',c+'/\uffff');let ks;const vs=await tx(['docs'],false,s=>{const q=s.getAllKeys(R);q.onsuccess=()=>ks=q.result;return s.getAll(R)});subsc[c]?.({docs:vs.map((v,i)=>({id:ks[i].slice(c.length+1),data:()=>v})),metadata:{fromCache:false}})},
+ collection:c=>({onSnapshot:(f,no)=>{subsc[c]=f;local.fire(c).catch(no)}})};
+const localAssets={upload:async(b,t)=>{const id=uid(),[x,y]=await Promise.all([b.arrayBuffer(),t.arrayBuffer()]);await tx(['full','thumb'],true,(f,h)=>{f.put(x,id);h.put(y,id)});return{id}},
+ uploadVideo:async(f,t)=>{const id=uid(),y=await t.arrayBuffer(),b=new Blob([f],{type:f.type||'video/mp4'});await tx(['video','thumb'],true,(v,h)=>{v.put(b,id);h.put(y,id)});return{id}},
+ delete:async id=>{await tx(['full','thumb','video'],true,(f,h,v)=>{f.delete(id);h.delete(id);v.delete(id)});for(const k of['f','t']){const u=urls.get(k+id);if(u){URL.revokeObjectURL(u);urls.delete(k+id)}}}};
+const urls=new Map(),pic=(id,k)=>urls.has(k+id)?`src="${urls.get(k+id)}"`:`data-p="${esc(id)}" data-k="${k}"`;
+// Film dostaje adres dopiero po otwarciu podglądu i traci go po zamknięciu.
+const vidWatch=new MutationObserver(()=>{for(const el of document.querySelectorAll('video[data-vid]')){const id=el.dataset.vid;el.removeAttribute('data-vid');tx(['video'],false,s=>s.get(id)).then(b=>{if(b&&el.isConnected){el.src=URL.createObjectURL(b);vids.add(el)}else if(!b)el.replaceWith(Object.assign(document.createElement('p'),{className:'box',textContent:'This video wasn’t in the backup.'}))}).catch(()=>{})}
+ for(const el of vids)if(!el.isConnected){URL.revokeObjectURL(el.src);vids.delete(el)}}),vids=new Set();
+vidWatch.observe(document.body,{childList:true,subtree:true});
+const jpg=b=>new Blob([b],{type:'image/jpeg'});
+const picWatch=new MutationObserver(()=>{for(const el of document.querySelectorAll('img[data-p]')){const{p,k}=el.dataset;el.removeAttribute('data-p');(async()=>{try{if(!urls.has(k+p)){const b=await tx([k==='f'?'full':'thumb'],false,s=>s.get(p));if(!b)return;if(!urls.has(k+p))urls.set(k+p,URL.createObjectURL(jpg(b)))}el.src=urls.get(k+p)}catch{}})()}});
+picWatch.observe(document.body,{childList:true,subtree:true});
+
+/* ---------- kopia zapasowa: plik tekstowy, jeden obiekt JSON w wierszu ---------- */
+const M={changed:0,backup:0};
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(new Blob([b]))});
+const unb64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
+const CH=3*1024*1024;
+async function makeBackup(noVid){const at=Date.now();let ks;const vs=await tx(['docs'],false,s=>{const q=s.getAllKeys();q.onsuccess=()=>ks=q.result;return s.getAll()});
+ const parts=[JSON.stringify({app:DBN,v:1,date:new Date().toISOString()})+'\n'];let n=0;ks.forEach((k,i)=>{parts.push(JSON.stringify({k,d:vs[i]})+'\n');n++});
+ for(const id of new Set(vs.flatMap(v=>v.photos||[]))){const f=await tx(['full'],false,s=>s.get(id)),t=await tx(['thumb'],false,s=>s.get(id));if(!f||!t)continue;parts.push(new Blob([JSON.stringify({p:id,f:await b64(f),t:await b64(t)})+'\n']));n++}
+ if(!noVid)for(const id of new Set(vs.flatMap(v=>v.videos||[]))){const b=await tx(['video'],false,s=>s.get(id)),t=await tx(['thumb'],false,s=>s.get(id));if(!b)continue;const N=Math.max(1,Math.ceil(b.size/CH));
+  for(let i=0;i<N;i++){parts.push(new Blob([JSON.stringify({v:id,i,n:N,m:b.type,...(i||!t?{}:{t:await b64(t)}),c:await b64(b.slice(i*CH,(i+1)*CH))})+'\n']));n++}}
+ parts.push(JSON.stringify({end:n})+'\n');return{at,file:new File(parts,`planer-kopia-${today()}.json`,{type:'application/json'})}}
+async function*lines(file){const rd=file.stream().getReader(),dec=new TextDecoder();let buf=[];for(;;){const{done,value}=await rd.read();const s=done?dec.decode():dec.decode(value,{stream:true});const a=s.split('\n');for(let i=0;i<a.length-1;i++){buf.push(a[i]);yield buf.join('');buf=[]}buf.push(a[a.length-1]);if(done){if(buf.join(''))yield buf.join('');return}}}
+async function readBackup(file){const docs=[],ph=new Set(),vd=new Set();let head,end,n=0,cur=null;
+ for await(const l of lines(file)){if(!l.trim())continue;const o=JSON.parse(l);if(!head){head=o;if(o.app!==DBN||o.v!==1)throw 0;continue}
+  if('end'in o){end=o.end;continue}n++;
+  if(typeof o.k==='string'){const[c,id,x]=o.k.split('/');if(!COL.includes(c)||!/^\w+$/.test(id||'')||x!=null||!o.d||typeof o.d!=='object')throw 0;docs.push([o.k,o.d])}
+  else if(/^\w+$/.test(o.p||'')&&typeof o.f==='string'&&typeof o.t==='string')ph.add(o.p);
+  else if(/^\w+$/.test(o.v||'')&&typeof o.c==='string'){if(o.i!==(cur?.v===o.v?cur.i+1:0)||o.i>=o.n)throw 0;cur=o.i===o.n-1?null:{v:o.v,i:o.i};if(!cur)vd.add(o.v)}else throw 0}
+ if(end!==n||cur)throw 0;return{docs,photos:ph,videos:vd,date:head.date}}
+async function restore(file,b){let vp=[],vt;for await(const l of lines(file)){
+  if(l.startsWith('{"v"')){const o=JSON.parse(l);if(!o.i){vp=[];vt=o.t}vp.push(new Blob([unb64(o.c)]));if(o.i===o.n-1){const f=new Blob(vp,{type:/^video\//.test(o.m)?o.m:'video/mp4'}),t=vt&&unb64(vt);vp=[];await tx(['video','thumb'],true,(v,h)=>{v.put(f,o.v);if(t)h.put(t,o.v)})}continue}
+  if(!l.startsWith('{"p"'))continue;const o=JSON.parse(l),f=unb64(o.f),t=unb64(o.t);await tx(['full','thumb'],true,(x,y)=>{x.put(f,o.p);y.put(t,o.p)})}
+ await tx(['docs','meta'],true,(s,m)=>{s.clear();for(const[k,v]of b.docs)s.put(v,k);const t=Date.now();m.put(t,'changed');m.put(t,'backup');M.changed=M.backup=t});
+ const have=await tx(['full'],false,s=>s.getAllKeys());for(const id of have)if(!b.photos.has(id))await localAssets.delete(id);
+ const used=new Set(b.docs.flatMap(d=>d[1].videos||[]));for(const id of await tx(['video'],false,s=>s.getAllKeys()))if(!used.has(id))await localAssets.delete(id);
+ for(const c of COL)await local.fire(c)}
+const markBackup=async at=>{M.backup=at;await tx(['meta'],true,m=>m.put(at,'backup'))};
+const needBackup=()=>all('groups').length+all('library').length+all('trainings').length>0&&M.changed>M.backup&&Date.now()-(M.backup||0)>14*864e5;
+
+/* ---------- pomocnicze ---------- */
+const levels=()=>all('levels').sort((a,b)=>(a.order??0)-(b.order??0));
+const subs=()=>levels().flatMap(l=>(l.subs||[]).map(s=>({...s,level:l})));
+const subName=id=>id==='me'?'':subs().find(s=>s.id===id)?.name||'No level';
+const plan=(g,sub)=>all('trainings').filter(t=>t.groupId===g&&t.subId===sub).sort((a,b)=>a.order-b.order||(a.id<b.id?-1:1));
+const ME={id:'me',name:'My trainings',subId:'me'},grp=id=>id==='me'?ME:one('groups',id),gh=id=>id==='me'?'moje':'g-'+id;
+const nextOf=l=>l.find(t=>!t.done);
+const kinds=()=>[...Object.entries(TY),...all('kinds').sort(byName).map(k=>[k.id,k.name])],kindName=t=>TY[t]||one('kinds',t)?.name||TY.figure;
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],DSH=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const term=(g,sh)=>g.slots?.length?g.slots.map(x=>[(sh?DSH:DAYS)[x.d],x.h].filter(Boolean).join(' ')).join(', '):g.when||'';
+// dawny termin wpisany tekstem, np. "wtorek 18:00", zamieniamy na dzień i godzinę
+const oldTerm=w=>{const m=/^\s*(\S+?)\.?,?\s*(?:godz\.?\s*)?(?:(\d{1,2})[:.](\d{2}))?\s*$/i.exec(w||'');if(!m)return null;const n=m[1].toLocaleLowerCase('pl'),d=DAYS.findIndex((x,i)=>x===n||DSH[i].replace('.','')===n);return d<0||+m[2]>23||+m[3]>59?null:{d,h:m[2]?m[2].padStart(2,'0')+':'+m[3]:''}};
+const byName=(a,b)=>String(a.name).localeCompare(String(b.name),'pl');
+const no=t=>plan(t.groupId,t.subId).findIndex(x=>x.id===t.id)+1;
+const item=(it)=>one('library',it.ref)||{name:it.name,type:it.type,photos:[],videos:[],links:[],missing:true};
+const count=t=>{const i=t.items||[],e=i.filter(x=>item(x).type==='exercise').length,f=i.length-e;return i.length?[e&&plural(e,'exercise','exercises','exercises'),f&&plural(f,'figure','figures','figures')].filter(Boolean).join(', '):'Not planned yet'};
+const fits=(l,q)=>String(l.name).toLocaleLowerCase('pl').includes(q.trim().toLocaleLowerCase('pl'));
+const thumb=(l,c='th')=>l.photos?.[0]||l.videos?.[0]?`<img class="${c}" alt="" ${pic(l.photos?.[0]||l.videos[0],"t")}>`:`<span class="${c}">${ic(I[l.type]||I.figure,26)}</span>`;
+const levelOpts=v=>levels().map(l=>`<optgroup label="${esc(l.name)}">${(l.subs||[]).map(s=>`<option value="${esc(s.id)}" ${s.id===v?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`).join('');
+const art=()=>'<picture><source media="(prefers-reduced-motion:reduce)" srcset="hero-still.webp"><img class="art" src="hero.webp" alt=""></picture>';
+
+/* ---------- widoki ---------- */
+const S={home:'',lt:'',lv:'',q:'',tab:{},edit:false};
+const route=()=>{const h=location.hash.slice(1);return h==='biblioteka'?['lib']:h==='moje'?['g','me']:h.startsWith('g-')?['g',h.slice(2)]:h.startsWith('t-')?['t',h.slice(2)]:['home']};
+const go=h=>{location.hash=h};
+const top_=(o)=>`<header class="top ${o.p==null?'low':''} ${o.photo?'pho':o.back?'bk':''}"><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:`<nav><button class="ham" data-a="menu" aria-label="Menu${needBackup()?', backup needed':''}">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>',24)}${needBackup()?'<i></i>':''}</button></nav>`}<h1>${esc(o.h)}</h1>${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
+const note=()=>(newVer?`<section><div class="box" style="white-space:normal;display:flex;align-items:center;justify-content:space-between;gap:12px"><p><b>New version available</b></p><button class="pri" data-a="refresh">Refresh</button></div></section>`:'')+(mode==='off'?`<section><div class="empty"><h2>I can’t see your data</h2><p>Couldn’t read your phone’s storage. Close the app completely and open it again.</p></div></section>`:slow?`<section><p class="box">Loading is taking longer than usual. If this doesn’t go away, close the app and open it again.</p></section>`:'');
+const bar=(l)=>{const n=nextOf(l);return l.length?`<div class="bar" aria-hidden="true">${l.map(t=>`<i class="${t.done?'d':t===n?'n':''}"></i>`).join('')}</div>`:''};
+function vHome(){const L=levels(),G=all('groups'),sb=subs(),f=L.some(l=>l.id===S.home)?S.home:'';
+ const card=g=>{const t=term(g,true);return `<button class="grp" data-a="go" data-v="g-${esc(g.id)}">${g.photos?.[0]?`<img class="gt" alt="" ${pic(g.photos[0],'f')}>`:'<img class="dn" alt="" src="hero-still.webp">'}<h3>${esc(g.name)}</h3><span>${esc(subName(g.subId))}</span>${t?`<span>${esc(t)}</span>`:''}${g.place?`<span>${esc(g.place)}</span>`:''}</button>`};
+ const sec=L.filter(l=>!f||l.id===f).map(l=>{const g=G.filter(g=>(l.subs||[]).some(s=>s.id===g.subId)).sort((a,b)=>l.subs.findIndex(s=>s.id===a.subId)-l.subs.findIndex(s=>s.id===b.subId)||byName(a,b));return g.length?`<section><div class="sh"><h2>${esc(l.name)}</h2></div><div class="grps">${g.map(card).join('')}</div></section>`:f?`<section><p class="box">You don’t have a group yet at level ${esc(l.name)}.</p></section>`:''}).join('');
+ const lost=f?[]:G.filter(g=>!sb.some(s=>s.id===g.subId));
+ const ready=COL.every(c=>got.has(c));
+ return top_({h:'My groups',p:.5,s:`<p>${ready?(G.length?plural(G.length,'group','groups','groups'):'Start with your first group'):mode==='off'?'Can’t reach your data':'Loading your trainings…'}</p>`})+`<main class="w">${note()}${ready?`
+ <section><div class="sh" style="margin:0"><button class="pri" data-a="newGroup">Add group</button><button class="lk" data-a="levels">Edit levels</button></div></section>
+ ${G.length&&L.length>1?`<div class="chips" style="margin-top:16px"><button data-a="set" data-k="home" data-v="" aria-pressed="${!f}">All</button>${L.map(l=>`<button data-a="set" data-k="home" data-v="${esc(l.id)}" aria-pressed="${f===l.id}">${esc(l.name)}</button>`).join('')}</div>`:''}
+ ${G.length?sec+(lost.length?`<section><div class="sh"><h2>No level</h2></div><div class="grps">${lost.map(card).join('')}</div></section>`:''):`<section><div class="empty"><h2>You don’t have any groups yet</h2><p>Add a group and choose its level. Then open it and plan Training 1, 2, 3 and so on.</p></div></section>`}`:''}</main>`}
+const nf=(w)=>top_({h:COL.every(c=>got.has(c))?w:'Loading…',back:['grupy','My groups']})+`<main class="w">${note()}</main>`;
+function vGroup(id){const g=grp(id),me=id==='me';if(!g)return nf('This group doesn’t exist');
+ const have=new Set(all('trainings').filter(t=>t.groupId===id).map(t=>t.subId));have.add(g.subId);
+ const tabs=[...subs().filter(s=>have.has(s.id)).map(s=>s.id)];for(const x of have)if(!tabs.includes(x))tabs.push(x);
+ const tab=tabs.includes(S.tab[id])?S.tab[id]:g.subId,cur=tab===g.subId,p=plan(id,tab),n=cur?nextOf(p):null,d=p.filter(t=>t.done).length;
+ return top_({h:g.name,photo:g.photos?.[0],back:me?null:['grupy','My groups'],p:p.length?d/p.length:0,s:`<p>${me?'Your own plan, separate from groups':esc([subName(g.subId),term(g)].filter(Boolean).join(', '))}</p>${g.place?`<p>${esc(g.place)}</p>`:''}<p>${p.length?`Done: ${d} of ${p.length}`:'The plan is still empty'}</p>${bar(p)}<div class="acts">${me?'':`<button data-a="editGroup" data-v="${esc(id)}">Edit group</button>`}${p.length?`<button data-a="copyPlan" data-v="${esc(id)}" data-k="${esc(tab)}">Copy all trainings</button>`:''}</div>`})+`<main class="w">${note()}
+ ${g.note?`<section><div class="box">${esc(g.note)}</div></section>`:''}
+ ${tabs.length>1?`<div class="chips" style="margin-top:18px">${tabs.map(s=>`<button data-a="tab" data-g="${esc(id)}" data-v="${esc(s)}" aria-pressed="${s===tab}">${esc(subName(s))}${s===g.subId?' (current)':''}</button>`).join('')}</div>`:''}
+ <section><div class="sh"><h2>${cur?'Trainings':'History: '+esc(subName(tab))}</h2></div>
+ <div class="tiles">${p.map((t,i)=>`<button class="tile ${t.done?'d':t===n?'n':''}" data-a="go" data-v="t-${esc(t.id)}">${t===n?'<span class="sm" style="font-weight:700">Next</span>':''}<h3>Training ${i+1}</h3>${t.topic?`<span>${esc(t.topic)}</span>`:''}<span class="st">${t.done?ic(I.ok,18)+`<span>Done${t.doneAt?' '+esc(day(t.doneAt)):''}</span>`:`<span>${t.date?esc(day(t.date))+', ':''}${esc(t.date?count(t).toLocaleLowerCase('pl'):count(t))}</span>`}</span></button>`).join('')}
+ ${cur?`<button class="tile add" data-a="addTraining" data-v="${esc(id)}">Add training ${p.length+1}</button>`:''}</div>
+ ${cur&&p.length&&!n?`<div class="empty" style="margin-top:16px"><h3>Whole plan done</h3>${me?'<p>Add another training when you’re ready.</p>':`<p>Add another training or move the group to the next level. This plan will stay in the history.</p><button class="pri" data-a="editGroup" data-v="${esc(id)}">Change level</button>`}</div>`:''}</section></main>`}
+function vTrain(id){const t=one('trainings',id);if(!t)return nf('This training doesn’t exist');
+ const g=grp(t.groupId),its=t.items||[],ex=its.filter(i=>item(i).type==='exercise'),fg=its.filter(i=>item(i).type!=='exercise');
+ const row=(l)=>(it,i)=>{const b=item(it),k=`data-t="${esc(id)}" data-v="${esc(it.uid)}"`;return `<div class="it">${S.edit?'':`<button class="tick" data-a="tick" ${k} aria-pressed="${!!it.done}" aria-label="Done: ${esc(b.name)}"><i>${ic(I.ok,18)}</i></button>`}<button class="op" data-a="item" ${k}>${thumb(b)}<span>${esc(b.name)}<small>${esc([b.type==='exercise'||b.type==='figure'?'':kindName(b.type),it.note,b.links?.length||b.videos?.length?'video':''].filter(Boolean).join(', '))}</small></span></button>${S.edit?`<button class="mv" data-a="move" data-d="-1" ${k} ${i?'':'disabled'} aria-label="Move up: ${esc(b.name)}">${ic(I.up)}</button><button class="mv" data-a="move" data-d="1" ${k} ${i<l.length-1?'':'disabled'} aria-label="Move down: ${esc(b.name)}">${ic(I.dn)}</button><button class="mv" data-a="rmItem" ${k} aria-label="Remove: ${esc(b.name)}">${ic(I.x)}</button>`:''}</div>`};
+ const sec=(h,l,kind,e)=>`<section><div class="sh"><h2>${h}</h2><button class="lk" data-a="pick" data-t="${esc(id)}" data-v="${kind}">Add</button></div>${l.length?l.map(row(l)).join(''):`<p class="mut">${e}</p>`}</section>`;
+ return top_({h:'Training '+no(t),back:[gh(t.groupId),g?.name||'Group'],s:`${t.topic?`<p style="font-size:19px">${esc(t.topic)}</p>`:''}<p>${esc([subName(t.subId),t.done?'done'+(t.doneAt?' '+day(t.doneAt):''):t.date?day(t.date):''].filter(Boolean).join(', '))}</p><div class="acts"><button data-a="editTraining" data-v="${esc(id)}">Edit training</button>${its.length?`<button data-a="toggleEdit">${S.edit?'Done':'Reorder'}</button>`:''}<button data-a="copy" data-v="${esc(id)}">Copy</button></div>`})+`<main class="w">${note()}
+ ${t.warmup?`<section><div class="sh"><h2>Warm-up</h2></div><div class="box">${esc(t.warmup)}</div></section>`:''}
+ ${sec('Conditioning exercises',ex,'exercise','What you do after the warm-up, before the main class.')}
+ ${sec('Figures and combos',fg,'figure','Add figures and combos for the main part of the class.')}
+ ${t.note?`<section><div class="sh"><h2>Notes</h2></div><div class="box">${esc(t.note)}</div></section>`:''}
+ <section><button class="${t.done?'sec':'pri'} wide" data-a="done" data-v="${esc(id)}">${t.done?'Mark as not done':'Mark training as done'}</button>${t.done?`<button class="sec wide" style="margin-top:10px" data-a="editTraining" data-k="doneAt" data-v="${esc(id)}">Change completion date</button>`:''}</section></main>`}
+const chips=(k,v,o)=>`<div class="chips">${o.map(([a,b])=>`<button data-a="set" data-k="${k}" data-v="${a}" aria-pressed="${v===a}">${b}</button>`).join('')}</div>`;
+function libList(){if(S.lt&&!kinds().some(k=>k[0]===S.lt))S.lt='';const A=all('library'),lv=levels().some(l=>l.id===S.lv)?S.lv:'',r=A.filter(l=>(!S.lt||l.type===S.lt)&&(!lv||l.levelId===lv)&&fits(l,S.q)).sort(byName);
+ return chips('lt',S.lt,[['','All'],...kinds().map(([k,n])=>[esc(k),esc(n)])])+chips('lv',lv,[['','Any level'],...levels().map(l=>[esc(l.id),esc(l.name)])])+(r.length?`<div class="lib">${r.map(l=>`<button data-a="lib" data-v="${esc(l.id)}">${thumb(l,'th ph')}${esc(l.name)}<small>${esc([kindName(l.type),l.links?.length||l.videos?.length?'video':''].filter(Boolean).join(', '))}</small></button>`).join('')}</div>`:`<div class="empty" style="margin-top:18px"><h2>${A.length?'No matches':'The library is empty'}</h2><p>${A.length?'Change the filter or try another name.':'Add a figure, combo or exercise once, then pick it for any training.'}</p></div>`)}
+function vLib(){return top_({h:'Library',s:'<p>Figures, combos and exercises for all trainings</p>'})+`<main class="w">${note()}<section><button class="pri wide" data-a="newLib">Add to library</button><input id="q" type="search" aria-label="Search the library" placeholder="Search by name" value="${esc(S.q)}" style="margin:14px 0 8px"><div id="list">${libList()}</div></section></main>`}
+let last='',lastR='';
+function render(){const[r,id]=route(),key=r+(id||'');
+ $('#tabs').innerHTML=[['grupy','My groups','groups',r==='home'||r==='g'&&id!=='me'||r==='t'&&one('trainings',id)?.groupId!=='me'],['moje','My trainings','exercise',r==='g'&&id==='me'||r==='t'&&one('trainings',id)?.groupId==='me'],['biblioteka','Library','lib',r==='lib']].map(([h,n,i,c])=>`<button data-a="go" data-v="${h}" ${c?'aria-current="page"':''}>${ic(I[i],24)}${n}</button>`).join('');
+ if(r==='lib'&&lastR===key&&document.activeElement?.id==='q'){$('#list').innerHTML=libList();last='';return}
+ const h=r==='lib'?vLib():r==='g'?vGroup(id):r==='t'?vTrain(id):vHome();
+ if(h===last)return;const a=document.activeElement,f=a&&$('#app').contains(a)?['a','v','d','k'].filter(x=>a.dataset[x]!=null).map(x=>`[data-${x}="${CSS.escape(a.dataset[x])}"]`).join(''):'';
+ const sc=$('#app').querySelectorAll('.chips'),pos=[...sc].map(x=>x.scrollLeft);
+ $('#app').innerHTML=h;last=h;
+ if(lastR===key){$('#app').querySelectorAll('.chips').forEach((x,i)=>x.scrollLeft=pos[i]||0);if(f)$('#app').querySelector(f)?.focus({preventScroll:true})}else scrollTo(0,0);
+ lastR=key}
+
+/* ---------- okna ---------- */
+const stack=[];
+const fld=(n,l,h)=>`<div class="f"><label for="f-${n}">${l}</label>${h}</div>`;
+const inp=(n,d,x='')=>`<input id="f-${n}" data-f="${n}" value="${esc(d[n])}" autocomplete="off" ${x}>`;
+const area=(n,d,x='')=>`<textarea id="f-${n}" data-f="${n}" ${x}>${esc(d[n])}</textarea>`;
+const texts=l=>[['Description',l.note],['Prep drill',l.drill]].filter(x=>x[1]).map(([h,t])=>`<div class="box" style="margin-bottom:12px"><h3>${h}</h3>${esc(t)}</div>`).join('');
+const media=l=>(l.photos||[]).map(p=>`<img class="big" alt="${esc(l.name)}" ${pic(p,"f")}>`).join('')+(l.videos||[]).map(v=>`<video class="big" controls playsinline preload="metadata" data-vid="${esc(v)}" aria-label="Video: ${esc(l.name)}"></video>`).join('')+(l.links||[]).filter(u=>/^https:\/\//.test(u)).map(u=>`<a class="b pri wide" style="margin-bottom:10px" target="_blank" rel="noopener noreferrer" href="${esc(u)}">Watch video: ${esc(host(u))}</a>`).join('');
+const VMAX=150;
+const photoField=(lab,d,busy,max)=>`<div class="f"><span class="lab">${lab}</span>${assets||d.photos.length?`<div class="phs">${d.photos.map((p,i)=>`<div><img alt="Photo ${i+1}" ${pic(p,"f")}><button data-a="rmPhoto" data-v="${i}" aria-label="Remove photo ${i+1}">${ic(I.x,20)}</button></div>`).join('')}${assets&&d.photos.length<max?`<label for="f-file">${busy?'Adding…':'Add photo'}<input id="f-file" type="file" accept="image/jpeg,image/png,image/webp" ${max>1?"multiple":""} ${busy?'disabled':''}></label>`:''}</div>`:'<p class="mut">Adding photos isn’t available right now.</p>'}</div>`;
+const pickList=s=>{const A=all('library').filter(l=>(s.kind2==='exercise')===(l.type==='exercise')&&fits(l,s.d.q)).sort(byName);
+ return (A.length?A.map(l=>`<div class="it"><button class="op tick" style="width:auto;height:auto;margin:0;display:flex" role="checkbox" data-a="sel" data-v="${esc(l.id)}" aria-checked="${s.d.sel.includes(l.id)}">${thumb(l)}<span>${esc(l.name)}<small>${esc(kindName(l.type))}</small></span><i style="flex:none">${ic(I.ok,18)}</i></button></div>`).join(''):`<p class="mut">${s.d.q?'There’s no such item in the library.':'There’s nothing here in the library yet.'}</p>`)};
+const dropAdded=({d})=>{for(const p of d.added)assets?.delete(p).catch(()=>{})},dropUnused=(old,d)=>{for(const p of new Set([...old,...d.added]))if(!d.photos.includes(p)&&!d.videos?.includes(p))assets?.delete(p).catch(()=>{})};
+const LANGS=[['pl','Polski'],['en','English'],['uk','Українська']],COLORS=[['malina','Berry','#b80f4a'],['fiolet','Violet','#6a2bb8'],['granat','Navy','#1f4fb0'],['szmaragd','Green','#0b7060'],['grafit','Graphite','#33303a']];
+const saveUI=()=>{try{localStorage.setItem('planer-ui',JSON.stringify(UI));return true}catch{return false}};
+const SH={
+ group:{t:s=>s.ctx.id?'Edit group':'New group',ok:'Save',h:({d,ctx,busy})=>fld('name','Group name',inp('name',d,'placeholder="e.g. Tuesday Basic"'))+fld('subId','Level',`<select id="f-subId" data-f="subId">${levelOpts(d.subId)}</select>${ctx.id?'<p class="sm mut" style="margin-top:6px">After changing the level you’ll start a new plan from Training 1. Past trainings will stay in the group’s history.</p>':''}`)+`<div class="f"><span class="lab">Class day and time</span>${d.slots.map((x,i)=>`<div class="slot"><select id="f-day${i}" data-f="slot" data-i="${i}" data-j="d" aria-label="Day ${i+1}"><option value="">Day</option>${DAYS.map((n,j)=>`<option value="${j}" ${x.d===j?'selected':''}>${n}</option>`).join('')}</select><input id="f-hour${i}" type="time" data-f="slot" data-i="${i}" data-j="h" aria-label="Time ${i+1}" value="${esc(x.h)}"><button data-a="rmSlot" data-i="${i}" aria-label="Remove time slot ${i+1}">${ic(I.x)}</button></div>`).join('')}<button class="lk" data-a="addSlot">Add another time</button></div>`+(d.when?fld('when','Time entered earlier',inp('when',d)):'')+fld('place','Class location',inp('place',d,'placeholder="Optional, e.g. studio, room 2"'))+photoField('Group photo',d,busy,1)+fld('note','Note',area('note',d,'placeholder="Optional"'))+(ctx.id?'<button class="lk" data-a="askDelGroup">Delete group</button>':''),
+  cancel:dropAdded,
+  async save({d,ctx,busy}){if(busy)return 'Wait until the photo is added.';const o={name:d.name.trim(),subId:d.subId,when:d.when.trim(),slots:d.slots.filter(x=>x.d!=='').sort((a,b)=>a.d-b.d||(a.h<b.h?-1:1)),place:d.place.trim(),note:d.note.trim(),photos:d.photos},old=ctx.id?(one('groups',ctx.id)?.photos||[]):[];if(!o.name)return 'Enter a group name.';if(d.slots.some(x=>x.h&&x.d===''))return 'Choose a day for the time you entered.';if(!o.subId)return 'First add a level in “Edit levels”.';
+   if(ctx.id){delete S.tab[ctx.id];const ok=await patch('groups',ctx.id,o);if(ok)dropUnused(old,d);return ok}const id=uid();if(await create('groups',id,o)){dropUnused(old,d);go('g-'+id);return true}return false}},
+ training:{t:()=>'Edit training',ok:'Save',h:({d,ctx})=>{const t=one('trainings',ctx.id),n=t?plan(t.groupId,t.subId).length:1;return fld('topic','Topic',inp('topic',d,'placeholder="Optional, e.g. Spins and mounts"'))+fld('date','Planned date',inp('date',d,'type="date"'))+(t?.done?fld('doneAt','Completion date',inp('doneAt',d,`type="date" max="${today()}"`)):'')+fld('pos','Place in the plan',`<select id="f-pos" data-f="pos">${Array.from({length:n},(_,i)=>`<option ${+d.pos===i+1?'selected':''} value="${i+1}">Training ${i+1}</option>`).join('')}</select>`)+fld('warmup','Warm-up',area('warmup',d,'placeholder="Optional"'))+fld('note','Notes',area('note',d,'placeholder="Optional, e.g. what to repeat next time"'))+'<button class="lk" data-a="askDelTraining">Delete training</button>'},
+  async save({d,ctx}){const t=one('trainings',ctx.id);if(!t)return 'This training no longer exists.';if(t.done&&!d.doneAt)return 'Choose the completion date.';if(t.done&&d.doneAt>today())return 'The completion date can’t be in the future.';const l=plan(t.groupId,t.subId).filter(x=>x.id!==t.id);l.splice(+d.pos-1,0,t);
+   const w=[];l.forEach((x,i)=>{const o=x.id===t.id?{topic:d.topic.trim(),date:d.date,warmup:d.warmup.trim(),note:d.note.trim(),order:i,...(t.done?{doneAt:d.doneAt}:{})}:{order:i};if(x.id===t.id||x.order!==i)w.push(patch('trainings',x.id,o))});return(await Promise.all(w)).every(Boolean)}},
+ lib:{t:s=>s.ctx.id?'Edit item':'New item',ok:'Save',h:({d,ctx,busy})=>`<div class="f"><span class="lab">Type</span><div class="seg">${kinds().map(([k,n])=>`<button data-a="type" data-v="${esc(k)}" aria-pressed="${d.type===k}">${esc(n)}</button>`).join('')}<button class="new" data-a="newKind">+ New type</button></div>${TY[d.type]||!one('kinds',d.type)?'':`<button class="lk" data-a="editKind" data-v="${esc(d.type)}">Rename or delete “${esc(kindName(d.type))}”</button>`}</div>`+fld('name','Name',inp('name',d))+
+  photoField('Screenshots and photos',d,busy==='v'?false:busy,99)+`<div class="f"><span class="lab">Videos from your phone</span><div class="phs">${d.videos.map((p,i)=>`<div><img alt="Video ${i+1}" ${pic(p,'t')}><span class="pl">${ic('<path d="M8 5l11 7-11 7z" fill="currentColor"/>',26)}</span><button data-a="rmVideo" data-v="${i}" aria-label="Remove video ${i+1}">${ic(I.x,20)}</button></div>`).join('')}<label for="f-vid">${busy==='v'?'Adding…':'Add video'}<input id="f-vid" type="file" accept="video/*" ${busy?'disabled':''}></label></div><p class="sm mut" style="margin-top:6px">Up to ${VMAX} MB. Videos take up space on your phone, so add longer ones as a link.</p></div>`+`
+  <div class="f"><span class="lab">Video links</span>${d.links.map((u,i)=>`<input id="f-link${i}" data-f="links" data-i="${i}" type="url" inputmode="url" autocapitalize="off" autocomplete="off" aria-label="Link ${i+1}" placeholder="Paste a link, e.g. from Instagram" value="${esc(u)}" style="margin-bottom:8px">`).join('')}<button class="lk" data-a="addLink">Add another link</button></div>`+
+  fld('levelId','Level',`<select id="f-levelId" data-f="levelId"><option value="">No level</option>${levels().map(l=>`<option value="${esc(l.id)}" ${l.id===d.levelId?'selected':''}>${esc(l.name)}</option>`).join('')}</select>`)+fld('note','Description',area('note',d,'placeholder="Optional, e.g. grip, entry, what to watch out for"')+'</div><div class="f"><label for="f-drill">Prep drill</label>'+area('drill',d,'placeholder="Optional, e.g. what to practise before the figure"'))+(ctx.id?'<button class="lk" data-a="askDelLib">Delete from library</button>':''),
+  async save(s){const{d,ctx}=s;if(s.busy)return 'Wait until the file is added.';const name=d.name.trim();if(!name)return 'Enter a name.';const links=[];for(const u of d.links)if(u.trim()){const n=normUrl(u);if(!n)return 'This link looks incomplete: '+u.trim();links.push(n)}
+   const o={name,type:d.type,photos:d.photos,videos:d.videos,links,levelId:d.levelId,note:d.note.trim(),drill:d.drill.trim()},id=ctx.id||uid();const was=one('library',id),old=[...(was?.photos||[]),...(was?.videos||[])];
+   const ok=await(ctx.id?patch('library',id,o):create('library',id,o));if(ok){dropUnused(old,d);
+    const par=stack[stack.length-2];if(!ctx.id&&par?.kind==='pick'&&(par.kind2==='exercise')===(d.type==='exercise')){par.d.sel.push(id);par.d.q='';draw(par)}}return ok},
+  cancel:dropAdded},
+ kind:{t:s=>s.ctx.id?'Edit type':'New type',ok:'Save',h:({d,ctx})=>fld('name','Type name',inp('name',d,'placeholder="e.g. Transition"'))+(ctx.id?'<button class="lk" data-a="rmKind">Delete type</button>':''),
+  async save({d,ctx}){const name=d.name.trim();if(!name)return 'Enter a type name.';if(kinds().some(([k,n])=>k!==ctx.id&&n.toLocaleLowerCase('pl')===name.toLocaleLowerCase('pl')))return 'This type is already on the list.';
+   const id=ctx.id||uid(),ok=await(ctx.id?patch('kinds',id,{name}):create('kinds',id,{name})),par=stack[stack.length-2];if(ok&&par?.kind==='lib'){par.d.type=id;draw(par)}return ok}},
+ view:{t:s=>one('library',s.ctx.id)?.name||'',h:({ctx})=>{const l=one('library',ctx.id);if(!l)return '';const used=all('trainings').filter(t=>(t.items||[]).some(i=>i.ref===l.id)).length;return media(l)+texts(l)+`<p class="mut" style="margin-top:14px">${esc([kindName(l.type),levels().find(x=>x.id===l.levelId)?.name].filter(Boolean).join(', '))}. ${used?'In plans: '+plural(used,'training','trainings','trainings'):'Not in any training yet'}.</p><div class="stackb"><button class="sec" data-a="editLib" data-v="${esc(l.id)}">Edit</button></div>`}},
+ item:{t:s=>{const i=one('trainings',s.ctx.t)?.items?.find(x=>x.uid===s.ctx.u);return i?item(i).name:''},ok:'Save',h:({d,ctx})=>{const i=one('trainings',ctx.t)?.items?.find(x=>x.uid===ctx.u);if(!i)return '';const l=item(i);return media(l)+texts(l)+(l.missing?'<p class="mut" style="margin-bottom:20px">This item is no longer in the library. Only its name is left.</p>':'')+fld('note','Note for this training only',inp('note',d,'placeholder="Optional, e.g. 3 sets of 8 per side"'))+`<div class="stackb">${l.missing?'':`<button class="sec" data-a="editLib" data-v="${esc(i.ref)}">Edit in library</button>`}<button class="lk" data-a="rmItem" data-t="${esc(ctx.t)}" data-v="${esc(i.uid)}">Remove from this training</button></div>`},
+  save({d,ctx}){const t=one('trainings',ctx.t);if(!t)return 'This training no longer exists.';return patch('trainings',ctx.t,{items:t.items.map(i=>i.uid===ctx.u?{...i,note:d.note.trim()}:i)})}},
+ pick:{t:s=>s.kind2==='exercise'?'Exercises':'Figures and combos',ok:s=>s.d.sel.length?`Add (${s.d.sel.length})`:'Add',h:s=>`<input id="f-q" data-f="q" type="search" aria-label="Search" placeholder="Search by name" value="${esc(s.d.q)}"><button class="sec wide" style="margin:12px 0" data-a="newFromPick">Create a new item</button><div id="plist">${pickList(s)}</div>`,
+  save(s){const t=one('trainings',s.ctx.t);if(!t)return 'This training no longer exists.';if(!s.d.sel.length)return 'Select at least one item.';return patch('trainings',t.id,{items:[...(t.items||[]),...s.d.sel.map(r=>one('library',r)).filter(Boolean).map(l=>({uid:uid(),ref:l.id,name:l.name,type:l.type,note:'',done:false}))]})}},
+ copy:{t:()=>'Copy training',ok:'Copy',h:({d})=>fld('g','Where to?',`<select id="f-g" data-f="g">${gOpts(d.g)}</select>`)+'<p class="mut">The copy goes to the end of the chosen plan, marked as not done. Later changes in one plan won’t affect the other.</p>',
+  async save({d,ctx}){const t=one('trainings',ctx.id),g=grp(d.g);if(!t||!g)return 'Choose where to copy the training.';const p=plan(g.id,g.subId),ok=await create('trainings',uid(),copyOf(t,g,(p.at(-1)?.order??-1)+1));if(ok)toast(`Copied to: ${g.name}.`);return ok}},
+ copyPlan:{t:()=>'Copy all trainings',ok:'Copy',h:({d,ctx})=>{const n=plan(ctx.g,ctx.sub).length;return fld('g','Where to?',`<select id="f-g" data-f="g">${gOpts(d.g,ctx.g)}<option value="new" ${d.g==='new'?'selected':''}>+ New group</option></select>`)+(d.g==='new'?fld('name','New group name',inp('name',d,'placeholder="e.g. Thursday Basic"'))+fld('subId','Level',`<select id="f-subId" data-f="subId">${levelOpts(d.subId)}</select>`):'')+`<p class="mut">${n===1?'This will copy':'This will copy'} ${plural(n,'training','trainings','trainings')}, marked as not done and without dates. ${d.g==='new'?'':'If the chosen plan already has trainings, the copies go at the end. '}The original won’t change.</p>`},
+  async save({d,ctx}){const src=plan(ctx.g,ctx.sub);let g=d.g==='new'?null:grp(d.g);const out=[];
+   if(d.g==='new'){const o={name:d.name.trim(),subId:d.subId,when:'',note:''};if(!o.name)return 'Enter a group name.';if(!o.subId)return 'Choose a level.';g={id:uid(),...o};out.push(['groups/'+g.id,o])}
+   if(!g)return 'Choose where to copy the trainings.';const at=(plan(g.id,g.subId).at(-1)?.order??-1)+1;src.forEach((t,i)=>out.push(['trainings/'+uid(),copyOf(t,g,at+i)]));
+   try{await db.many(out)}catch(e){toast(errMsg(e));return false}go(gh(g.id));toast(`Copied ${plural(src.length,'training','trainings','trainings')}.`);return true}},
+ levels:{t:()=>'Levels',ok:'Save',h:({d})=>d.l.map((l,i)=>`<div class="lv"><div><input id="l${i}" data-f="lv" data-i="${i}" aria-label="Level name" placeholder="Level name" value="${esc(l.name)}" style="font-weight:700"><button class="x" data-a="rmLv" data-i="${i}" aria-label="Delete level ${esc(l.name)}">${ic(I.x)}</button></div>${l.subs.map((s,j)=>`<div class="sub"><input id="l${i}s${j}" data-f="sub" data-i="${i}" data-j="${j}" aria-label="Sublevel name" placeholder="Sublevel name" value="${esc(s.name)}"><button class="x" data-a="rmSub" data-i="${i}" data-j="${j}" aria-label="Delete ${esc(s.name)}">${ic(I.x)}</button></div>`).join('')}<button class="lk" style="margin-left:22px" data-a="addSub" data-i="${i}">Add sublevel</button></div>`).join('')+'<button class="sec wide" data-a="addLv">Add level</button>',
+  async save({d}){for(const l of d.l){if(!l.name.trim()||l.subs.some(s=>!s.name.trim()))return 'Fill in the empty names or delete them.';if(!l.subs.length)return `Add at least one sublevel in ${l.name}.`}
+   const w=[],cur=levels();d.l.forEach((l,i)=>{const o={name:l.name.trim(),order:i,subs:l.subs.map(s=>({id:s.id,name:s.name.trim()}))},c=cur.find(x=>x.id===l.id);if(!c)w.push(create('levels',l.id,o));else if(JSON.stringify([c.name,c.order,c.subs.map(s=>[s.id,s.name])])!==JSON.stringify([o.name,o.order,o.subs.map(s=>[s.id,s.name])]))w.push(patch('levels',l.id,o))});
+   for(const c of cur)if(!d.l.some(l=>l.id===c.id))w.push(del('levels',c.id));return(await Promise.all(w)).every(Boolean)}},
+ backup:{t:()=>'Backup',h:({d})=>`<h3>Create backup</h3><p style="margin:8px 0 14px">All groups, trainings (including your own), library, photos and videos in one file. Save it in Files, ideally on iCloud Drive.</p><button class="pri wide" data-a="saveBackup" ${d.file?'':'disabled'}>${d.file?`Save file (${(d.file.size/1048576).toLocaleString('en-GB',{maximumFractionDigits:1,minimumFractionDigits:1})} MB)`:d.bad?'Couldn’t prepare the backup':'Preparing file…'}</button><p class="mut" style="margin-top:10px">${d.vids?`<label for="f-novid" style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:500"><input id="f-novid" type="checkbox" ${d.noVid?'':'checked'} style="appearance:auto;-webkit-appearance:auto;width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--field)">Include videos from your phone</label>`:''}${M.backup?'Last backup: '+new Date(M.backup).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'No backup yet.'}</p>
+  <h3 style="margin-top:34px">Restore backup</h3><p style="margin:8px 0 14px">On a new phone or after deleting the app. The backup will replace everything currently in the app.</p><label class="sec wide" for="f-restore" style="position:relative;cursor:pointer">${d.reading?'Loading…':'Choose backup file'}<input id="f-restore" type="file" accept=".json,application/json" ${d.reading?'disabled':''}></label>`},
+ menu:{h:()=>`<div class="mt"><h2>Menu</h2><button data-a="close" aria-label="Close menu" style="width:44px">${ic(I.x)}</button></div>${needBackup()?`<div class="box"><p>${M.backup?'Your last backup is over two weeks old.':'You don’t have a backup yet. Your data is only on this phone.'}</p><button class="lk" data-a="menuGo" data-v="backup">Create backup</button></div>`:''}<button data-a="menuGo" data-v="backup">Backup</button><button data-a="menuGo" data-v="levels">Edit levels</button>
+ <div class="opt"><span class="lab">Language</span><div class="seg">${LANGS.map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('')}</div></div>
+ <div class="opt"><span class="lab">App colour</span><div class="sw">${COLORS.map(([k,n,c])=>`<button data-a="ui" data-k="color" data-v="${k}" aria-pressed="${(UI.color||'malina')===k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
+ <div class="opt"><span class="lab">Background</span><div class="seg">${[['','Same as phone'],['light','Light'],['dark','Dark']].map(([k,n])=>`<button data-a="ui" data-k="mode" data-v="${k}" aria-pressed="${(UI.mode||'')===k}">${n}</button>`).join('')}</div></div><p class="mut" style="font-size:13px;margin-top:12px;opacity:.8">Version ${VER}</p>`},
+ ask:{h:({ctx})=>`<h2 style="margin-bottom:10px">${esc(ctx.h)}</h2><p>${esc(ctx.p)}</p><div class="stackb"><button class="pri" data-a="yes">${esc(ctx.b)}</button><button class="sec" data-a="close">Cancel</button></div>`}
+};
+function draw(s){const k=SH[s.kind],sc=s.el.querySelector('.sb')?.scrollTop||0,ms=s.el.scrollTop;
+ s.el.innerHTML=s.kind==='ask'||s.kind==='menu'?k.h(s):`<header><button data-a="close">${k.ok?'Cancel':'Close'}</button><h2>${esc(k.t(s))}</h2>${k.ok?`<button class="lk" data-a="save">${typeof k.ok==='function'?k.ok(s):k.ok}</button>`:'<span></span>'}</header><div class="sb"><p class="err" role="alert" hidden></p>${k.h(s)}</div>`;
+ const b=s.el.querySelector('.sb');if(b)b.scrollTop=sc;else s.el.scrollTop=ms}
+function open(kind,ctx={},d={},kind2){const el=document.createElement('dialog');if(kind==='ask'||kind==='menu')el.className=kind;if(kind==='menu')el.onclick=e=>{if(e.target===el)A.close()};const s={kind,ctx,d,kind2,el};stack.push(s);draw(s);document.body.append(el);
+ el.addEventListener('cancel',e=>{e.preventDefault();if(topS()===s)A.close()});el.showModal();el.tabIndex=-1;el.focus();document.documentElement.style.overflow='hidden'}
+const topS=()=>stack[stack.length-1];
+function pop(){const s=stack.pop();s.el.close();s.el.remove();if(stack.length){const t=topS();if(t.kind==='view'||t.kind==='item')draw(t)}else document.documentElement.style.overflow=''}
+const fail=(s,m)=>{const e=s.el.querySelector('.err');if(!e)return;e.textContent=m;e.hidden=false;s.el.querySelector('.sb').scrollTop=0};
+
+/* ---------- akcje ---------- */
+const targets=()=>[ME,...all('groups').sort(byName)];
+const gOpts=(v,skip)=>targets().filter(g=>g.id!==skip).map(g=>`<option value="${esc(g.id)}" ${g.id===v?'selected':''}>${esc([g.name,subName(g.subId)].filter(Boolean).join(', '))}</option>`).join('');
+const copyOf=(t,g,order)=>({groupId:g.id,subId:g.subId,order,topic:t.topic||'',date:'',warmup:t.warmup||'',note:t.note||'',done:false,doneAt:'',items:(t.items||[]).map(i=>({...i,uid:uid(),done:false}))});
+const swapBtn=s=>{const t=document.createElement('template');t.innerHTML=SH.backup.h(s);s.el.querySelector('[data-a=saveBackup]').replaceWith(t.content.querySelector('[data-a=saveBackup]'))};
+async function prep(s){const run=s.run=(s.run||0)+1;s.d.file=null;s.d.bad=false;swapBtn(s);let r;try{r=await makeBackup(s.d.noVid)}catch{r={bad:true}}if(s.closed||s.run!==run)return;Object.assign(s.d,r);swapBtn(s)}
+const libDraft=(l={})=>({type:l.type||'figure',name:l.name||'',photos:[...(l.photos||[])],videos:[...(l.videos||[])],links:l.links?.length?[...l.links]:[''],levelId:l.levelId||'',note:l.note||'',drill:l.drill||'',added:[]});
+const setItems=(id,f)=>{const t=one('trainings',id);if(t)patch('trainings',id,{items:f([...(t.items||[])])})};
+const usedSub=id=>all('groups').some(g=>g.subId===id)||all('trainings').some(t=>t.subId===id);
+const A={
+ async refresh(e,b){b.disabled=true;await Promise.all([...pend.values()].map(e=>e.run));location.reload()},
+ go:e=>{S.edit=false;go(e.v)},set:e=>{S[e.k]=e.v;const l=$('#list');if(l&&e.k!=='home'){$('#q').blur()}render()},tab:e=>{S.tab[e.g]=e.v;render()},
+ toggleEdit(){S.edit=!S.edit;render()},
+ newGroup(){if(can())open('group',{},{name:'',subId:subs()[0]?.id||'',when:'',slots:[{d:'',h:''}],place:'',note:'',photos:[],added:[]})},
+ editGroup(e){const g=one('groups',e.v),old=g&&!g.slots?.length?oldTerm(g.when):null;if(can()&&g)open('group',{id:g.id},{name:g.name,subId:subs().some(s=>s.id===g.subId)?g.subId:subs()[0]?.id||'',when:old?'':g.when||'',slots:g.slots?.length?g.slots.map(x=>({...x})):[old||{d:'',h:''}],place:g.place||'',note:g.note||'',photos:[...(g.photos||[])],added:[]})},
+ levels(){if(can())open('levels',{},{l:levels().map(l=>({id:l.id,name:l.name,subs:(l.subs||[]).map(s=>({...s}))}))})},
+ addTraining(e){const g=grp(e.v);if(!can()||!g)return;const p=plan(g.id,g.subId),id=uid();create('trainings',id,{groupId:g.id,subId:g.subId,order:(p.at(-1)?.order??-1)+1,topic:'',date:'',warmup:'',note:'',done:false,doneAt:'',items:[]});go('t-'+id)},
+ editTraining(e){const t=one('trainings',e.v);if(can()&&t)open('training',{id:t.id},{topic:t.topic||'',date:t.date||'',warmup:t.warmup||'',note:t.note||'',pos:no(t),doneAt:t.doneAt||''});if(t&&e.k==='doneAt')topS()?.el.querySelector('#f-doneAt')?.scrollIntoView({block:'center'})},
+ copyPlan(e){if(can())open('copyPlan',{g:e.v,sub:e.k},{g:all('groups').sort(byName).find(g=>g.id!==e.v)?.id||'new',name:'',subId:subs().some(s=>s.id===e.k)?e.k:subs()[0]?.id||''})},
+ copy(e){const t=one('trainings',e.v);if(can()&&t)open('copy',{id:t.id},{g:(targets().slice(1).find(g=>g.id!==t.groupId)||{id:t.groupId}).id})},
+ done(e){const t=one('trainings',e.v);if(!can()||!t)return;patch('trainings',t.id,{done:!t.done,doneAt:t.done?'':today()});if(!t.done){toast('Training done.');go(gh(t.groupId))}},
+ tick(e){if(can())setItems(e.t,l=>l.map(i=>i.uid===e.v?{...i,done:!i.done}:i))},
+ move(e){if(can())setItems(e.t,l=>{const i=l.findIndex(x=>x.uid===e.v),k=item(l[i]).type==='exercise';let j=i+ +e.d;while(l[j]&&(item(l[j]).type==='exercise')!==k)j+=+e.d;if(l[j])[l[i],l[j]]=[l[j],l[i]];return l})},
+ rmItem(e){if(!can())return;if(topS()?.kind==='item')pop();setItems(e.t,l=>l.filter(i=>i.uid!==e.v));toast('Removed from the training. The item is still in the library.')},
+ item(e){const i=one('trainings',e.t)?.items?.find(x=>x.uid===e.v);if(i&&can())open('item',{t:e.t,u:e.v},{note:i.note||''})},
+ pick(e){if(can())open('pick',{t:e.t},{q:'',sel:[]},e.v)},
+ sel(e,b){const s=topS(),i=s.d.sel.indexOf(e.v);i<0?s.d.sel.push(e.v):s.d.sel.splice(i,1);b.setAttribute('aria-checked',i<0);s.el.querySelector('[data-a=save]').textContent=SH.pick.ok(s)},
+ newFromPick(){const s=topS();open('lib',{},libDraft({type:s.kind2,name:s.d.q.trim()}))},
+ newLib(){if(can())open('lib',{},libDraft({type:S.lt||'figure',levelId:S.lv}))},lib:e=>open('view',{id:e.v}),
+ editLib(e){const l=one('library',e.v);if(l&&can())open('lib',{id:l.id},libDraft(l))},
+ newKind(){open('kind',{},{name:''})},
+ editKind(e){const k=one('kinds',e.v);if(k)open('kind',{id:k.id},{name:k.name})},
+ async rmKind(){const s=topS(),id=s.ctx.id,par=stack[stack.length-2],n=all('library').filter(l=>l.type===id&&l.id!==par?.ctx.id).length,self=par?.ctx.id&&one('library',par.ctx.id)?.type===id;
+  if(n||self)return fail(s,'This type is used in the library, so it can’t be deleted. First change the type of those items and save them.');if(await del('kinds',id)){if(topS()===s)pop();if(par?.kind==='lib'&&!par.closed){par.d.type='figure';draw(par)}}},
+ type(e){const s=topS();s.d.type=e.v;draw(s)},addLink(){const s=topS();s.d.links.push('');draw(s);s.el.querySelector('#f-link'+(s.d.links.length-1)).focus()},
+ addSlot(){const s=topS();s.d.slots.push({d:'',h:''});draw(s)},rmSlot(e){const s=topS();s.d.slots.splice(+e.i,1);if(!s.d.slots.length)s.d.slots.push({d:'',h:''});draw(s)},
+ rmVideo(e){const s=topS();s.d.videos.splice(+e.v,1);draw(s)},
+ rmPhoto(e){const s=topS();s.d.photos.splice(+e.v,1);draw(s)},
+ addLv(){const s=topS();s.d.l.push({id:uid(),name:'',subs:[{id:uid(),name:''}]});draw(s);s.el.querySelector('#l'+(s.d.l.length-1)).focus()},
+ addSub(e){const s=topS(),l=s.d.l[e.i];l.subs.push({id:uid(),name:l.name?l.name+' '+(l.subs.length+1):''});draw(s)},
+ rmSub(e){const s=topS(),l=s.d.l[e.i];if(usedSub(l.subs[e.j].id))return fail(s,`${l.subs[e.j].name} has groups or saved trainings, so it can’t be deleted. You can rename it.`);l.subs.splice(e.j,1);draw(s)},
+ rmLv(e){const s=topS(),l=s.d.l[e.i];if(l.subs.some(x=>usedSub(x.id)))return fail(s,`${l.name} has groups or saved trainings, so it can’t be deleted. You can rename it.`);s.d.l.splice(e.i,1);draw(s)},
+ askDelGroup(){const id=topS().ctx.id,n=all('trainings').filter(t=>t.groupId===id).length;open('ask',{do:'group',id,h:'Delete this group?',p:n?`This will also delete ${plural(n,'training','trainings','trainings')}, including history. This can’t be undone.`:'This can’t be undone.',b:'Delete group'})},
+ askDelTraining(){open('ask',{do:'training',id:topS().ctx.id,h:'Delete this training?',p:'Later trainings will move up by one number. Figures and exercises stay in the library.',b:'Delete training'})},
+ askDelLib(){open('ask',{do:'lib',id:topS().ctx.id,h:'Delete from the library?',p:'Photos, videos, links and the description will be gone for good. Planned trainings will keep only the name.',b:'Delete'})},
+ ui(e){UI[e.k]=e.v;paint();if(!saveUI())toast('Couldn’t save this setting.');draw(topS())},
+ async lang(e){if(e.v===LANG)return A.close();UI.lang=e.v;if(!saveUI())return toast('Couldn’t save this setting.');await Promise.all([...pend.values()].map(e=>e.run));location.replace(langUrl(e.v))},
+ menu(){open('menu')},menuGo(e){pop();A[e.v]()},
+ async backup(){if(!can())return;await Promise.all([...pend.values()].map(e=>e.run));open('backup',{},{vids:all('library').some(l=>l.videos?.length)});prep(topS())},
+ async saveBackup(){const s=topS(),{file,at}=s.d;let shared=false;
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});shared=true}catch(e){if(e?.name==='AbortError')return}}
+  if(!shared){const a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+  await markBackup(at).catch(()=>{});if(!s.closed)draw(s);render();toast('Backup handed over for saving. Check that the file is in Files.')},
+ async yes(){const{do:w,id}=topS().ctx;if(w==='restore'){const s=stack[stack.length-2],{file,b}=s.d.res;pop();s.saving=true;s.d.reading=true;draw(s);let ok=true;try{await restore(file,b)}catch{ok=false}s.saving=false;s.d.reading=false;if(ok){pop();go('grupy');render();toast('Backup restored.')}else{draw(s);fail(s,'Couldn’t restore the backup. Try again or free up space on your phone.')}return}while(stack.length)pop();
+  if(w==='training'){const t=one('trainings',id);go(gh(t.groupId));del('trainings',id)}
+  if(w==='group'){const ph=one('groups',id)?.photos||[];go('grupy');const r=await Promise.all(all('trainings').filter(t=>t.groupId===id).map(t=>del('trainings',t.id)));if(r.every(Boolean)&&await del('groups',id))for(const p of ph)assets?.delete(p).catch(()=>{})}
+  if(w==='lib'){const l=one('library',id);
+   const r=await Promise.all(all('trainings').filter(t=>(t.items||[]).some(i=>i.ref===id&&(i.name!==l.name||i.type!==l.type))).map(t=>patch('trainings',t.id,{items:t.items.map(i=>i.ref===id?{...i,name:l.name,type:l.type}:i)})));
+   if(r.every(Boolean)&&await del('library',id))for(const p of [...(l.photos||[]),...(l.videos||[])])assets?.delete(p).catch(()=>{})}},
+ close(){const s=topS();if(s.saving)return;s.closed=true;SH[s.kind].cancel?.(s);pop()},
+ async save(e,b){const s=topS();if(s.saving||!can())return;s.saving=true;b.disabled=true;let r;try{r=await SH[s.kind].save(s)}catch{r=false}s.saving=false;
+  if(r===true){if(topS()===s)pop();render()}else{b.disabled=false;fail(s,typeof r==='string'?r:'Couldn’t save on your phone. Close the app, open it and try again.')}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset,b)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;$('#list').innerHTML=libList();last='';return}
+ const s=topS(),f=t.dataset.f;if(!s||!f)return;const{i,j}=t.dataset;
+ if(f==='links')s.d.links[i]=t.value;else if(f==='lv')s.d.l[i].name=t.value;else if(f==='slot')s.d.slots[i][j]=j==='d'?(t.value===''?'':+t.value):t.value;else if(f==='sub')s.d.l[i].subs[j].name=t.value;else s.d[f]=t.value;if(s.kind==='copyPlan'&&f==='g')draw(s);
+ if(s.kind==='pick')s.el.querySelector('#plist').innerHTML=pickList(s)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('dialog input:not([type=search])')){e.preventDefault();topS().el.querySelector('[data-a=save]')?.click()}});
+async function shrink(f,max=1600){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return await new Promise((r,n)=>c.toBlob(b=>b?r(b):n(new Error('blob')),'image/jpeg',.84))}finally{URL.revokeObjectURL(u)}}
+// Miniatura filmu; gdy telefon nie da klatki, rysujemy zastępczą.
+async function poster(f){const c=document.createElement('canvas'),x=c.getContext('2d'),u=URL.createObjectURL(f),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+ const ev=(n,ms)=>new Promise((ok,no)=>{v.addEventListener(n,ok,{once:true});v.addEventListener('error',()=>no(new Error('video')),{once:true});setTimeout(()=>no(new Error('czas')),ms)});let ok=false,bad=false;
+ try{const p=ev('loadeddata',7000);v.src=u;v.load();await p;const q=ev('seeked',3000);v.currentTime=Math.min(1,(isFinite(v.duration)?v.duration:1)/3);await q;if(v.videoWidth){const k=Math.min(1,480/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);x.drawImage(v,0,0,c.width,c.height);ok=true}}catch{bad=!!v.error}
+ v.removeAttribute('src');v.load();URL.revokeObjectURL(u);if(bad)throw new Error('format');if(!ok){c.width=c.height=360;x.fillStyle='#4b243a';x.fillRect(0,0,360,360)}
+ return new Promise((r,n)=>c.toBlob(b=>b?r(b):n(new Error('blob')),'image/jpeg',.82))}
+async function addVideo(f){const s=topS();if(f.size>VMAX*1048576)return fail(s,`This video is ${Math.round(f.size/1048576)} MB and the limit is ${VMAX} MB. Trim it in the Photos app or add a link.`);s.busy='v';draw(s);let bad='';
+ let t;try{t=await poster(f)}catch{bad='Your phone can’t play this file. Choose another video.'}
+ if(t)try{const r=await assets.uploadVideo(f,t);if(s.closed)assets.delete(r.id).catch(()=>{});else{s.d.videos.push(r.id);s.d.added.push(r.id)}}catch(x){bad='The video wasn’t saved. Your phone is probably out of space.'}
+ s.busy=false;if(!s.closed){draw(s);if(bad)fail(s,bad)}}
+document.addEventListener('change',async e=>{if(e.target.id==='f-vid'){const f=e.target.files[0];if(f)addVideo(f);return}if(e.target.id==='f-novid'){const s=topS();s.d.noVid=!e.target.checked;prep(s);return}
+ if(e.target.id==='f-restore'){const s=topS(),file=e.target.files[0];if(!file)return;s.d.reading=true;draw(s);let b;try{b=await readBackup(file)}catch{}s.d.reading=false;if(s.closed)return;draw(s);
+ if(!b)return fail(s,'This isn’t a complete backup file from this app.');s.d.res={file,b};const n=p=>b.docs.filter(([k])=>k.startsWith(p)).length,dt=new Date(b.date);
+ open('ask',{do:'restore',h:'Restore this backup?',p:`Backup${isNaN(dt)?'':' from '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}: ${plural(n('groups/'),'group','groups','groups')}, ${plural(n('trainings/'),'training','trainings','trainings')}, ${plural(n('library/'),'item','items','items')} in the library. It will replace everything currently in the app.`,b:'Restore backup'});return}
+ if(e.target.id!=='f-file')return;const s=topS(),fs=[...e.target.files];if(!fs.length)return;s.busy=true;draw(s);let bad='';
+ for(const f of fs){let b;try{b=await shrink(f)}catch{bad='Can’t read this file. Choose a JPG or PNG screenshot or photo.';continue}
+  try{const r=await assets.upload(b,await shrink(f,360));if(s.closed)assets.delete(r.id).catch(()=>{});else{s.d.photos.push(r.id);s.d.added.push(r.id)}}catch(x){bad='The photo wasn’t added. Try again or free up space on your phone.'}}
+ s.busy=false;if(!s.closed){draw(s);if(bad)fail(s,bad)}});
+addEventListener('hashchange',()=>{while(stack.length&&!topS().saving)pop();S.edit=false;render()});
+
+/* ---------- start ---------- */
+// Safari i ikona na ekranie początkowym mają na iPhonie osobną pamięć, dlatego najpierw prosimy o dodanie ikony.
+const inTab=navigator.standalone===false;
+function gate(){$('.tabs').hidden=true;$('#app').innerHTML=top_({h:'Pole dance planner',p:.5,s:'<p>First add the app to your phone</p>'})+`<main class="w gate"><section><ol><li>Tap the Share button in Safari (a square with an arrow pointing up).</li><li>Choose “Add to Home Screen” and confirm with “Add”.</li><li>Open the app from the new icon, online the first time. After that it also works offline.</li></ol><p class="box" style="margin:24px 0;white-space:normal">Always use the icon. Anything you enter here in Safari won’t show up in the app opened from the icon.</p><button class="lk" id="skip">I just want to look in the browser</button></section></main>`;$('#skip').onclick=()=>{$('.tabs').hidden=false;start()}}
+async function start(){render();
+ try{await openDb();for(const k of['changed','backup'])M[k]=await tx(['meta'],false,s=>s.get(k))||0}catch{mode='off';render();return}
+ db=local;assets=localAssets;navigator.storage?.persist?.().catch(()=>{});
+ for(const c of COL)db.collection(c).onSnapshot(q=>{raw[c]=new Map(q.docs.map(x=>[x.id,x.data()]));got.add(c);fresh.add(c);if(COL.every(x=>fresh.has(x)))mode='ok';render()},()=>{mode='off';render()})}
+if('serviceWorker'in navigator){const first=!navigator.serviceWorker.controller;
+ if(!first)navigator.serviceWorker.addEventListener('controllerchange',()=>{newVer=true;if(db)render()});
+ navigator.serviceWorker.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).then(()=>navigator.serviceWorker.ready).then(()=>{if(first&&!inTab)toast('Ready. The app now works offline.')}).catch(()=>{})}
+paint();inTab?gate():start();
+}
+</script></body></html>

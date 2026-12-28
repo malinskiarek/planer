@@ -7,10 +7,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pole planer">
+<script>
+// Język i motyw ustawiamy przed pierwszym rysowaniem strony.
+const LANG='pl',UI=(()=>{try{return JSON.parse(localStorage.getItem('planer-ui'))||{}}catch{return{}}})();
+const langUrl=l=>(l==='pl'?'index':l)+'.html'+location.hash;
+if(['pl','en','uk'].includes(UI.lang)&&UI.lang!==LANG)location.replace(langUrl(UI.lang));
+const paint=()=>{const d=document.documentElement;d.dataset.color=UI.color||'malina';if(UI.mode)d.dataset.theme=UI.mode;else delete d.dataset.theme;document.querySelector('meta[name=theme-color]').content=getComputedStyle(d).getPropertyValue('--hero').trim()||'#4b243a'};
+</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b13);--ink:light-dark(#2a0a18,#ffeaf0);--mut:light-dark(#76505f,#d3a9b8);--field:light-dark(#b80f4a,#7f0c36);--soft:light-dark(#ffe6ed,#371521);--line:light-dark(#efc6d3,#5a2a3b);--link:light-dark(#a80c42,#ff9dbb);--hero:#4b243a;--acc:#ffc53d;--dark:#2a0a18}
+:root[data-color=fiolet]{--field:light-dark(#6a2bb8,#53208f);--soft:light-dark(#f0e6ff,#2d1c47);--line:light-dark(#d6c1f2,#4c3470);--link:light-dark(#5f22ab,#cfaeff);--hero:#38225c;--mut:light-dark(#67557f,#c3b1dc);--bg:light-dark(#fff,#150c22)}
+:root[data-color=granat]{--field:light-dark(#1f4fb0,#1b418f);--soft:light-dark(#e4edff,#18284a);--line:light-dark(#bccff2,#2f4675);--link:light-dark(#1b479f,#a5c4ff);--hero:#1f2c52;--mut:light-dark(#52617f,#afbfdd);--bg:light-dark(#fff,#0b1222)}
+:root[data-color=szmaragd]{--field:light-dark(#0b7060,#0b594d);--soft:light-dark(#dcf5ee,#12342e);--line:light-dark(#addfd2,#265a50);--link:light-dark(#09614f,#7fe0c8);--hero:#143f3b;--mut:light-dark(#4b6d66,#a6cbc3);--bg:light-dark(#fff,#081a17)}
+:root[data-color=grafit]{--field:light-dark(#33303a,#4a4653);--soft:light-dark(#ededf0,#2a282f);--line:light-dark(#cfced6,#47444f);--link:light-dark(#33303a,#dcd9e6);--hero:#2b2930;--mut:light-dark(#5f5c68,#bab7c4);--bg:light-dark(#fff,#131216)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -37,10 +48,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grp{position:relative;border-radius:20px;overflow:hidden;padding:0 0 12px!important;display:flex;flex-direction:column;text-align:left;background:var(--hero);color:#fff;font-weight:500;font-size:14px;line-height:1.35}
 .grp img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}.grp img.dn{object-position:24% 0}
 .grp>span,.grp h3{padding-inline:12px}.grp h3{font-size:19px;margin-bottom:3px}
-.grp .ct{position:absolute;right:8px;top:8px;background:#2b1022;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
 .slot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}.slot button{display:grid;place-items:center;padding:0}
+.top.bk img.art{height:min(100% + env(safe-area-inset-top,0px),260px);-webkit-mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 26%,#000 70%,#0000 98%) intersect,linear-gradient(#0000,#000 9%)}
 .top .bar{position:relative;z-index:1;max-width:190px;margin-top:2px}.top .bar i{background:#ffffff4d}.top .bar i.d{background:#fff}.top .bar i.n{background:var(--acc)}
-.ver{display:inline-block;margin-left:4px;padding:3px 11px;border-radius:20px;background:#0000003d;font-size:13px;font-weight:600}
+.ham{position:relative;width:44px;padding:0;display:grid;place-items:center;border-radius:14px;background:#0000003d;margin-left:4px}.ham i{position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--hero)}
+dialog.menu{height:fit-content;margin:calc(env(safe-area-inset-top,0px) + 12px) auto auto 14px;width:min(330px,calc(100% - 28px));border-radius:22px;padding:10px 18px 14px}dialog.menu>button{display:block;width:100%;text-align:left;min-height:52px;border-bottom:1px solid var(--line)}dialog.menu .mt{display:flex;justify-content:space-between;align-items:center}dialog.menu .box{margin:6px 0 8px;white-space:normal}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .top p{font-weight:500}.top .acts{margin-left:-4px;display:flex;flex-wrap:wrap;gap:4px 18px}.top .acts button{text-decoration:underline;text-underline-offset:4px}
 main section{padding-top:28px}.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
@@ -83,6 +95,7 @@ dialog header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 dialog header h2{font-size:18px;text-align:center}dialog header>:last-child{justify-self:end}dialog header>:first-child{justify-self:start}
 dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48px + env(safe-area-inset-bottom,0px));flex:1}
 .phs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.phs>*{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}.phs img{width:100%;height:100%;object-fit:cover}
+.phs .pl,.vt{position:relative}.phs .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;pointer-events:none}.phs .pl svg{background:#2b1022b3;border-radius:50%;padding:8px;box-sizing:content-box}video.big{background:#000;max-height:62vh}
 .phs button{position:absolute;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;padding:0;background:var(--dark);color:#fff;border-radius:50%}
 .phs label{border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--link);margin:0;cursor:pointer;padding:8px;font-size:14px}.phs label:focus-within{outline:3px solid var(--acc)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{background:var(--soft);border-radius:12px;padding:0 14px;font-size:15px}.seg .new{background:none;border:2px dashed var(--line);color:var(--link)}.box h3{margin-bottom:4px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -91,6 +104,9 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 .stackb{display:grid;gap:10px;margin-top:22px}
 #toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom,0px));margin:auto;max-width:480px;width:auto;height:auto;background:var(--ink);color:var(--bg);border:0;padding:13px 18px;border-radius:14px;font-weight:600;z-index:9}
 .gate ol{margin:0;padding-left:22px;display:grid;gap:12px;font-size:17px}
+:root:lang(uk){--ff:-apple-system,system-ui,sans-serif}:lang(uk) :is(body,h1,h2,h3,button,a.b,input,select,textarea),body:lang(uk){font-family:var(--ff)}
+.opt{margin-top:16px}.opt .seg{flex-wrap:nowrap;gap:6px}.opt .seg button{flex:1 1 auto;padding:0 6px;font-size:14px;overflow-wrap:normal}.sw{display:flex;gap:4px}.sw button{flex:1;min-height:62px;padding:4px 0;font-size:13px;display:grid;justify-items:center;gap:4px;border-radius:12px}.sw i{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink)}
+dialog.menu{max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);overflow-y:auto}
 </style></head><body>
 <div id="app"><header class="top"><div class="w"><h1>Moje grupy</h1><p>Wczytuję Twoje treningi…</p></div></header></div>
 <div class="tabs"><div id="tabs"></div></div>
@@ -98,7 +114,7 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='9';let newVer=false;
+const VER='10';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -137,10 +153,10 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;try{t.hidePopover()
 
 /* ---------- pamięć telefonu (IndexedDB) ---------- */
 // Zdjęcia: "full" = duże, "thumb" = miniatura; zapisane jako ArrayBuffer.
-const DBN='planer-pole-dance',STORES=['docs','full','thumb','meta'];
+const DBN='planer-pole-dance',STORES=['docs','full','thumb','meta','video'];
 const START=[['basic','Basic'],['inter','Intermediate'],['adv','Advanced']].map(([id,name],order)=>['levels/'+id,{name,order,subs:[1,2,3].map(n=>({id:id+n,name:name+' '+n}))}]);
 let idb=null;
-const openDb=()=>new Promise((ok,no)=>{const q=indexedDB.open(DBN,1);q.onupgradeneeded=()=>{for(const s of STORES)q.result.createObjectStore(s);const d=q.transaction.objectStore('docs');for(const[k,v]of START)d.put(v,k)};
+const openDb=()=>new Promise((ok,no)=>{const q=indexedDB.open(DBN,2);q.onupgradeneeded=e=>{for(const s of STORES)if(!q.result.objectStoreNames.contains(s))q.result.createObjectStore(s);if(e.oldVersion)return;const d=q.transaction.objectStore('docs');for(const[k,v]of START)d.put(v,k)};
  q.onsuccess=()=>{idb=q.result;idb.onclose=()=>{idb=null};idb.onversionchange=()=>{idb.close();idb=null};ok(idb)};q.onerror=()=>no(q.error);q.onblocked=()=>no(new Error('blocked'))});
 async function tx(stores,rw,f){const go=async()=>{const c=idb||await openDb();return new Promise((ok,no)=>{const t=c.transaction(stores,rw?'readwrite':'readonly');let r;t.oncomplete=()=>ok(r?.result);t.onabort=t.onerror=()=>no(t.error||new Error('abort'));r=f(...stores.map(s=>t.objectStore(s)))})};
  try{return await go()}catch(e){if(e?.name==='QuotaExceededError')throw{code:'quota_exceeded'};try{idb?.close()}catch{}idb=null;return go()}}
@@ -153,8 +169,13 @@ const local={
  fire:async c=>{const R=IDBKeyRange.bound(c+'/',c+'/\uffff');let ks;const vs=await tx(['docs'],false,s=>{const q=s.getAllKeys(R);q.onsuccess=()=>ks=q.result;return s.getAll(R)});subsc[c]?.({docs:vs.map((v,i)=>({id:ks[i].slice(c.length+1),data:()=>v})),metadata:{fromCache:false}})},
  collection:c=>({onSnapshot:(f,no)=>{subsc[c]=f;local.fire(c).catch(no)}})};
 const localAssets={upload:async(b,t)=>{const id=uid(),[x,y]=await Promise.all([b.arrayBuffer(),t.arrayBuffer()]);await tx(['full','thumb'],true,(f,h)=>{f.put(x,id);h.put(y,id)});return{id}},
- delete:async id=>{await tx(['full','thumb'],true,(f,h)=>{f.delete(id);h.delete(id)});for(const k of['f','t']){const u=urls.get(k+id);if(u){URL.revokeObjectURL(u);urls.delete(k+id)}}}};
+ uploadVideo:async(f,t)=>{const id=uid(),y=await t.arrayBuffer(),b=new Blob([f],{type:f.type||'video/mp4'});await tx(['video','thumb'],true,(v,h)=>{v.put(b,id);h.put(y,id)});return{id}},
+ delete:async id=>{await tx(['full','thumb','video'],true,(f,h,v)=>{f.delete(id);h.delete(id);v.delete(id)});for(const k of['f','t']){const u=urls.get(k+id);if(u){URL.revokeObjectURL(u);urls.delete(k+id)}}}};
 const urls=new Map(),pic=(id,k)=>urls.has(k+id)?`src="${urls.get(k+id)}"`:`data-p="${esc(id)}" data-k="${k}"`;
+// Film dostaje adres dopiero po otwarciu podglądu i traci go po zamknięciu.
+const vidWatch=new MutationObserver(()=>{for(const el of document.querySelectorAll('video[data-vid]')){const id=el.dataset.vid;el.removeAttribute('data-vid');tx(['video'],false,s=>s.get(id)).then(b=>{if(b&&el.isConnected){el.src=URL.createObjectURL(b);vids.add(el)}else if(!b)el.replaceWith(Object.assign(document.createElement('p'),{className:'box',textContent:'Tego filmiku nie było w kopii zapasowej.'}))}).catch(()=>{})}
+ for(const el of vids)if(!el.isConnected){URL.revokeObjectURL(el.src);vids.delete(el)}}),vids=new Set();
+vidWatch.observe(document.body,{childList:true,subtree:true});
 const jpg=b=>new Blob([b],{type:'image/jpeg'});
 const picWatch=new MutationObserver(()=>{for(const el of document.querySelectorAll('img[data-p]')){const{p,k}=el.dataset;el.removeAttribute('data-p');(async()=>{try{if(!urls.has(k+p)){const b=await tx([k==='f'?'full':'thumb'],false,s=>s.get(p));if(!b)return;if(!urls.has(k+p))urls.set(k+p,URL.createObjectURL(jpg(b)))}el.src=urls.get(k+p)}catch{}})()}});
 picWatch.observe(document.body,{childList:true,subtree:true});
@@ -163,20 +184,27 @@ picWatch.observe(document.body,{childList:true,subtree:true});
 const M={changed:0,backup:0};
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(new Blob([b]))});
 const unb64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
-async function makeBackup(){const at=Date.now();let ks;const vs=await tx(['docs'],false,s=>{const q=s.getAllKeys();q.onsuccess=()=>ks=q.result;return s.getAll()});
+const CH=3*1024*1024;
+async function makeBackup(noVid){const at=Date.now();let ks;const vs=await tx(['docs'],false,s=>{const q=s.getAllKeys();q.onsuccess=()=>ks=q.result;return s.getAll()});
  const parts=[JSON.stringify({app:DBN,v:1,date:new Date().toISOString()})+'\n'];let n=0;ks.forEach((k,i)=>{parts.push(JSON.stringify({k,d:vs[i]})+'\n');n++});
  for(const id of new Set(vs.flatMap(v=>v.photos||[]))){const f=await tx(['full'],false,s=>s.get(id)),t=await tx(['thumb'],false,s=>s.get(id));if(!f||!t)continue;parts.push(new Blob([JSON.stringify({p:id,f:await b64(f),t:await b64(t)})+'\n']));n++}
+ if(!noVid)for(const id of new Set(vs.flatMap(v=>v.videos||[]))){const b=await tx(['video'],false,s=>s.get(id)),t=await tx(['thumb'],false,s=>s.get(id));if(!b)continue;const N=Math.max(1,Math.ceil(b.size/CH));
+  for(let i=0;i<N;i++){parts.push(new Blob([JSON.stringify({v:id,i,n:N,m:b.type,...(i||!t?{}:{t:await b64(t)}),c:await b64(b.slice(i*CH,(i+1)*CH))})+'\n']));n++}}
  parts.push(JSON.stringify({end:n})+'\n');return{at,file:new File(parts,`planer-kopia-${today()}.json`,{type:'application/json'})}}
 async function*lines(file){const rd=file.stream().getReader(),dec=new TextDecoder();let buf=[];for(;;){const{done,value}=await rd.read();const s=done?dec.decode():dec.decode(value,{stream:true});const a=s.split('\n');for(let i=0;i<a.length-1;i++){buf.push(a[i]);yield buf.join('');buf=[]}buf.push(a[a.length-1]);if(done){if(buf.join(''))yield buf.join('');return}}}
-async function readBackup(file){const docs=[],ph=new Set();let head,end,n=0;
+async function readBackup(file){const docs=[],ph=new Set(),vd=new Set();let head,end,n=0,cur=null;
  for await(const l of lines(file)){if(!l.trim())continue;const o=JSON.parse(l);if(!head){head=o;if(o.app!==DBN||o.v!==1)throw 0;continue}
   if('end'in o){end=o.end;continue}n++;
   if(typeof o.k==='string'){const[c,id,x]=o.k.split('/');if(!COL.includes(c)||!/^\w+$/.test(id||'')||x!=null||!o.d||typeof o.d!=='object')throw 0;docs.push([o.k,o.d])}
-  else if(/^\w+$/.test(o.p||'')&&typeof o.f==='string'&&typeof o.t==='string')ph.add(o.p);else throw 0}
- if(end!==n)throw 0;return{docs,photos:ph,date:head.date}}
-async function restore(file,b){for await(const l of lines(file)){if(!l.startsWith('{"p"'))continue;const o=JSON.parse(l),f=unb64(o.f),t=unb64(o.t);await tx(['full','thumb'],true,(x,y)=>{x.put(f,o.p);y.put(t,o.p)})}
+  else if(/^\w+$/.test(o.p||'')&&typeof o.f==='string'&&typeof o.t==='string')ph.add(o.p);
+  else if(/^\w+$/.test(o.v||'')&&typeof o.c==='string'){if(o.i!==(cur?.v===o.v?cur.i+1:0)||o.i>=o.n)throw 0;cur=o.i===o.n-1?null:{v:o.v,i:o.i};if(!cur)vd.add(o.v)}else throw 0}
+ if(end!==n||cur)throw 0;return{docs,photos:ph,videos:vd,date:head.date}}
+async function restore(file,b){let vp=[],vt;for await(const l of lines(file)){
+  if(l.startsWith('{"v"')){const o=JSON.parse(l);if(!o.i){vp=[];vt=o.t}vp.push(new Blob([unb64(o.c)]));if(o.i===o.n-1){const f=new Blob(vp,{type:/^video\//.test(o.m)?o.m:'video/mp4'}),t=vt&&unb64(vt);vp=[];await tx(['video','thumb'],true,(v,h)=>{v.put(f,o.v);if(t)h.put(t,o.v)})}continue}
+  if(!l.startsWith('{"p"'))continue;const o=JSON.parse(l),f=unb64(o.f),t=unb64(o.t);await tx(['full','thumb'],true,(x,y)=>{x.put(f,o.p);y.put(t,o.p)})}
  await tx(['docs','meta'],true,(s,m)=>{s.clear();for(const[k,v]of b.docs)s.put(v,k);const t=Date.now();m.put(t,'changed');m.put(t,'backup');M.changed=M.backup=t});
  const have=await tx(['full'],false,s=>s.getAllKeys());for(const id of have)if(!b.photos.has(id))await localAssets.delete(id);
+ const used=new Set(b.docs.flatMap(d=>d[1].videos||[]));for(const id of await tx(['video'],false,s=>s.getAllKeys()))if(!used.has(id))await localAssets.delete(id);
  for(const c of COL)await local.fire(c)}
 const markBackup=async at=>{M.backup=at;await tx(['meta'],true,m=>m.put(at,'backup'))};
 const needBackup=()=>all('groups').length+all('library').length+all('trainings').length>0&&M.changed>M.backup&&Date.now()-(M.backup||0)>14*864e5;
@@ -195,10 +223,10 @@ const term=(g,sh)=>g.slots?.length?g.slots.map(x=>[(sh?DSH:DAYS)[x.d],x.h].filte
 const oldTerm=w=>{const m=/^\s*(\S+?)\.?,?\s*(?:godz\.?\s*)?(?:(\d{1,2})[:.](\d{2}))?\s*$/i.exec(w||'');if(!m)return null;const n=m[1].toLocaleLowerCase('pl'),d=DAYS.findIndex((x,i)=>x===n||DSH[i].replace('.','')===n);return d<0||+m[2]>23||+m[3]>59?null:{d,h:m[2]?m[2].padStart(2,'0')+':'+m[3]:''}};
 const byName=(a,b)=>String(a.name).localeCompare(String(b.name),'pl');
 const no=t=>plan(t.groupId,t.subId).findIndex(x=>x.id===t.id)+1;
-const item=(it)=>one('library',it.ref)||{name:it.name,type:it.type,photos:[],links:[],missing:true};
+const item=(it)=>one('library',it.ref)||{name:it.name,type:it.type,photos:[],videos:[],links:[],missing:true};
 const count=t=>{const i=t.items||[],e=i.filter(x=>item(x).type==='exercise').length,f=i.length-e;return i.length?[e&&plural(e,'ćwiczenie','ćwiczenia','ćwiczeń'),f&&plural(f,'figura','figury','figur')].filter(Boolean).join(', '):'Jeszcze nierozpisany'};
 const fits=(l,q)=>String(l.name).toLocaleLowerCase('pl').includes(q.trim().toLocaleLowerCase('pl'));
-const thumb=(l,c='th')=>l.photos?.[0]?`<img class="${c}" alt="" ${pic(l.photos[0],"t")}>`:`<span class="${c}">${ic(I[l.type]||I.figure,26)}</span>`;
+const thumb=(l,c='th')=>l.photos?.[0]||l.videos?.[0]?`<img class="${c}" alt="" ${pic(l.photos?.[0]||l.videos[0],"t")}>`:`<span class="${c}">${ic(I[l.type]||I.figure,26)}</span>`;
 const levelOpts=v=>levels().map(l=>`<optgroup label="${esc(l.name)}">${(l.subs||[]).map(s=>`<option value="${esc(s.id)}" ${s.id===v?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`).join('');
 const art=()=>'<picture><source media="(prefers-reduced-motion:reduce)" srcset="hero-still.webp"><img class="art" src="hero.webp" alt=""></picture>';
 
@@ -206,20 +234,18 @@ const art=()=>'<picture><source media="(prefers-reduced-motion:reduce)" srcset="
 const S={home:'',lt:'',lv:'',q:'',tab:{},edit:false};
 const route=()=>{const h=location.hash.slice(1);return h==='biblioteka'?['lib']:h==='moje'?['g','me']:h.startsWith('g-')?['g',h.slice(2)]:h.startsWith('t-')?['t',h.slice(2)]:['home']};
 const go=h=>{location.hash=h};
-const top_=(o)=>`<header class="top ${o.p==null?'low':''} ${o.photo?'pho':''}"><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:o.p==null?'':`<nav><span class="ver">Wersja ${VER}</span></nav>`}<h1>${esc(o.h)}</h1>${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
+const top_=(o)=>`<header class="top ${o.p==null?'low':''} ${o.photo?'pho':o.back?'bk':''}"><div class="w">${o.back?`<nav><button data-a="go" data-v="${esc(o.back[0])}">‹ ${esc(o.back[1])}</button></nav>`:`<nav><button class="ham" data-a="menu" aria-label="Menu${needBackup()?', brakuje kopii zapasowej':''}">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>',24)}${needBackup()?'<i></i>':''}</button></nav>`}<h1>${esc(o.h)}</h1>${o.s||''}${o.photo?`<img class="gp" alt="" ${pic(o.photo,'f')}>`:o.p==null?'':art(o.p)}</div></header>`;
 const note=()=>(newVer?`<section><div class="box" style="white-space:normal;display:flex;align-items:center;justify-content:space-between;gap:12px"><p><b>Jest nowa wersja</b></p><button class="pri" data-a="refresh">Odśwież</button></div></section>`:'')+(mode==='off'?`<section><div class="empty"><h2>Nie widzę Twoich danych</h2><p>Nie udało się odczytać pamięci telefonu. Zamknij aplikację całkowicie i otwórz ją jeszcze raz.</p></div></section>`:slow?`<section><p class="box">Odczyt danych trwa dłużej niż zwykle. Zamknij aplikację i otwórz ją ponownie, jeśli to nie minie.</p></section>`:'');
 const bar=(l)=>{const n=nextOf(l);return l.length?`<div class="bar" aria-hidden="true">${l.map(t=>`<i class="${t.done?'d':t===n?'n':''}"></i>`).join('')}</div>`:''};
 function vHome(){const L=levels(),G=all('groups'),sb=subs(),f=L.some(l=>l.id===S.home)?S.home:'';
- const card=g=>{const p=plan(g.id,g.subId),t=term(g,true);return `<button class="grp" data-a="go" data-v="g-${esc(g.id)}">${g.photos?.[0]?`<img class="gt" alt="" ${pic(g.photos[0],'f')}>`:'<img class="dn" alt="" src="hero-still.webp">'}${p.length?`<span class="ct" aria-label="Zrobione treningi">${p.filter(t=>t.done).length} z ${p.length}</span>`:''}<h3>${esc(g.name)}</h3><span>${esc(subName(g.subId))}</span>${t?`<span>${esc(t)}</span>`:''}${g.place?`<span>${esc(g.place)}</span>`:''}</button>`};
+ const card=g=>{const t=term(g,true);return `<button class="grp" data-a="go" data-v="g-${esc(g.id)}">${g.photos?.[0]?`<img class="gt" alt="" ${pic(g.photos[0],'f')}>`:'<img class="dn" alt="" src="hero-still.webp">'}<h3>${esc(g.name)}</h3><span>${esc(subName(g.subId))}</span>${t?`<span>${esc(t)}</span>`:''}${g.place?`<span>${esc(g.place)}</span>`:''}</button>`};
  const sec=L.filter(l=>!f||l.id===f).map(l=>{const g=G.filter(g=>(l.subs||[]).some(s=>s.id===g.subId)).sort((a,b)=>l.subs.findIndex(s=>s.id===a.subId)-l.subs.findIndex(s=>s.id===b.subId)||byName(a,b));return g.length?`<section><div class="sh"><h2>${esc(l.name)}</h2></div><div class="grps">${g.map(card).join('')}</div></section>`:f?`<section><p class="box">Nie masz jeszcze grupy na poziomie ${esc(l.name)}.</p></section>`:''}).join('');
  const lost=f?[]:G.filter(g=>!sb.some(s=>s.id===g.subId));
  const ready=COL.every(c=>got.has(c));
  return top_({h:'Moje grupy',p:.5,s:`<p>${ready?(G.length?plural(G.length,'grupa','grupy','grup'):'Zacznij od pierwszej grupy'):mode==='off'?'Brak połączenia z danymi':'Wczytuję Twoje treningi…'}</p>`})+`<main class="w">${note()}${ready?`
  <section><div class="sh" style="margin:0"><button class="pri" data-a="newGroup">Dodaj grupę</button><button class="lk" data-a="levels">Edytuj poziomy</button></div></section>
- ${needBackup()?`<section style="padding-top:16px"><div class="box" style="white-space:normal"><p>${M.backup?"Ostatnia kopia zapasowa ma ponad dwa tygodnie.":"Nie masz jeszcze kopii zapasowej. Dane są tylko w tym telefonie."}</p><button class="lk" data-a="backup">Zrób kopię</button></div></section>`:""}
  ${G.length&&L.length>1?`<div class="chips" style="margin-top:16px"><button data-a="set" data-k="home" data-v="" aria-pressed="${!f}">Wszystkie</button>${L.map(l=>`<button data-a="set" data-k="home" data-v="${esc(l.id)}" aria-pressed="${f===l.id}">${esc(l.name)}</button>`).join('')}</div>`:''}
- ${G.length?sec+(lost.length?`<section><div class="sh"><h2>Bez poziomu</h2></div><div class="grps">${lost.map(card).join('')}</div></section>`:''):`<section><div class="empty"><h2>Nie masz jeszcze żadnej grupy</h2><p>Dodaj grupę i wybierz jej poziom. Potem wejdź w nią i rozpisz Trening 1, 2, 3 i kolejne.</p></div></section>`}
- <section><button class="lk" data-a="backup">Kopia zapasowa</button></section>`:''}</main>`}
+ ${G.length?sec+(lost.length?`<section><div class="sh"><h2>Bez poziomu</h2></div><div class="grps">${lost.map(card).join('')}</div></section>`:''):`<section><div class="empty"><h2>Nie masz jeszcze żadnej grupy</h2><p>Dodaj grupę i wybierz jej poziom. Potem wejdź w nią i rozpisz Trening 1, 2, 3 i kolejne.</p></div></section>`}`:''}</main>`}
 const nf=(w)=>top_({h:COL.every(c=>got.has(c))?w:'Wczytuję…',back:['grupy','Moje grupy']})+`<main class="w">${note()}</main>`;
 function vGroup(id){const g=grp(id),me=id==='me';if(!g)return nf('Nie ma takiej grupy');
  const have=new Set(all('trainings').filter(t=>t.groupId===id).map(t=>t.subId));have.add(g.subId);
@@ -234,7 +260,7 @@ function vGroup(id){const g=grp(id),me=id==='me';if(!g)return nf('Nie ma takiej 
  ${cur&&p.length&&!n?`<div class="empty" style="margin-top:16px"><h3>Cały plan zrobiony</h3>${me?'<p>Dodaj kolejny trening, gdy będziesz gotowa.</p>':`<p>Dodaj kolejny trening albo przenieś grupę na następny poziom. Ten plan zostanie w historii.</p><button class="pri" data-a="editGroup" data-v="${esc(id)}">Zmień poziom</button>`}</div>`:''}</section></main>`}
 function vTrain(id){const t=one('trainings',id);if(!t)return nf('Nie ma takiego treningu');
  const g=grp(t.groupId),its=t.items||[],ex=its.filter(i=>item(i).type==='exercise'),fg=its.filter(i=>item(i).type!=='exercise');
- const row=(l)=>(it,i)=>{const b=item(it),k=`data-t="${esc(id)}" data-v="${esc(it.uid)}"`;return `<div class="it">${S.edit?'':`<button class="tick" data-a="tick" ${k} aria-pressed="${!!it.done}" aria-label="Zrobione: ${esc(b.name)}"><i>${ic(I.ok,18)}</i></button>`}<button class="op" data-a="item" ${k}>${thumb(b)}<span>${esc(b.name)}<small>${esc([b.type==='exercise'||b.type==='figure'?'':kindName(b.type),it.note,b.links?.length?'filmik':''].filter(Boolean).join(', '))}</small></span></button>${S.edit?`<button class="mv" data-a="move" data-d="-1" ${k} ${i?'':'disabled'} aria-label="Wyżej: ${esc(b.name)}">${ic(I.up)}</button><button class="mv" data-a="move" data-d="1" ${k} ${i<l.length-1?'':'disabled'} aria-label="Niżej: ${esc(b.name)}">${ic(I.dn)}</button><button class="mv" data-a="rmItem" ${k} aria-label="Usuń: ${esc(b.name)}">${ic(I.x)}</button>`:''}</div>`};
+ const row=(l)=>(it,i)=>{const b=item(it),k=`data-t="${esc(id)}" data-v="${esc(it.uid)}"`;return `<div class="it">${S.edit?'':`<button class="tick" data-a="tick" ${k} aria-pressed="${!!it.done}" aria-label="Zrobione: ${esc(b.name)}"><i>${ic(I.ok,18)}</i></button>`}<button class="op" data-a="item" ${k}>${thumb(b)}<span>${esc(b.name)}<small>${esc([b.type==='exercise'||b.type==='figure'?'':kindName(b.type),it.note,b.links?.length||b.videos?.length?'filmik':''].filter(Boolean).join(', '))}</small></span></button>${S.edit?`<button class="mv" data-a="move" data-d="-1" ${k} ${i?'':'disabled'} aria-label="Wyżej: ${esc(b.name)}">${ic(I.up)}</button><button class="mv" data-a="move" data-d="1" ${k} ${i<l.length-1?'':'disabled'} aria-label="Niżej: ${esc(b.name)}">${ic(I.dn)}</button><button class="mv" data-a="rmItem" ${k} aria-label="Usuń: ${esc(b.name)}">${ic(I.x)}</button>`:''}</div>`};
  const sec=(h,l,kind,e)=>`<section><div class="sh"><h2>${h}</h2><button class="lk" data-a="pick" data-t="${esc(id)}" data-v="${kind}">Dodaj</button></div>${l.length?l.map(row(l)).join(''):`<p class="mut">${e}</p>`}</section>`;
  return top_({h:'Trening '+no(t),back:[gh(t.groupId),g?.name||'Grupa'],s:`${t.topic?`<p style="font-size:19px">${esc(t.topic)}</p>`:''}<p>${esc([subName(t.subId),t.done?'zrobiony'+(t.doneAt?' '+day(t.doneAt):''):t.date?day(t.date):''].filter(Boolean).join(', '))}</p><div class="acts"><button data-a="editTraining" data-v="${esc(id)}">Edytuj trening</button>${its.length?`<button data-a="toggleEdit">${S.edit?'Gotowe':'Zmień kolejność'}</button>`:''}<button data-a="copy" data-v="${esc(id)}">Kopiuj</button></div>`})+`<main class="w">${note()}
  ${t.warmup?`<section><div class="sh"><h2>Rozgrzewka</h2></div><div class="box">${esc(t.warmup)}</div></section>`:''}
@@ -244,7 +270,7 @@ function vTrain(id){const t=one('trainings',id);if(!t)return nf('Nie ma takiego 
  <section><button class="${t.done?'sec':'pri'} wide" data-a="done" data-v="${esc(id)}">${t.done?'Cofnij oznaczenie jako zrobiony':'Oznacz trening jako zrobiony'}</button>${t.done?`<button class="sec wide" style="margin-top:10px" data-a="editTraining" data-k="doneAt" data-v="${esc(id)}">Zmień datę wykonania</button>`:''}</section></main>`}
 const chips=(k,v,o)=>`<div class="chips">${o.map(([a,b])=>`<button data-a="set" data-k="${k}" data-v="${a}" aria-pressed="${v===a}">${b}</button>`).join('')}</div>`;
 function libList(){if(S.lt&&!kinds().some(k=>k[0]===S.lt))S.lt='';const A=all('library'),lv=levels().some(l=>l.id===S.lv)?S.lv:'',r=A.filter(l=>(!S.lt||l.type===S.lt)&&(!lv||l.levelId===lv)&&fits(l,S.q)).sort(byName);
- return chips('lt',S.lt,[['','Wszystko'],...kinds().map(([k,n])=>[esc(k),esc(n)])])+chips('lv',lv,[['','Każdy poziom'],...levels().map(l=>[esc(l.id),esc(l.name)])])+(r.length?`<div class="lib">${r.map(l=>`<button data-a="lib" data-v="${esc(l.id)}">${thumb(l,'th ph')}${esc(l.name)}<small>${esc([kindName(l.type),l.links?.length?'filmik':''].filter(Boolean).join(', '))}</small></button>`).join('')}</div>`:`<div class="empty" style="margin-top:18px"><h2>${A.length?'Nic nie pasuje':'Biblioteka jest pusta'}</h2><p>${A.length?'Zmień filtr albo wpisz inną nazwę.':'Dodaj figurę, combos lub ćwiczenie raz, a potem wybieraj je do każdego treningu.'}</p></div>`)}
+ return chips('lt',S.lt,[['','Wszystko'],...kinds().map(([k,n])=>[esc(k),esc(n)])])+chips('lv',lv,[['','Każdy poziom'],...levels().map(l=>[esc(l.id),esc(l.name)])])+(r.length?`<div class="lib">${r.map(l=>`<button data-a="lib" data-v="${esc(l.id)}">${thumb(l,'th ph')}${esc(l.name)}<small>${esc([kindName(l.type),l.links?.length||l.videos?.length?'filmik':''].filter(Boolean).join(', '))}</small></button>`).join('')}</div>`:`<div class="empty" style="margin-top:18px"><h2>${A.length?'Nic nie pasuje':'Biblioteka jest pusta'}</h2><p>${A.length?'Zmień filtr albo wpisz inną nazwę.':'Dodaj figurę, combos lub ćwiczenie raz, a potem wybieraj je do każdego treningu.'}</p></div>`)}
 function vLib(){return top_({h:'Biblioteka',s:'<p>Figury, combosy i ćwiczenia do wszystkich treningów</p>'})+`<main class="w">${note()}<section><button class="pri wide" data-a="newLib">Dodaj do biblioteki</button><input id="q" type="search" aria-label="Szukaj w bibliotece" placeholder="Szukaj po nazwie" value="${esc(S.q)}" style="margin:14px 0 8px"><div id="list">${libList()}</div></section></main>`}
 let last='',lastR='';
 function render(){const[r,id]=route(),key=r+(id||'');
@@ -263,11 +289,14 @@ const fld=(n,l,h)=>`<div class="f"><label for="f-${n}">${l}</label>${h}</div>`;
 const inp=(n,d,x='')=>`<input id="f-${n}" data-f="${n}" value="${esc(d[n])}" autocomplete="off" ${x}>`;
 const area=(n,d,x='')=>`<textarea id="f-${n}" data-f="${n}" ${x}>${esc(d[n])}</textarea>`;
 const texts=l=>[['Opis',l.note],['Wprawka',l.drill]].filter(x=>x[1]).map(([h,t])=>`<div class="box" style="margin-bottom:12px"><h3>${h}</h3>${esc(t)}</div>`).join('');
-const media=l=>(l.photos||[]).map(p=>`<img class="big" alt="${esc(l.name)}" ${pic(p,"f")}>`).join('')+(l.links||[]).filter(u=>/^https:\/\//.test(u)).map(u=>`<a class="b pri wide" style="margin-bottom:10px" target="_blank" rel="noopener noreferrer" href="${esc(u)}">Obejrzyj filmik: ${esc(host(u))}</a>`).join('');
+const media=l=>(l.photos||[]).map(p=>`<img class="big" alt="${esc(l.name)}" ${pic(p,"f")}>`).join('')+(l.videos||[]).map(v=>`<video class="big" controls playsinline preload="metadata" data-vid="${esc(v)}" aria-label="Filmik: ${esc(l.name)}"></video>`).join('')+(l.links||[]).filter(u=>/^https:\/\//.test(u)).map(u=>`<a class="b pri wide" style="margin-bottom:10px" target="_blank" rel="noopener noreferrer" href="${esc(u)}">Obejrzyj filmik: ${esc(host(u))}</a>`).join('');
+const VMAX=150;
 const photoField=(lab,d,busy,max)=>`<div class="f"><span class="lab">${lab}</span>${assets||d.photos.length?`<div class="phs">${d.photos.map((p,i)=>`<div><img alt="Zdjęcie ${i+1}" ${pic(p,"f")}><button data-a="rmPhoto" data-v="${i}" aria-label="Usuń zdjęcie ${i+1}">${ic(I.x,20)}</button></div>`).join('')}${assets&&d.photos.length<max?`<label for="f-file">${busy?'Dodaję…':'Dodaj zdjęcie'}<input id="f-file" type="file" accept="image/jpeg,image/png,image/webp" ${max>1?"multiple":""} ${busy?'disabled':''}></label>`:''}</div>`:'<p class="mut">Dodawanie zdjęć jest teraz niedostępne.</p>'}</div>`;
 const pickList=s=>{const A=all('library').filter(l=>(s.kind2==='exercise')===(l.type==='exercise')&&fits(l,s.d.q)).sort(byName);
  return (A.length?A.map(l=>`<div class="it"><button class="op tick" style="width:auto;height:auto;margin:0;display:flex" role="checkbox" data-a="sel" data-v="${esc(l.id)}" aria-checked="${s.d.sel.includes(l.id)}">${thumb(l)}<span>${esc(l.name)}<small>${esc(kindName(l.type))}</small></span><i style="flex:none">${ic(I.ok,18)}</i></button></div>`).join(''):`<p class="mut">${s.d.q?'Nie ma takiej pozycji w bibliotece.':'W bibliotece nie ma tu jeszcze żadnej pozycji.'}</p>`)};
-const dropAdded=({d})=>{for(const p of d.added)assets?.delete(p).catch(()=>{})},dropUnused=(old,d)=>{for(const p of new Set([...old,...d.added]))if(!d.photos.includes(p))assets?.delete(p).catch(()=>{})};
+const dropAdded=({d})=>{for(const p of d.added)assets?.delete(p).catch(()=>{})},dropUnused=(old,d)=>{for(const p of new Set([...old,...d.added]))if(!d.photos.includes(p)&&!d.videos?.includes(p))assets?.delete(p).catch(()=>{})};
+const LANGS=[['pl','Polski'],['en','English'],['uk','Українська']],COLORS=[['malina','Malina','#b80f4a'],['fiolet','Fiolet','#6a2bb8'],['granat','Granat','#1f4fb0'],['szmaragd','Zieleń','#0b7060'],['grafit','Grafit','#33303a']];
+const saveUI=()=>{try{localStorage.setItem('planer-ui',JSON.stringify(UI));return true}catch{return false}};
 const SH={
  group:{t:s=>s.ctx.id?'Edytuj grupę':'Nowa grupa',ok:'Zapisz',h:({d,ctx,busy})=>fld('name','Nazwa grupy',inp('name',d,'placeholder="np. Wtorek Basic"'))+fld('subId','Poziom',`<select id="f-subId" data-f="subId">${levelOpts(d.subId)}</select>${ctx.id?'<p class="sm mut" style="margin-top:6px">Po zmianie poziomu zaczniesz nowy plan od Treningu 1. Dotychczasowe treningi zostaną w historii grupy.</p>':''}`)+`<div class="f"><span class="lab">Dzień i godzina zajęć</span>${d.slots.map((x,i)=>`<div class="slot"><select id="f-day${i}" data-f="slot" data-i="${i}" data-j="d" aria-label="Dzień ${i+1}"><option value="">Dzień</option>${DAYS.map((n,j)=>`<option value="${j}" ${x.d===j?'selected':''}>${n}</option>`).join('')}</select><input id="f-hour${i}" type="time" data-f="slot" data-i="${i}" data-j="h" aria-label="Godzina ${i+1}" value="${esc(x.h)}"><button data-a="rmSlot" data-i="${i}" aria-label="Usuń termin ${i+1}">${ic(I.x)}</button></div>`).join('')}<button class="lk" data-a="addSlot">Dodaj kolejny termin</button></div>`+(d.when?fld('when','Termin wpisany wcześniej',inp('when',d)):'')+fld('place','Miejsce zajęć',inp('place',d,'placeholder="Opcjonalnie, np. studio, sala 2"'))+photoField('Zdjęcie grupy',d,busy,1)+fld('note','Notatka',area('note',d,'placeholder="Opcjonalnie"'))+(ctx.id?'<button class="lk" data-a="askDelGroup">Usuń grupę</button>':''),
   cancel:dropAdded,
@@ -277,11 +306,11 @@ const SH={
   async save({d,ctx}){const t=one('trainings',ctx.id);if(!t)return 'Tego treningu już nie ma.';if(t.done&&!d.doneAt)return 'Wybierz datę wykonania.';if(t.done&&d.doneAt>today())return 'Data wykonania nie może być w przyszłości.';const l=plan(t.groupId,t.subId).filter(x=>x.id!==t.id);l.splice(+d.pos-1,0,t);
    const w=[];l.forEach((x,i)=>{const o=x.id===t.id?{topic:d.topic.trim(),date:d.date,warmup:d.warmup.trim(),note:d.note.trim(),order:i,...(t.done?{doneAt:d.doneAt}:{})}:{order:i};if(x.id===t.id||x.order!==i)w.push(patch('trainings',x.id,o))});return(await Promise.all(w)).every(Boolean)}},
  lib:{t:s=>s.ctx.id?'Edytuj pozycję':'Nowa pozycja',ok:'Zapisz',h:({d,ctx,busy})=>`<div class="f"><span class="lab">Rodzaj</span><div class="seg">${kinds().map(([k,n])=>`<button data-a="type" data-v="${esc(k)}" aria-pressed="${d.type===k}">${esc(n)}</button>`).join('')}<button class="new" data-a="newKind">+ Nowy rodzaj</button></div>${TY[d.type]||!one('kinds',d.type)?'':`<button class="lk" data-a="editKind" data-v="${esc(d.type)}">Zmień lub usuń „${esc(kindName(d.type))}”</button>`}</div>`+fld('name','Nazwa',inp('name',d))+
-  photoField('Screeny i zdjęcia',d,busy,99)+`
+  photoField('Screeny i zdjęcia',d,busy==='v'?false:busy,99)+`<div class="f"><span class="lab">Filmiki z telefonu</span><div class="phs">${d.videos.map((p,i)=>`<div><img alt="Filmik ${i+1}" ${pic(p,'t')}><span class="pl">${ic('<path d="M8 5l11 7-11 7z" fill="currentColor"/>',26)}</span><button data-a="rmVideo" data-v="${i}" aria-label="Usuń filmik ${i+1}">${ic(I.x,20)}</button></div>`).join('')}<label for="f-vid">${busy==='v'?'Dodaję…':'Dodaj filmik'}<input id="f-vid" type="file" accept="video/*" ${busy?'disabled':''}></label></div><p class="sm mut" style="margin-top:6px">Do ${VMAX} MB. Filmiki zajmują miejsce w telefonie, więc dłuższe lepiej dodać jako link.</p></div>`+`
   <div class="f"><span class="lab">Linki do filmików</span>${d.links.map((u,i)=>`<input id="f-link${i}" data-f="links" data-i="${i}" type="url" inputmode="url" autocapitalize="off" autocomplete="off" aria-label="Link ${i+1}" placeholder="Wklej link, np. z Instagrama" value="${esc(u)}" style="margin-bottom:8px">`).join('')}<button class="lk" data-a="addLink">Dodaj kolejny link</button></div>`+
   fld('levelId','Poziom',`<select id="f-levelId" data-f="levelId"><option value="">Bez poziomu</option>${levels().map(l=>`<option value="${esc(l.id)}" ${l.id===d.levelId?'selected':''}>${esc(l.name)}</option>`).join('')}</select>`)+fld('note','Opis',area('note',d,'placeholder="Opcjonalnie, np. chwyt, wejście, na co uważać"')+'</div><div class="f"><label for="f-drill">Wprawka</label>'+area('drill',d,'placeholder="Opcjonalnie, np. co przećwiczyć przed figurą"'))+(ctx.id?'<button class="lk" data-a="askDelLib">Usuń z biblioteki</button>':''),
-  async save(s){const{d,ctx}=s;if(s.busy)return 'Poczekaj, aż zdjęcie się doda.';const name=d.name.trim();if(!name)return 'Wpisz nazwę.';const links=[];for(const u of d.links)if(u.trim()){const n=normUrl(u);if(!n)return 'Ten link wygląda na niepełny: '+u.trim();links.push(n)}
-   const o={name,type:d.type,photos:d.photos,links,levelId:d.levelId,note:d.note.trim(),drill:d.drill.trim()},id=ctx.id||uid();const old=ctx.id?(one('library',id)?.photos||[]):[];
+  async save(s){const{d,ctx}=s;if(s.busy)return 'Poczekaj, aż plik się doda.';const name=d.name.trim();if(!name)return 'Wpisz nazwę.';const links=[];for(const u of d.links)if(u.trim()){const n=normUrl(u);if(!n)return 'Ten link wygląda na niepełny: '+u.trim();links.push(n)}
+   const o={name,type:d.type,photos:d.photos,videos:d.videos,links,levelId:d.levelId,note:d.note.trim(),drill:d.drill.trim()},id=ctx.id||uid();const was=one('library',id),old=[...(was?.photos||[]),...(was?.videos||[])];
    const ok=await(ctx.id?patch('library',id,o):create('library',id,o));if(ok){dropUnused(old,d);
     const par=stack[stack.length-2];if(!ctx.id&&par?.kind==='pick'&&(par.kind2==='exercise')===(d.type==='exercise')){par.d.sel.push(id);par.d.q='';draw(par)}}return ok},
   cancel:dropAdded},
@@ -304,14 +333,18 @@ const SH={
   async save({d}){for(const l of d.l){if(!l.name.trim()||l.subs.some(s=>!s.name.trim()))return 'Uzupełnij puste nazwy albo je usuń.';if(!l.subs.length)return `Dodaj co najmniej jeden podpoziom w ${l.name}.`}
    const w=[],cur=levels();d.l.forEach((l,i)=>{const o={name:l.name.trim(),order:i,subs:l.subs.map(s=>({id:s.id,name:s.name.trim()}))},c=cur.find(x=>x.id===l.id);if(!c)w.push(create('levels',l.id,o));else if(JSON.stringify([c.name,c.order,c.subs.map(s=>[s.id,s.name])])!==JSON.stringify([o.name,o.order,o.subs.map(s=>[s.id,s.name])]))w.push(patch('levels',l.id,o))});
    for(const c of cur)if(!d.l.some(l=>l.id===c.id))w.push(del('levels',c.id));return(await Promise.all(w)).every(Boolean)}},
- backup:{t:()=>'Kopia zapasowa',h:({d})=>`<h3>Zrób kopię</h3><p style="margin:8px 0 14px">Wszystkie grupy, treningi (także własne), biblioteka i zdjęcia w jednym pliku. Zapisz go w Plikach, najlepiej na iCloud Drive.</p><button class="pri wide" data-a="saveBackup" ${d.file?'':'disabled'}>${d.file?`Zapisz plik (${(d.file.size/1048576).toLocaleString('pl-PL',{maximumFractionDigits:1,minimumFractionDigits:1})} MB)`:d.bad?'Nie udało się przygotować kopii':'Przygotowuję plik…'}</button><p class="mut" style="margin-top:10px">${M.backup?'Ostatnia kopia: '+new Date(M.backup).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}):'Nie ma jeszcze żadnej kopii.'}</p>
+ backup:{t:()=>'Kopia zapasowa',h:({d})=>`<h3>Zrób kopię</h3><p style="margin:8px 0 14px">Wszystkie grupy, treningi (także własne), biblioteka, zdjęcia i filmiki w jednym pliku. Zapisz go w Plikach, najlepiej na iCloud Drive.</p><button class="pri wide" data-a="saveBackup" ${d.file?'':'disabled'}>${d.file?`Zapisz plik (${(d.file.size/1048576).toLocaleString('pl-PL',{maximumFractionDigits:1,minimumFractionDigits:1})} MB)`:d.bad?'Nie udało się przygotować kopii':'Przygotowuję plik…'}</button><p class="mut" style="margin-top:10px">${d.vids?`<label for="f-novid" style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:500"><input id="f-novid" type="checkbox" ${d.noVid?'':'checked'} style="appearance:auto;-webkit-appearance:auto;width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--field)">Dołącz filmiki z telefonu</label>`:''}${M.backup?'Ostatnia kopia: '+new Date(M.backup).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}):'Nie ma jeszcze żadnej kopii.'}</p>
   <h3 style="margin-top:34px">Wczytaj kopię</h3><p style="margin:8px 0 14px">Na nowym telefonie albo po usunięciu aplikacji. Kopia zastąpi wszystko, co jest teraz w aplikacji.</p><label class="sec wide" for="f-restore" style="position:relative;cursor:pointer">${d.reading?'Wczytuję…':'Wybierz plik kopii'}<input id="f-restore" type="file" accept=".json,application/json" ${d.reading?'disabled':''}></label>`},
+ menu:{h:()=>`<div class="mt"><h2>Menu</h2><button data-a="close" aria-label="Zamknij menu" style="width:44px">${ic(I.x)}</button></div>${needBackup()?`<div class="box"><p>${M.backup?'Ostatnia kopia zapasowa ma ponad dwa tygodnie.':'Nie masz jeszcze kopii zapasowej. Dane są tylko w tym telefonie.'}</p><button class="lk" data-a="menuGo" data-v="backup">Zrób kopię</button></div>`:''}<button data-a="menuGo" data-v="backup">Kopia zapasowa</button><button data-a="menuGo" data-v="levels">Edytuj poziomy</button>
+ <div class="opt"><span class="lab">Język</span><div class="seg">${LANGS.map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('')}</div></div>
+ <div class="opt"><span class="lab">Kolor aplikacji</span><div class="sw">${COLORS.map(([k,n,c])=>`<button data-a="ui" data-k="color" data-v="${k}" aria-pressed="${(UI.color||'malina')===k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
+ <div class="opt"><span class="lab">Tło</span><div class="seg">${[['','Jak w telefonie'],['light','Jasne'],['dark','Ciemne']].map(([k,n])=>`<button data-a="ui" data-k="mode" data-v="${k}" aria-pressed="${(UI.mode||'')===k}">${n}</button>`).join('')}</div></div><p class="mut" style="font-size:13px;margin-top:12px;opacity:.8">Wersja ${VER}</p>`},
  ask:{h:({ctx})=>`<h2 style="margin-bottom:10px">${esc(ctx.h)}</h2><p>${esc(ctx.p)}</p><div class="stackb"><button class="pri" data-a="yes">${esc(ctx.b)}</button><button class="sec" data-a="close">Anuluj</button></div>`}
 };
-function draw(s){const k=SH[s.kind],sc=s.el.querySelector('.sb')?.scrollTop||0;
- s.el.innerHTML=s.kind==='ask'?k.h(s):`<header><button data-a="close">${k.ok?'Anuluj':'Zamknij'}</button><h2>${esc(k.t(s))}</h2>${k.ok?`<button class="lk" data-a="save">${typeof k.ok==='function'?k.ok(s):k.ok}</button>`:'<span></span>'}</header><div class="sb"><p class="err" role="alert" hidden></p>${k.h(s)}</div>`;
- const b=s.el.querySelector('.sb');if(b)b.scrollTop=sc}
-function open(kind,ctx={},d={},kind2){const el=document.createElement('dialog');if(kind==='ask')el.className='ask';const s={kind,ctx,d,kind2,el};stack.push(s);draw(s);document.body.append(el);
+function draw(s){const k=SH[s.kind],sc=s.el.querySelector('.sb')?.scrollTop||0,ms=s.el.scrollTop;
+ s.el.innerHTML=s.kind==='ask'||s.kind==='menu'?k.h(s):`<header><button data-a="close">${k.ok?'Anuluj':'Zamknij'}</button><h2>${esc(k.t(s))}</h2>${k.ok?`<button class="lk" data-a="save">${typeof k.ok==='function'?k.ok(s):k.ok}</button>`:'<span></span>'}</header><div class="sb"><p class="err" role="alert" hidden></p>${k.h(s)}</div>`;
+ const b=s.el.querySelector('.sb');if(b)b.scrollTop=sc;else s.el.scrollTop=ms}
+function open(kind,ctx={},d={},kind2){const el=document.createElement('dialog');if(kind==='ask'||kind==='menu')el.className=kind;if(kind==='menu')el.onclick=e=>{if(e.target===el)A.close()};const s={kind,ctx,d,kind2,el};stack.push(s);draw(s);document.body.append(el);
  el.addEventListener('cancel',e=>{e.preventDefault();if(topS()===s)A.close()});el.showModal();el.tabIndex=-1;el.focus();document.documentElement.style.overflow='hidden'}
 const topS=()=>stack[stack.length-1];
 function pop(){const s=stack.pop();s.el.close();s.el.remove();if(stack.length){const t=topS();if(t.kind==='view'||t.kind==='item')draw(t)}else document.documentElement.style.overflow=''}
@@ -321,7 +354,9 @@ const fail=(s,m)=>{const e=s.el.querySelector('.err');if(!e)return;e.textContent
 const targets=()=>[ME,...all('groups').sort(byName)];
 const gOpts=(v,skip)=>targets().filter(g=>g.id!==skip).map(g=>`<option value="${esc(g.id)}" ${g.id===v?'selected':''}>${esc([g.name,subName(g.subId)].filter(Boolean).join(', '))}</option>`).join('');
 const copyOf=(t,g,order)=>({groupId:g.id,subId:g.subId,order,topic:t.topic||'',date:'',warmup:t.warmup||'',note:t.note||'',done:false,doneAt:'',items:(t.items||[]).map(i=>({...i,uid:uid(),done:false}))});
-const libDraft=(l={})=>({type:l.type||'figure',name:l.name||'',photos:[...(l.photos||[])],links:l.links?.length?[...l.links]:[''],levelId:l.levelId||'',note:l.note||'',drill:l.drill||'',added:[]});
+const swapBtn=s=>{const t=document.createElement('template');t.innerHTML=SH.backup.h(s);s.el.querySelector('[data-a=saveBackup]').replaceWith(t.content.querySelector('[data-a=saveBackup]'))};
+async function prep(s){const run=s.run=(s.run||0)+1;s.d.file=null;s.d.bad=false;swapBtn(s);let r;try{r=await makeBackup(s.d.noVid)}catch{r={bad:true}}if(s.closed||s.run!==run)return;Object.assign(s.d,r);swapBtn(s)}
+const libDraft=(l={})=>({type:l.type||'figure',name:l.name||'',photos:[...(l.photos||[])],videos:[...(l.videos||[])],links:l.links?.length?[...l.links]:[''],levelId:l.levelId||'',note:l.note||'',drill:l.drill||'',added:[]});
 const setItems=(id,f)=>{const t=one('trainings',id);if(t)patch('trainings',id,{items:f([...(t.items||[])])})};
 const usedSub=id=>all('groups').some(g=>g.subId===id)||all('trainings').some(t=>t.subId===id);
 const A={
@@ -351,6 +386,7 @@ const A={
   if(n||self)return fail(s,'Ten rodzaj jest używany w bibliotece, więc nie można go usunąć. Najpierw zmień rodzaj tych pozycji i zapisz je.');if(await del('kinds',id)){if(topS()===s)pop();if(par?.kind==='lib'&&!par.closed){par.d.type='figure';draw(par)}}},
  type(e){const s=topS();s.d.type=e.v;draw(s)},addLink(){const s=topS();s.d.links.push('');draw(s);s.el.querySelector('#f-link'+(s.d.links.length-1)).focus()},
  addSlot(){const s=topS();s.d.slots.push({d:'',h:''});draw(s)},rmSlot(e){const s=topS();s.d.slots.splice(+e.i,1);if(!s.d.slots.length)s.d.slots.push({d:'',h:''});draw(s)},
+ rmVideo(e){const s=topS();s.d.videos.splice(+e.v,1);draw(s)},
  rmPhoto(e){const s=topS();s.d.photos.splice(+e.v,1);draw(s)},
  addLv(){const s=topS();s.d.l.push({id:uid(),name:'',subs:[{id:uid(),name:''}]});draw(s);s.el.querySelector('#l'+(s.d.l.length-1)).focus()},
  addSub(e){const s=topS(),l=s.d.l[e.i];l.subs.push({id:uid(),name:l.name?l.name+' '+(l.subs.length+1):''});draw(s)},
@@ -358,8 +394,11 @@ const A={
  rmLv(e){const s=topS(),l=s.d.l[e.i];if(l.subs.some(x=>usedSub(x.id)))return fail(s,`${l.name} ma grupy lub zapisane treningi, więc nie można go usunąć. Możesz zmienić nazwę.`);s.d.l.splice(e.i,1);draw(s)},
  askDelGroup(){const id=topS().ctx.id,n=all('trainings').filter(t=>t.groupId===id).length;open('ask',{do:'group',id,h:'Usunąć grupę?',p:n?`Razem z nią usuniesz ${plural(n,'trening','treningi','treningów')}, także z historii. Tego nie da się cofnąć.`:'Tego nie da się cofnąć.',b:'Usuń grupę'})},
  askDelTraining(){open('ask',{do:'training',id:topS().ctx.id,h:'Usunąć trening?',p:'Kolejne treningi przesuną się o jeden numer. Figury i ćwiczenia zostaną w bibliotece.',b:'Usuń trening'})},
- askDelLib(){open('ask',{do:'lib',id:topS().ctx.id,h:'Usunąć z biblioteki?',p:'Zdjęcia, linki i opis znikną na stałe. W rozpisanych treningach zostanie sama nazwa.',b:'Usuń'})},
- async backup(){if(!can())return;await Promise.all([...pend.values()].map(e=>e.run));open('backup');const s=topS();try{Object.assign(s.d,await makeBackup())}catch{s.d.bad=true}if(!s.closed){const t=document.createElement('template');t.innerHTML=SH.backup.h(s);s.el.querySelector('[data-a=saveBackup]').replaceWith(t.content.querySelector('[data-a=saveBackup]'))}},
+ askDelLib(){open('ask',{do:'lib',id:topS().ctx.id,h:'Usunąć z biblioteki?',p:'Zdjęcia, filmiki, linki i opis znikną na stałe. W rozpisanych treningach zostanie sama nazwa.',b:'Usuń'})},
+ ui(e){UI[e.k]=e.v;paint();if(!saveUI())toast('Nie udało się zapamiętać ustawienia.');draw(topS())},
+ async lang(e){if(e.v===LANG)return A.close();UI.lang=e.v;if(!saveUI())return toast('Nie udało się zapamiętać ustawienia.');await Promise.all([...pend.values()].map(e=>e.run));location.replace(langUrl(e.v))},
+ menu(){open('menu')},menuGo(e){pop();A[e.v]()},
+ async backup(){if(!can())return;await Promise.all([...pend.values()].map(e=>e.run));open('backup',{},{vids:all('library').some(l=>l.videos?.length)});prep(topS())},
  async saveBackup(){const s=topS(),{file,at}=s.d;let shared=false;
   if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});shared=true}catch(e){if(e?.name==='AbortError')return}}
   if(!shared){const a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
@@ -369,7 +408,7 @@ const A={
   if(w==='group'){const ph=one('groups',id)?.photos||[];go('grupy');const r=await Promise.all(all('trainings').filter(t=>t.groupId===id).map(t=>del('trainings',t.id)));if(r.every(Boolean)&&await del('groups',id))for(const p of ph)assets?.delete(p).catch(()=>{})}
   if(w==='lib'){const l=one('library',id);
    const r=await Promise.all(all('trainings').filter(t=>(t.items||[]).some(i=>i.ref===id&&(i.name!==l.name||i.type!==l.type))).map(t=>patch('trainings',t.id,{items:t.items.map(i=>i.ref===id?{...i,name:l.name,type:l.type}:i)})));
-   if(r.every(Boolean)&&await del('library',id))for(const p of l.photos||[])assets?.delete(p).catch(()=>{})}},
+   if(r.every(Boolean)&&await del('library',id))for(const p of [...(l.photos||[]),...(l.videos||[])])assets?.delete(p).catch(()=>{})}},
  close(){const s=topS();if(s.saving)return;s.closed=true;SH[s.kind].cancel?.(s);pop()},
  async save(e,b){const s=topS();if(s.saving||!can())return;s.saving=true;b.disabled=true;let r;try{r=await SH[s.kind].save(s)}catch{r=false}s.saving=false;
   if(r===true){if(topS()===s)pop();render()}else{b.disabled=false;fail(s,typeof r==='string'?r:'Nie udało się zapisać w telefonie. Zamknij aplikację, otwórz ją i spróbuj ponownie.')}}
@@ -381,7 +420,18 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.valu
  if(s.kind==='pick')s.el.querySelector('#plist').innerHTML=pickList(s)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('dialog input:not([type=search])')){e.preventDefault();topS().el.querySelector('[data-a=save]')?.click()}});
 async function shrink(f,max=1600){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return await new Promise((r,n)=>c.toBlob(b=>b?r(b):n(new Error('blob')),'image/jpeg',.84))}finally{URL.revokeObjectURL(u)}}
-document.addEventListener('change',async e=>{if(e.target.id==='f-restore'){const s=topS(),file=e.target.files[0];if(!file)return;s.d.reading=true;draw(s);let b;try{b=await readBackup(file)}catch{}s.d.reading=false;if(s.closed)return;draw(s);
+// Miniatura filmu; gdy telefon nie da klatki, rysujemy zastępczą.
+async function poster(f){const c=document.createElement('canvas'),x=c.getContext('2d'),u=URL.createObjectURL(f),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+ const ev=(n,ms)=>new Promise((ok,no)=>{v.addEventListener(n,ok,{once:true});v.addEventListener('error',()=>no(new Error('video')),{once:true});setTimeout(()=>no(new Error('czas')),ms)});let ok=false,bad=false;
+ try{const p=ev('loadeddata',7000);v.src=u;v.load();await p;const q=ev('seeked',3000);v.currentTime=Math.min(1,(isFinite(v.duration)?v.duration:1)/3);await q;if(v.videoWidth){const k=Math.min(1,480/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);x.drawImage(v,0,0,c.width,c.height);ok=true}}catch{bad=!!v.error}
+ v.removeAttribute('src');v.load();URL.revokeObjectURL(u);if(bad)throw new Error('format');if(!ok){c.width=c.height=360;x.fillStyle='#4b243a';x.fillRect(0,0,360,360)}
+ return new Promise((r,n)=>c.toBlob(b=>b?r(b):n(new Error('blob')),'image/jpeg',.82))}
+async function addVideo(f){const s=topS();if(f.size>VMAX*1048576)return fail(s,`Ten filmik ma ${Math.round(f.size/1048576)} MB, a limit to ${VMAX} MB. Skróć go w aplikacji Zdjęcia albo dodaj link.`);s.busy='v';draw(s);let bad='';
+ let t;try{t=await poster(f)}catch{bad='Telefon nie może odtworzyć tego pliku. Wybierz inny filmik.'}
+ if(t)try{const r=await assets.uploadVideo(f,t);if(s.closed)assets.delete(r.id).catch(()=>{});else{s.d.videos.push(r.id);s.d.added.push(r.id)}}catch(x){bad='Filmik się nie zapisał. Prawdopodobnie brakuje miejsca w telefonie.'}
+ s.busy=false;if(!s.closed){draw(s);if(bad)fail(s,bad)}}
+document.addEventListener('change',async e=>{if(e.target.id==='f-vid'){const f=e.target.files[0];if(f)addVideo(f);return}if(e.target.id==='f-novid'){const s=topS();s.d.noVid=!e.target.checked;prep(s);return}
+ if(e.target.id==='f-restore'){const s=topS(),file=e.target.files[0];if(!file)return;s.d.reading=true;draw(s);let b;try{b=await readBackup(file)}catch{}s.d.reading=false;if(s.closed)return;draw(s);
  if(!b)return fail(s,'To nie jest pełny plik kopii z tej aplikacji.');s.d.res={file,b};const n=p=>b.docs.filter(([k])=>k.startsWith(p)).length,dt=new Date(b.date);
  open('ask',{do:'restore',h:'Wczytać tę kopię?',p:`Kopia${isNaN(dt)?'':' z '+dt.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'})}: ${plural(n('groups/'),'grupa','grupy','grup')}, ${plural(n('trainings/'),'trening','treningi','treningów')}, ${plural(n('library/'),'pozycja','pozycje','pozycji')} w bibliotece. Zastąpi wszystko, co jest teraz w aplikacji.`,b:'Wczytaj kopię'});return}
  if(e.target.id!=='f-file')return;const s=topS(),fs=[...e.target.files];if(!fs.length)return;s.busy=true;draw(s);let bad='';
@@ -401,6 +451,6 @@ async function start(){render();
 if('serviceWorker'in navigator){const first=!navigator.serviceWorker.controller;
  if(!first)navigator.serviceWorker.addEventListener('controllerchange',()=>{newVer=true;if(db)render()});
  navigator.serviceWorker.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).then(()=>navigator.serviceWorker.ready).then(()=>{if(first&&!inTab)toast('Gotowe. Aplikacja działa teraz bez internetu.')}).catch(()=>{})}
-inTab?gate():start();
+paint();inTab?gate():start();
 }
 </script></body></html>
