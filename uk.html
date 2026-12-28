@@ -94,7 +94,7 @@ input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;height:calc(100% - env(safe-area-inset-top,0px) - 24px);max-height:none;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;overflow:hidden}
 dialog:focus-visible{outline:0}dialog::backdrop{background:#2a0a1899}dialog[open]{display:flex;flex-direction:column}
 dialog.ask{height:auto;margin:auto;width:calc(100% - 36px);max-width:420px;border-radius:22px;padding:24px}
-dialog header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
+dialog header{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
 dialog header h2{font-size:18px;text-align:center}dialog header>:last-child{justify-self:end}dialog header>:first-child{justify-self:start}
 dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48px + env(safe-area-inset-bottom,0px));flex:1}
 .phs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.phs>*{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}.phs img{width:100%;height:100%;object-fit:cover}
@@ -119,6 +119,7 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 /* Stały kolor każdego rodzaju, niezależny od motywu; c0-c3 to rodzaje własne. */
 .k-figure{--kb:light-dark(#ffe0ea,#4a1629);--kc:light-dark(#a30d45,#ff9dbb)}.k-static{--kb:light-dark(#d8f1fb,#0f3445);--kc:light-dark(#0b5c7d,#86d6f5)}.k-spin{--kb:light-dark(#dfe8ff,#1b2d5c);--kc:light-dark(#2148a8,#a9c2ff)}.k-combo{--kb:light-dark(#eee2ff,#36205a);--kc:light-dark(#6426ad,#d0b0ff)}.k-drop{--kb:light-dark(#ffe6d3,#4a2611);--kc:light-dark(#93400a,#ffb583)}.k-exercise{--kb:light-dark(#dcf4e0,#17391f);--kc:light-dark(#1b6531,#93dfa5)}.k-c0{--kb:light-dark(#fbeeb8,#40340c);--kc:light-dark(#6b5200,#f0d264)}.k-c1{--kb:light-dark(#d5f3ee,#0e3936);--kc:light-dark(#08605a,#7fe0d3)}.k-c2{--kb:light-dark(#fbe0fa,#46184a);--kc:light-dark(#8a1f86,#f5a6ef)}.k-c3{--kb:light-dark(#ece5dc,#3a3026);--kc:light-dark(#614a30,#dcc5a6)}
 .k.k{background:var(--kb);color:var(--kc)}.k.k[aria-pressed=true]{background:var(--kc);color:var(--kb)}img.k.k{box-sizing:border-box;border:3px solid var(--kc)}.kt.kt{color:var(--kc);font-weight:700}
+dialog header button{white-space:nowrap;flex:none}dialog header h2{min-width:0;overflow-wrap:normal;hyphens:none}@media(max-width:360px){dialog header button{font-size:14px}dialog header h2{font-size:16px}}
 dialog.menu{max-height:none;overflow-y:auto}
 </style></head><body>
 <div id="app"><header class="top"><div class="w"><h1>Мої групи</h1><p>Завантажую твої тренування…</p></div></header></div>
@@ -127,7 +128,7 @@ dialog.menu{max-height:none;overflow-y:auto}
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='18';let newVer=false;
+const VER='19';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -308,6 +309,17 @@ function render(){const[r,id]=route(),key=r+(id||'');
  if(lastR===key){$('#app').querySelectorAll('.chips').forEach((x,i)=>x.scrollLeft=pos[i]||0);if(f)$('#app').querySelector(f)?.focus({preventScroll:true})}else scrollTo(0,0);
  lastR=key}
 
+/* ---------- sugestie ---------- */
+// Kod funkcji: prywatne repo planer-sugestie. Wiadomości czekają w telefonie, aż serwer potwierdzi odbiór.
+const SUG='https://europe-west1-planer-sugestie.cloudfunctions.net/sugestia',SQ='planer-sugestie';
+const sugQ=()=>{try{const q=JSON.parse(localStorage.getItem(SQ));return Array.isArray(q)?q:[]}catch{return[]}},sugSet=q=>{try{localStorage.setItem(SQ,JSON.stringify(q));return true}catch{return false}};
+const phone=()=>{const u=navigator.userAgent,m=/(iPhone|iPad).*? OS (\d+)[_.](\d+)/.exec(u);if(m)return m[1]+' '+m[2]+'.'+m[3];const a=/Android (\d+)/.exec(u);return a?'Android '+a[1]:'komputer'};
+let sugRun=null,sugAt=0;
+async function sugLoop(){for(const x of sugQ()){let c=0;try{c=(await fetch(SUG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x),signal:AbortSignal.timeout?.(15000)})).status}catch{}
+ if(c!==200&&c!==201&&c!==400)return;sugSet(sugQ().filter(y=>y.id!==x.id))}}
+async function sugSend(now){if(sugRun){await sugRun;if(!now)return}if(!sugQ().length||!now&&Date.now()-sugAt<6e4)return;sugAt=Date.now();sugRun=sugLoop();try{await sugRun}finally{sugRun=null}}
+addEventListener('online',()=>sugSend());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sugSend()});
+
 /* ---------- okna ---------- */
 const stack=[];
 const fld=(n,l,h)=>`<div class="f"><label for="f-${n}">${l}</label>${h}</div>`;
@@ -371,10 +383,12 @@ const SH={
  backup:{t:()=>'Резервна копія',h:({d})=>`<h3>Створити копію</h3><p style="margin:8px 0 14px">Усі групи, тренування (також власні), бібліотека, фото та відео в одному файлі. Збережи його у «Файлах», найкраще в iCloud Drive.</p><button class="pri wide" data-a="saveBackup" ${d.file?'':'disabled'}>${d.file?`Зберегти файл (${(d.file.size/1048576).toLocaleString('uk-UA',{maximumFractionDigits:1,minimumFractionDigits:1})} MB)`:d.bad?'Не вдалося підготувати копію':'Готую файл…'}</button><p class="mut" style="margin-top:10px">${d.vids?`<label for="f-novid" style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:500"><input id="f-novid" type="checkbox" ${d.noVid?'':'checked'} style="appearance:auto;-webkit-appearance:auto;width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--field)">Додати відео з телефону</label>`:''}${M.backup?'Остання копія: '+new Date(M.backup).toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'}):'Ще немає жодної копії.'}</p>
   <h3 style="margin-top:34px">Відновити копію</h3><p style="margin:8px 0 14px">На новому телефоні або після видалення застосунку. Копія замінить усе, що зараз є в застосунку.</p><label class="sec wide" for="f-restore" style="position:relative;cursor:pointer">${d.reading?'Завантажую…':'Вибрати файл копії'}<input id="f-restore" type="file" accept=".json,application/json" ${d.reading?'disabled':''}></label>`},
  tour:{cancel(){UI.tour=1;saveUI()},h:({d})=>{const[t,p,v]=TOUR[d.i],end=d.i===TOUR.length-1;return `<div class="tv" ${d.i?'aria-hidden="true"':''}>${v()}</div><div class="tb"><h2 tabindex="-1">${t}</h2><p>${p}</p>${d.i?'':`<div class="opt"><div class="seg">${LANGS.map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('')}</div></div>`}<div class="dots" role="img" aria-label="Крок ${d.i+1} / ${TOUR.length}">${TOUR.map((_,i)=>`<i class="${i===d.i?'on':''}"></i>`).join('')}</div><div class="tn">${d.i?'<button class="sec" data-a="tour" data-v="-1">Назад</button>':'<button class="sec" data-a="close">Пропустити</button>'}<button class="pri" data-a="${end?'close':'tour'}" data-v="1">${end?'Почнімо':'Далі'}</button></div></div>`}},
- menu:{h:()=>`<div class="mt"><h2>Меню</h2><button data-a="close" aria-label="Закрити меню" style="width:44px">${ic(I.x)}</button></div>${needBackup()?`<div class="box warn"><i class="dot"></i><p>${M.backup?'Останній резервній копії понад два тижні.':'У тебе ще немає резервної копії. Дані є лише на цьому телефоні.'}</p><button class="lk" data-a="menuGo" data-v="backup">Створити копію</button></div>`:''}<button data-a="menuGo" data-v="backup">Резервна копія</button><button data-a="menuGo" data-v="levels">Редагувати рівні</button><button data-a="menuGo" data-v="tourOpen">Знайомство із застосунком</button>
+ menu:{h:()=>`<div class="mt"><h2>Меню</h2><button data-a="close" aria-label="Закрити меню" style="width:44px">${ic(I.x)}</button></div>${needBackup()?`<div class="box warn"><i class="dot"></i><p>${M.backup?'Останній резервній копії понад два тижні.':'У тебе ще немає резервної копії. Дані є лише на цьому телефоні.'}</p><button class="lk" data-a="menuGo" data-v="backup">Створити копію</button></div>`:''}<button data-a="menuGo" data-v="backup">Резервна копія</button><button data-a="menuGo" data-v="levels">Редагувати рівні</button><button data-a="menuGo" data-v="tourOpen">Знайомство із застосунком</button><button data-a="menuGo" data-v="sug">Надіслати пропозицію</button>
  <div class="opt"><span class="lab">Мова</span><div class="seg">${LANGS.map(([k,n])=>`<button data-a="lang" data-v="${k}" lang="${k}" aria-pressed="${k===LANG}">${n}</button>`).join('')}</div></div>
  <div class="opt"><span class="lab">Колір застосунку</span><div class="sw">${COLORS.map(([k,n,c])=>`<button data-a="ui" data-k="color" data-v="${k}" aria-pressed="${(UI.color||'malina')===k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
  <div class="opt"><span class="lab">Тло</span><div class="seg">${[['','Як у телефоні'],['light','Світле'],['dark','Темне']].map(([k,n])=>`<button data-a="ui" data-k="mode" data-v="${k}" aria-pressed="${(UI.mode||'')===k}">${n}</button>`).join('')}</div></div><p class="ver mut" style="font-size:13px;margin-top:12px;opacity:.8">Версія ${VER}</p>`},
+ sug:{t:()=>'Надіслати пропозицію',ok:'Надіслати',h:({d})=>`<div class="f"><span class="lab">Про що йдеться</span><div class="seg">${[['pomysl','Ідея'],['blad','Щось не працює']].map(([k,n])=>`<button data-a="sugKind" data-v="${k}" aria-pressed="${d.kind===k}">${n}</button>`).join('')}</div></div>`+fld('text','Повідомлення',area('text',d,'maxlength="2000" rows="7" placeholder="Напиши, що змінити або що відбувається"'))+`<p class="sm mut">Автор застосунку отримає це повідомлення, версію застосунку, мову й тип телефона. Дані про групи й тренування залишаються в тебе.</p>`+(sugQ().length?`<p class="sm mut" style="margin-top:10px">Попередні повідомлення чекають на надсилання: ${sugQ().length}</p>`:''),
+  async save({d}){const text=d.text.trim();if(!text)return 'Напиши повідомлення.';const id=uid();if(!sugSet([...sugQ(),{id,rodzaj:d.kind,tekst:text,wersja:VER,jezyk:LANG,telefon:phone(),kiedy:Date.now()}]))return 'Не вдалося зберегти повідомлення.';await sugSend(true);toast(sugQ().some(x=>x.id===id)?'Збережено. Надішлеться, коли буде з’єднання.':'Надіслано. Дякую!');return true}},
  ask:{h:({ctx})=>`<h2 style="margin-bottom:10px">${esc(ctx.h)}</h2><p>${esc(ctx.p)}</p><div class="stackb"><button class="pri" data-a="yes">${esc(ctx.b)}</button><button class="sec" data-a="close">Скасувати</button></div>`}
 };
 function draw(s){const k=SH[s.kind],sc=s.el.querySelector('.sb')?.scrollTop||0,ms=s.el.scrollTop;
@@ -421,6 +435,7 @@ const A={
  async defAdd(){if(!can())return;try{const m=defMiss();if(!m.length)return;await local.many(m);toast('Приклади вже в бібліотеці.')}catch{toast('Не вдалося додати позиції.')}},
  async rmKind(){const s=topS(),id=s.ctx.id,par=stack[stack.length-2],n=all('library').filter(l=>l.type===id&&l.id!==par?.ctx.id).length,self=par?.ctx.id&&one('library',par.ctx.id)?.type===id;
   if(n||self)return fail(s,'Цей тип використовується в бібліотеці, тому його не можна видалити. Спочатку зміни тип цих позицій і збережи їх.');if(await del('kinds',id)){if(topS()===s)pop();if(par?.kind==='lib'&&!par.closed){par.d.type='figure';draw(par)}}},
+ sug(){open('sug',{},{kind:'pomysl',text:''})},sugKind(e){const s=topS();s.d.kind=e.v;draw(s)},
  type(e){const s=topS();s.d.type=e.v;draw(s)},libLevel(e){const s=topS();s.d.levelId=e.v;draw(s)},addLink(){const s=topS();s.d.links.push('');draw(s);s.el.querySelector('#f-link'+(s.d.links.length-1)).focus()},
  addSlot(){const s=topS();s.d.slots.push({d:'',h:''});draw(s)},rmSlot(e){const s=topS();s.d.slots.splice(+e.i,1);if(!s.d.slots.length)s.d.slots.push({d:'',h:''});draw(s)},
  rmVideo(e){const s=topS();s.d.videos.splice(+e.v,1);draw(s)},
@@ -496,6 +511,6 @@ if('serviceWorker'in navigator){const first=!navigator.serviceWorker.controller;
 // Starsze instalacje: gdy iOS skraca ekran, dolne menu przysuwamy do jego krawędzi.
 const fit=()=>document.documentElement.classList.toggle('short',navigator.standalone===true&&innerHeight>innerWidth&&screen.height-innerHeight>=40&&getComputedStyle(document.body,'::before').height!=='0px');
 addEventListener('resize',()=>{fit();fitNames()});fit();document.fonts?.ready.then(fitNames);document.fonts?.addEventListener?.('loadingdone',fitNames);
-paint();inTab?gate():start();
+paint();inTab?gate():start();sugSend();
 }
 </script></body></html>

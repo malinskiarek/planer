@@ -1207,6 +1207,58 @@
   "Przykładowe pozycje są w bibliotece.": [
    "Sample items are in the library.",
    "Приклади вже в бібліотеці."
+  ],
+  "Zgłoś sugestię": [
+   "Send a suggestion",
+   "Надіслати пропозицію"
+  ],
+  "Wyślij": [
+   "Send",
+   "Надіслати"
+  ],
+  "Czego dotyczy": [
+   "What is it about",
+   "Про що йдеться"
+  ],
+  "Pomysł": [
+   "Idea",
+   "Ідея"
+  ],
+  "Coś nie działa": [
+   "Something isn’t working",
+   "Щось не працює"
+  ],
+  "Wiadomość": [
+   "Message",
+   "Повідомлення"
+  ],
+  "Napisz, co zmienić albo co się dzieje": [
+   "Write what to change or what is happening",
+   "Напиши, що змінити або що відбувається"
+  ],
+  "Autor aplikacji dostanie tę wiadomość, wersję aplikacji, język i rodzaj telefonu. Dane o grupach i treningach zostają u Ciebie.": [
+   "The app’s author will get this message, the app version, language and type of phone. Data about groups and trainings stays with you.",
+   "Автор застосунку отримає це повідомлення, версію застосунку, мову й тип телефона. Дані про групи й тренування залишаються в тебе."
+  ],
+  "Starsze wiadomości czekają na wysłanie:": [
+   "Earlier messages waiting to be sent:",
+   "Попередні повідомлення чекають на надсилання:"
+  ],
+  "Napisz wiadomość.": [
+   "Write a message.",
+   "Напиши повідомлення."
+  ],
+  "Nie udało się zapisać wiadomości.": [
+   "Couldn’t save the message.",
+   "Не вдалося зберегти повідомлення."
+  ],
+  "Zapisane. Wyśle się samo, gdy będzie połączenie.": [
+   "Saved. It will be sent when there is a connection.",
+   "Збережено. Надішлеться, коли буде з’єднання."
+  ],
+  "Wysłane. Dziękuję!": [
+   "Sent. Thank you!",
+   "Надіслано. Дякую!"
   ]
  },
  "bez_zmian": [
@@ -1229,7 +1281,9 @@
   "treningów",
   "Fireman spin",
   "Ayesha",
-  "Basic 1"
+  "Basic 1",
+  "Android",
+  "Content-Type"
  ],
  "kod": {
   "en": [
