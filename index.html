@@ -14,7 +14,7 @@ const langUrl=l=>(l==='pl'?'index':l)+'.html'+location.hash;
 if(['pl','en','uk'].includes(UI.lang)&&UI.lang!==LANG)location.replace(langUrl(UI.lang));
 const paint=()=>{const d=document.documentElement;d.dataset.color=UI.color||'malina';if(UI.mode)d.dataset.theme=UI.mode;else delete d.dataset.theme;document.querySelector('meta[name=theme-color]').content=getComputedStyle(d).getPropertyValue('--hero').trim()||'#4b243a'};
 </script>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikona-tancerka-180.png"><link rel="icon" href="ikona-tancerka-180.png">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b13);--ink:light-dark(#2a0a18,#ffeaf0);--mut:light-dark(#76505f,#d3a9b8);--field:light-dark(#b80f4a,#7f0c36);--soft:light-dark(#ffe6ed,#371521);--line:light-dark(#efc6d3,#5a2a3b);--link:light-dark(#a80c42,#ff9dbb);--hero:#4b243a;--acc:#ffc53d;--dark:#2a0a18}
@@ -114,7 +114,7 @@ dialog.menu{max-height:calc(100% - env(safe-area-inset-top,0px) - 24px);overflow
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='10';let newVer=false;
+const VER='11';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
