@@ -3,14 +3,14 @@
 <title>Planer pole dance</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#4b1f3a">
+<meta name="theme-color" content="#4b243a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pole planer">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b13);--ink:light-dark(#2a0a18,#ffeaf0);--mut:light-dark(#76505f,#d3a9b8);--field:light-dark(#b80f4a,#7f0c36);--soft:light-dark(#ffe6ed,#371521);--line:light-dark(#efc6d3,#5a2a3b);--link:light-dark(#a80c42,#ff9dbb);--hero:#4b1f3a;--acc:#ffc53d;--dark:#2a0a18}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b13);--ink:light-dark(#2a0a18,#ffeaf0);--mut:light-dark(#76505f,#d3a9b8);--field:light-dark(#b80f4a,#7f0c36);--soft:light-dark(#ffe6ed,#371521);--line:light-dark(#efc6d3,#5a2a3b);--link:light-dark(#a80c42,#ff9dbb);--hero:#4b243a;--acc:#ffc53d;--dark:#2a0a18}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -29,7 +29,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top.low .w{min-height:0;padding-right:18px}
 .top h1,.top p,.top nav,.top .acts{position:relative;z-index:1}.top nav{margin-bottom:auto;margin-left:-4px}
 .top .w:has(.art) h1{font-size:clamp(29px,8vw,42px)}
-.top img.art{position:absolute;right:0;bottom:0;height:calc(100% + env(safe-area-inset-top,0px));width:auto;max-width:none}
+.top img.art{position:absolute;right:0;bottom:0;height:calc(100% + env(safe-area-inset-top,0px));width:auto;max-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 38%);mask:linear-gradient(90deg,#0000,#000 38%)}
 .top.pho .w{position:static;padding-right:18px}.top img.gp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .top.pho::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2b1022d9,#2b1022a6 55%,#2b102266)}
 .grp .gt{float:right;width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--line);margin-left:14px}.grp .bar{clear:both}
@@ -96,7 +96,7 @@ dialog .sb{overflow-y:auto;overscroll-behavior:contain;padding:20px 18px calc(48
 <script>
 {
 // Ten sam numer musi być w sw.js (V).
-const VER='6';let newVer=false;
+const VER='7';let newVer=false;
 const $=s=>document.querySelector(s), COL=['levels','groups','trainings','library','kinds'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -194,7 +194,7 @@ const count=t=>{const i=t.items||[],e=i.filter(x=>item(x).type==='exercise').len
 const fits=(l,q)=>String(l.name).toLocaleLowerCase('pl').includes(q.trim().toLocaleLowerCase('pl'));
 const thumb=(l,c='th')=>l.photos?.[0]?`<img class="${c}" alt="" ${pic(l.photos[0],"t")}>`:`<span class="${c}">${ic(I[l.type]||I.figure,26)}</span>`;
 const levelOpts=v=>levels().map(l=>`<optgroup label="${esc(l.name)}">${(l.subs||[]).map(s=>`<option value="${esc(s.id)}" ${s.id===v?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`).join('');
-const art=()=>'<img class="art" src="hero.svg" alt="">';
+const art=()=>'<picture><source media="(prefers-reduced-motion:reduce)" srcset="hero-still.webp"><img class="art" src="hero.webp" alt=""></picture>';
 
 /* ---------- widoki ---------- */
 const S={home:'',lt:'',lv:'',q:'',tab:{},edit:false};
